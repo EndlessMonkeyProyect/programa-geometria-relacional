@@ -1,0 +1,1367 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,xcolor,fancyhdr,booktabs,enumitem,hyperref}
+\geometry{left=25mm,right=25mm,top=23mm,bottom=24mm}
+\definecolor{ink}{HTML}{183543}\definecolor{teal}{HTML}{126B69}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={T.1-HC v2.3 - Inherited radius and functional recovery},pdfauthor={Le Matt Ansatz Di Ego}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink} RELATIONAL GEOMETRY PROGRAM}
+\fancyhead[R]{\small\color{ink} T.1-HC / v2.3}
+\fancyfoot[L]{\small Endless Monkey Project}\fancyfoot[R]{\small\thepage}
+\setlength{\headheight}{15pt}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\allowdisplaybreaks
+\newcommand{\RH}{\mathrm{RH}}\newcommand{\V}{\mathcal V}\newcommand{\A}{\mathcal A}\newcommand{\Hs}{H}\newcommand{\norm}[1]{\lVert #1\rVert}
+\theoremstyle{plain}\newtheorem{teo}{Theorem}\newtheorem{cor}[teo]{Corollary}\newtheorem{prop}[teo]{Proposition}
+\theoremstyle{definition}\newtheorem{obs}[teo]{Observation}
+
+\usepackage{longtable,array,calc,tikz,titlesec}
+\usepackage{mathrsfs}
+\usepackage{iftex}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\newcommand{\J}{\mathcal J}\newcommand{\Z}{\zeta(2)}
+\ifPDFTeX
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{220E}{\ensuremath{\square}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03C7}{\ensuremath{\chi}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^2}}
+\else
+\usepackage{newunicodechar}
+\newunicodechar{→}{\ensuremath{\to}}
+\newunicodechar{≤}{\ensuremath{\le}}
+\newunicodechar{≥}{\ensuremath{\ge}}
+\newunicodechar{∎}{\ensuremath{\square}}
+\newunicodechar{−}{\ensuremath{-}}
+\newunicodechar{ε}{\ensuremath{\varepsilon}}
+\newunicodechar{χ}{\ensuremath{\chi}}
+\newunicodechar{μ}{\ensuremath{\mu}}
+\newunicodechar{²}{\ensuremath{^2}}
+\fi
+\setcounter{tocdepth}{1}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{teal}}{\thesubsection}{.6em}{}
+\titleformat{\part}[display]{\huge\bfseries\color{ink}}{}{0pt}{}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\begin{document}
+{\small\color{teal}\textbf{INTEGRATED MANUSCRIPT \ensuremath{\cdot} T.1-HC v2.3 \ensuremath{\cdot} 4 DECEMBER 2026}}\\[14pt]
+{\Huge\bfseries\color{ink} From indeterminacy to singularity}\\[6pt]
+{\LARGE\color{ink} From inherited radius to functional recovery}\\[10pt]
+{\large Self-reference, normalisation and information economy}\\[12pt]
+Le Matt Ansatz Di Ego\\
+Endless Monkey Project / Relational Geometry Program\\
+Manuscript for independent mathematical corroboration and discussion
+\par\vspace{6pt}\hrule\vspace{10pt}
+\textbf{Abstract.} Internal reflection makes comparison of scales possible; radius emerges as an expression of those scales. When an organisation resolves its relations through self-reference and acquires a radius of its own, it is recognised as a singularity. Radius expresses the resolved structure that is inherited; normalisation expresses unity relative to itself and proportion relative to another reference. This genealogy guides arithmetic realisations in the Báez-Duarte space: divisor hypercubes, divisibility classes, periodic return, exact-reproduction capsules, an inheritance tree and Mersenne first returns. Functional recovery and marginal cost are quantified through projections, quadratic sums and Schur complements. Previous proofs, compound-reference comparisons and finite certificates are integrated. Functional sufficiency in the limit is formulated as a criterion equivalent to the Riemann hypothesis (RH); its global estimate is the research objective. Corroboration of the results and their correspondences is invited.
+\par\textbf{Keywords.} Indeterminacy, relational radius, ROSI, inheritance, Möbius, periodicity, capsule, functional recovery.
+\vspace{8pt}
+\begin{center}
+\begin{tikzpicture}[>=stealth, every node/.style={align=center,font=\small}]
+\node[draw=teal,rounded corners=4pt,minimum width=44mm,minimum height=9mm] (a) at (0,0) {Indeterminacy / reflection};
+\node[draw=teal,rounded corners=4pt,minimum width=44mm,minimum height=9mm] (b) at (5.6,0) {Radius / comparison};
+\node[draw=teal,rounded corners=4pt,minimum width=44mm,minimum height=9mm] (c) at (5.6,-1.3) {Singularity / own radius};
+\node[draw=teal,rounded corners=4pt,minimum width=44mm,minimum height=9mm] (d) at (0,-1.3) {Normalisation / inheritance};
+\draw[->,thick,teal] (a)--(b);\draw[->,thick,teal] (b)--(c);\draw[->,thick,teal] (c)--(d);\draw[->,dashed,teal] (d)--(a);
+\end{tikzpicture}
+\par\small The resolved radius sustains a unit that can serve as a new reference.
+\end{center}
+\textbf{Reading guide.} Parts I--III establish the genealogy, functional recovery and capsules. Part IV integrates the inheritance tree, first returns, normalisation, economy and spectral bridge. Part V gathers review questions and sources.
+\clearpage\tableofcontents\clearpage
+\par\part{The generation of references}
+\section{Conceptual image: from indeterminacy to singularity}\label{conceptual-image-from-uncertainty-to-renewed-closure}
+
+\subsection{Totality and the first
+comparison}\label{totality-and-the-first-comparison}
+
+The totality is recognised as unity whose relational nature remains indeterminate. Internal reflection permits comparison of scales; radius emerges as an expression of those scales and of the relational information enabling their comparison. Coincident relations may constitute foci of uncertainty, where several origins or solutions share one observable condition. When an organisation resolves its relations into a radius of its own and sustains self-reference, a singularity is constituted. Radius expresses its relational identity: the resolved structure that sustains recognition. Normalisation expresses unity relative to itself and proportion relative to another reference. This formulation follows the governing document v0.2 of 1 December 2026 [13], Sections 1--8. A symmetric partition allows the half to be recognised relative to the whole and the whole as two relative to the half: one relation determines both proportions and their complement. Each mathematical realisation declares its hypotheses.
+
+A magnitude may be determined while its orientation remains open:
+\(x^2=r^2\) admits \(x=\pm r\) for \(r>0\). In the sphere laboratory,
+three non-collinear references and compatible distances to a fourth may
+determine two mirror positions relative to their plane. An additional
+reference can distinguish them. In the cube laboratory, copying a square
+into a parallel plane preserves its relations and adds another
+direction; separation equal to the side length gives a cube. These are
+distinct realizations of comparison.
+
+\textbf{Unity in indeterminacy → reflection and comparison of scales → radius, differences and relations → foci of uncertainty → self-referential organisation → singularity with its own radius → normalisation and inheritance → new reference.}
+
+\subsection{Uncertainty, singularity and
+radius}\label{uncertainty-singularity-and-radius}
+
+Coincident manifestations under a query can leave several possible
+origins open. In the programme's ontology, a singularity is an
+organization with self-closure capable of sustaining its relations; a
+capsule represents that unit, its boundary and its admissible
+continuations. Its own radius expresses relational identity; the
+relative numerical radius expresses scale. A unit determined externally
+can retain internal uncertainty. An arithmetic jump is a reading of a difference under a mathematical contract. Identification with a physical singularity requires its own verifiable bridge.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Level
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Object and meaning
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Original indefinition & Ontological condition prior to distinction \\
+Relational uncertainty & Possibilities compatible with known relations
+under a query \\
+Recovery residual & Difference from a target in an explicit model \\
+\end{longtable}
+
+A recognizable and recoverable difference under a query contract
+constitutes information. Inheritance preserves the relations needed to
+recover the admitted answers. Economy compares the cost of recovering
+those same answers and continuations under a declared query and resource
+accounting. Self-closure expresses sufficient resolution under the contract. A new comparison examines which resolved relations are preserved and which differences require another organisation. What is inherited is the radius as resolved structure, including common and particular multiples; divisibility is the arithmetic realisation here.
+
+The genealogy of radius already distinguishes the margin of difference
+of an identity, its proportion relative to another reference, and its
+eventual physical magnitude. The Canonical Generative Core (September,
+§§15--16) places scale and orientation before dynamical quantities
+{[}8{]}. The canonical vocabulary distinguishes radius as resolved
+relational structure from its numerical value {[}9{]}. Total Image 3.9
+(§9.4) quantifies the sensitivity of an organization rotated about an
+axis {[}10{]}. The sphere laboratory studies reconstructibility under
+changes of radius; in CME--002 the moving wall changes the observational
+frame {[}7,11{]}.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Level
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Operation
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+What is preserved or measured
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+ROSI / distinction & Compare and recover & Signature of a difference
+under a query \\
+Mirror box & Copy, reflect, displace & Relation between image and
+reference \\
+Spheres / radius & Change observational scale & Relative identity and
+metric weight \\
+Tesseract & Add a binary coordinate & Vertex inheritance and parity \\
+Sieve foci & Record signed jumps & Recoverable arithmetic relations \\
+Hilbert projection & Recover a new component & Residual and gain in the
+fixed norm \\
+\end{longtable}
+
+\textbf{Reading principle.} Relational radius expresses scale from the first comparison and, in a singularity, resolved structure; inverse scale and metric weight are declared numerical readings. Momentum requires a distinct operation of comparison and, when physical, units and dynamics. This realisation uses quadratic quantities, weighted differences and recovery norms. Spectral moments retain their mathematical meaning. The margin between references, the magnitude of the pending difference and the capacity to resolve it are distinct. Informational novelty is assessed against the query when the dictionary is enlarged.
+
+The flywheel analogy illustrates this: if \(r_i\) is the perpendicular
+distance of a point from the axis, \(R_0\) a normalization scale and
+\(\alpha_i\) fixed weights, then
+
+\[C_\theta=4\sin^2(\theta/2)\sum_i\alpha_i(r_i/R_0)^2.\]
+
+The same angular difference has a different magnitude when relative
+radii change. Quantification is meaningful under a declared comparison
+frame. This geometric identity motivates the radial reading of the
+arithmetic residual. The Riemann criterion below is formulated in the arithmetic and functional model.
+
+\section{Inheritance: the hypercube of prime
+references}\label{inheritance-the-hypercube-of-prime-references}
+
+Let \(p_{i}\) be the primes in increasing order. The divisor set of
+\(P_{n}\) is identified with the vertices of the binary hypercube of
+dimension \(n\).
+
+\[P_{n} = \prod_{i = 1}^{n}p_{i},\quad\quad S_{n} = \{ d:d \mid P_{n}\}.\]
+
+\[d(x) = \prod_{i = 1}^{n}p_{i}^{x_{i}},\quad x \in \{ 0,1\}^{n}.\]
+
+Denote this graph by \(\Gamma_{n}\). Each edge joins \(d\) to \(pd\),
+where \(p\) is a prime factor of \(P_{n}\) not dividing \(d\). Expansion
+copies the cube and adds a coordinate. Parity changes sign along every
+edge.
+
+\[S_{n + 1} = S_{n} \sqcup p_{n + 1}S_{n},\quad\quad\mu\left( d(x) \right) = ( - 1)^{\sum_{i}^{}x_{i}}.\]
+
+\[\sum_{d \mid P_{n}}^{}\mu(d)d^{- s} = \prod_{p \mid P_{n}}^{}\left( 1 - p^{- s} \right).\]
+
+For \(n = 4\), \(P_{4} = 210\): 16 vertices, 32 edges and four prime
+directions. These identities are classical. In the language of ROSI and
+the mirror box, copying is a combinatorial representation of
+inheritance; the functional metric is studied separately.
+
+
+\begin{center}\begin{tikzpicture}[scale=.85, every node/.style={font=\scriptsize,inner sep=2pt}]
+\coordinate (v0000) at (0.0,0.0);
+\coordinate (v0001) at (4.6,0.0);
+\coordinate (v0010) at (0.65,0.65);
+\coordinate (v0011) at (5.25,0.65);
+\coordinate (v0100) at (0.0,1.6);
+\coordinate (v0101) at (4.6,1.6);
+\coordinate (v0110) at (0.65,2.25);
+\coordinate (v0111) at (5.25,2.25);
+\coordinate (v1000) at (1.6,0.0);
+\coordinate (v1001) at (6.199999999999999,0.0);
+\coordinate (v1010) at (2.25,0.65);
+\coordinate (v1011) at (6.85,0.65);
+\coordinate (v1100) at (1.6,1.6);
+\coordinate (v1101) at (6.199999999999999,1.6);
+\coordinate (v1110) at (2.25,2.25);
+\coordinate (v1111) at (6.85,2.25);
+\draw[ink!55] (v0000)--(v1000);
+\draw[ink!55] (v0000)--(v0100);
+\draw[ink!55] (v0000)--(v0010);
+\draw[teal!75,dashed] (v0000)--(v0001);
+\draw[ink!55] (v0001)--(v1001);
+\draw[ink!55] (v0001)--(v0101);
+\draw[ink!55] (v0001)--(v0011);
+\draw[ink!55] (v0010)--(v1010);
+\draw[ink!55] (v0010)--(v0110);
+\draw[teal!75,dashed] (v0010)--(v0011);
+\draw[ink!55] (v0011)--(v1011);
+\draw[ink!55] (v0011)--(v0111);
+\draw[ink!55] (v0100)--(v1100);
+\draw[ink!55] (v0100)--(v0110);
+\draw[teal!75,dashed] (v0100)--(v0101);
+\draw[ink!55] (v0101)--(v1101);
+\draw[ink!55] (v0101)--(v0111);
+\draw[ink!55] (v0110)--(v1110);
+\draw[teal!75,dashed] (v0110)--(v0111);
+\draw[ink!55] (v0111)--(v1111);
+\draw[ink!55] (v1000)--(v1100);
+\draw[ink!55] (v1000)--(v1010);
+\draw[teal!75,dashed] (v1000)--(v1001);
+\draw[ink!55] (v1001)--(v1101);
+\draw[ink!55] (v1001)--(v1011);
+\draw[ink!55] (v1010)--(v1110);
+\draw[teal!75,dashed] (v1010)--(v1011);
+\draw[ink!55] (v1011)--(v1111);
+\draw[ink!55] (v1100)--(v1110);
+\draw[teal!75,dashed] (v1100)--(v1101);
+\draw[ink!55] (v1101)--(v1111);
+\draw[teal!75,dashed] (v1110)--(v1111);
+\node[draw=ink!50,fill=teal!18,rounded corners=1pt] at (v0000) {1 $^{+}$};
+\node[draw=ink!50,fill=ink!8,rounded corners=1pt] at (v0001) {7 $^{-}$};
+\node[draw=ink!50,fill=ink!8,rounded corners=1pt] at (v0010) {5 $^{-}$};
+\node[draw=ink!50,fill=teal!18,rounded corners=1pt] at (v0011) {35 $^{+}$};
+\node[draw=ink!50,fill=ink!8,rounded corners=1pt] at (v0100) {3 $^{-}$};
+\node[draw=ink!50,fill=teal!18,rounded corners=1pt] at (v0101) {21 $^{+}$};
+\node[draw=ink!50,fill=teal!18,rounded corners=1pt] at (v0110) {15 $^{+}$};
+\node[draw=ink!50,fill=ink!8,rounded corners=1pt] at (v0111) {105 $^{-}$};
+\node[draw=ink!50,fill=ink!8,rounded corners=1pt] at (v1000) {2 $^{-}$};
+\node[draw=ink!50,fill=teal!18,rounded corners=1pt] at (v1001) {14 $^{+}$};
+\node[draw=ink!50,fill=teal!18,rounded corners=1pt] at (v1010) {10 $^{+}$};
+\node[draw=ink!50,fill=ink!8,rounded corners=1pt] at (v1011) {70 $^{-}$};
+\node[draw=ink!50,fill=teal!18,rounded corners=1pt] at (v1100) {6 $^{+}$};
+\node[draw=ink!50,fill=ink!8,rounded corners=1pt] at (v1101) {42 $^{-}$};
+\node[draw=ink!50,fill=ink!8,rounded corners=1pt] at (v1110) {30 $^{-}$};
+\node[draw=ink!50,fill=teal!18,rounded corners=1pt] at (v1111) {210 $^{+}$};
+\end{tikzpicture}\par\small Primorial tesseract: 16 references, 32 edges. The dashed direction introduces 7; signs denote Möbius parity.\end{center}
+\section{The functional recovery
+contract}\label{the-functional-recovery-contract}
+
+The substitution \(t = 1/x\) is an isometry from \(L^{2}(dx)\), taking
+\(\rho_{d}(x) = \{ 1/(dx)\}\) to \(e_{d}\). Let \(\Pi_{n}\) denote
+orthogonal projection onto \(V_{n}\). Define:
+
+\[\mathcal{H} = L^{2}\left( (0,\infty),dt/t^{2} \right),\quad e_{d}(t) = \{ t/d\},\quad\chi(t) = 1_{t \geq 1}.\]
+
+\[V_{n} = span\{ e_{d}:d \in S_{n}\},\quad a_{n} = \Pi_{n}\chi = \sum_{d \in S_{n}}^{}c_{n}(d)e_{d}.\]
+
+\[u_{n} = \chi - a_{n},\quad Q_{n} = \Vert u_{n} \Vert^{2}.\]
+
+\[D_{n}(d,p) = c_{n}(d) + c_{n}(pd),\quad\quad d,pd \in S_{n},\quad p \nmid d.\]
+
+\section{Signatures and coefficient
+reconstruction}\label{signatures-and-coefficient-reconstruction}
+
+\textbf{Lemma 1.} Let \(\mathcal{A}\) be the space of functions in
+\(\mathcal{H}\) that are affine on each interval \((k,k + 1)\), with a
+common slope and value \(s(f)t\) on \((0,1)\). It is closed: the
+interval averages and slope are continuous functionals and determine the
+affine representative on each interval. It contains \(e_{d}\) and
+\(\chi\).
+
+For \(f \in \mathcal{A}\), define the slope, averages and upward jumps:
+
+\[s(f) = \langle f,t1_{(0,1)}\rangle,\quad\quad M_{k}(f) = \int_{k}^{k + 1}f(t)\, dt.\]
+
+\[J_{k}(f) = M_{k}(f) - M_{k - 1}(f) - s(f) = \langle f,g_{k}\rangle,\]
+
+\[g_{k} = t^{2}\left( 1_{(k,k + 1)} - 1_{(k - 1,k)} \right) - t1_{(0,1)}.\]
+
+\[C_{d}(f) = - \sum_{k \mid d}^{}\mu(d/k)J_{k}(f) = \langle f,h_{d}\rangle,\quad h_{d} = - \sum_{k \mid d}^{}\mu(d/k)g_{k}.\]
+
+\[C_{d}\left( e_{b} \right) = 1_{d = b},\quad\quad C_{d}(\chi) = - \mu(d),\quad\quad C_{d}\left( a_{n} \right) = c_{n}(d).\]
+
+\[\left| c_{n}(d) + \mu(d) \right| \leq \Vert h_{d} \Vert \sqrt{Q_{n}}.\quad\quad(1)\]
+
+\textbf{Proof.} The jump formula follows by subtracting the one-sided
+limits of the two affine functions. Since
+\(J_{k}\left( e_{b} \right) = - 1_{b \mid k}\) and
+\(J_{k}(\chi) = 1_{k = 1}\), Möbius inversion gives the extraction
+identities. This also proves linear independence of each finite
+dictionary. Extend coefficients by zero outside \(S_{n}\). Bound (1) is
+Cauchy--Schwarz applied to \(C_{d}\left( u_{n} \right)\). The functional
+uses only intervals up to \(d + 1\). ∎
+
+\par\part{Inheritance, radius and recovery}
+\section{Stabilization of relations}\label{stabilization-of-relations}
+
+\textbf{Theorem 2.} For every fixed integer \(d\), \(c_{n}(d)\)
+converges and its successive increments have finite absolute variation.
+The same holds for each fixed defect.
+
+\[Z_{j} = V_{j + 1} \cap V_{j}^{\bot},\quad w_{j} = a_{j + 1} - a_{j} \in Z_{j},\quad \Vert w_{j} \Vert^{2} = Q_{j} - Q_{j + 1}.\]
+
+\[\sum_{j \geq m}^{}\left| \langle w_{j},h\rangle \right| \leq \sqrt{Q_{m} - Q_{\infty}}\left( \sum_{j \geq m}^{} \Vert \Pi_{Z_{j}}h \Vert^{2} \right)^{1/2} \leq \Vert h \Vert \sqrt{Q_{m} - Q_{\infty}}.\quad(2)\]
+
+For each fixed edge, with \(h_{d,p} = h_{d} + h_{pd}\), the same
+inequality gives:
+
+\[\sum_{j \geq m}^{}\left| D_{j + 1}(d,p) - D_{j}(d,p) \right| \leq \Vert h_{d,p} \Vert \sqrt{Q_{m} - Q_{\infty}}.\ (2\prime)\]
+
+\textbf{Proof.} The spaces \(Z_{j}\) are mutually orthogonal by nesting.
+Pythagoras yields the norm identity; telescoping implies strong
+convergence to \(a_{\infty} = \Pi_{V_{\infty}}\chi\), where
+\(V_{\infty} = \overline{\bigcup V_{n}}\). Inequality (2) follows from
+Cauchy--Schwarz and Bessel. Taking \(h = h_{d}\) or
+\(h = h_{d} + h_{pd}\) proves the assertion. ∎
+
+The bound in (2') depends on the edge:
+\({\Vert h_{1,2} \Vert}^{2} = 29/3\),
+\({\Vert h_{2,3} \Vert}^{2} = 274/3\) and
+\({\Vert h_{6,5} \Vert}^{2} = 7508/3\) (edges 1--2, 2--6 and 6--30); it
+allows more pending reorganization in larger relations.
+
+Existence of the limit and finite variation are unconditional.
+Determining its value requires a further relation.
+
+\section{Recovery and emergent normalisation}\label{closure-and-emergent-normalization}
+
+\textbf{Theorem 3.} Along the primorial chain the following are
+equivalent: (i) \(Q_{n} \rightarrow 0\); (ii)
+\(c_{n}(d) \rightarrow - \mu(d)\) for every squarefree \(d\); (iii)
+\(D_{n}(d,p) \rightarrow 0\) for every fixed admissible edge; (iv)
+\(J_{k}\left( u_{n} \right) \rightarrow 0\) for every \(k \geq 1\).
+
+\textbf{Proof.} (i) implies (ii) by (1) and (iv) by continuity. (ii)
+implies (iii) by Möbius alternation. For (iii), Theorem 2 ensures the
+limits, and following an edge path from 1 gives:
+
+\[c_{\infty}(d) = c_{\infty}(1)\mu(d),\quad\quad d\text{ squarefree}.\]
+
+\[J_{k}\left( a_{\infty} \right) = - \sum_{d \mid k}^{}C_{d}\left( a_{\infty} \right) = - c_{\infty}(1)1_{k = 1}.\]
+
+For nonsquarefree indices, \(C_{d}\left( a_{\infty} \right) = 0\) by
+continuity. The second identity follows by inversion. Thus
+\(a_{\infty} + c_{\infty}(1)\chi\) has no jumps. A jump-free function in
+\(\mathcal{A}\) equals \(st\) on the entire half-line; membership in
+\(\mathcal{H}\) forces \(s = 0\). Hence \(a_{\infty} = \lambda\chi\).
+The projection identity gives \(\lambda = \lambda^{2}\). Also
+\(\langle\chi,e_{1}\rangle > 0\), so \(a_{\infty} \neq 0\) and
+\(\lambda = 1\). This proves (i) and fixes \(c_{\infty}(1) = - 1\)
+without imposing it separately. Finally, (iv) implies that
+\(u_{\infty}\) has no jumps, and the same argument gives
+\(u_{\infty} = 0\). ∎
+
+\textbf{Corollary (Báez-Duarte).} The four conditions are equivalent to
+RH. One direction uses inclusion in the integer dictionary. Conversely,
+under RH, the regularized approximants of Báez-Duarte (Cor. 3.1 and §2
+of {[}1{]}) use coefficients \(\mu(d)d^{- \varepsilon}\) and converge by
+taking the truncation limit first and then \(\varepsilon \downarrow 0\).
+Each finite sum uses only squarefree integers, contained in some
+primorial stage. Hence \(\chi \in V_{\infty}\). The equivalence uses
+{[}1{]}, as in T.1 v1.4, Prop. 8.
+
+\section{Determination foci and tesseract
+edges}\label{determination-foci-and-tesseract-edges}
+
+The focus calculations of R--01/R--03 and the mirror-box compendium
+{[}6--7{]} can be connected to the edge criterion of Theorem 3 without
+identifying the optical and functional metrics. All jumps below are
+upward jumps in the variable \(t\) as in Lemma 1.
+
+\textbf{Proposition 6 (exact correspondence).} For squarefree \(d\) and
+prime \(p \nmid d\), with \(pd \in S_{n}\),
+
+\[D_{n}(d,p) = \sum_{k \mid d}^{}\mu(d/k)J_{pk}\left( u_{n} \right),\quad\quad(6)\]
+
+\[J_{pd}\left( u_{n} \right) = \sum_{k \mid d}^{}D_{n}(k,p).\quad\quad(7)\]
+
+\textbf{Proof.} Since
+\(D_{n}(d,p) = - \left( C_{d} + C_{pd} \right)\left( u_{n} \right)\),
+split the divisors of \(pd\) into \(k\) and \(pk\), with \(k \mid d\).
+The terms at \(k\) cancel because \(\mu(pd/k) = - \mu(d/k)\). The
+remaining terms give (6); Möbius inversion gives (7). ∎
+
+\textbf{Corollary 7 (edge functional norm).} In the notation of Lemma 1,
+the specific representative \(h_{d,p} = h_{d} + h_{pd}\) in
+\(\mathcal{H}\) satisfies
+
+\[\Vert h_{d,p} \Vert^{2} = 2p^{2}\prod_{q \mid d}^{}\left( 1 + q^{2} \right) + \frac{2}{3}2^{\omega(d)} + 1_{d = 1}.\quad\quad(8)\]
+
+\textbf{Proof.} By (6),
+\(h_{d,p} = - \sum_{k \mid d}^{}\mu(d/k)g_{pk}\). For distinct
+\(k \mid d\), the intervals \((pk - 1,pk + 1)\) have disjoint interiors
+and lie above 1. The common slope term lies in \((0,1)\) and has squared
+norm 1. The squared norm of the interval term in \(g_{pk}\) is
+\(2p^{2}k^{2} + 2/3\). Summing and using
+\(\sum_{k \mid d}^{}\mu(d/k) = 1_{d = 1}\) gives (8). ∎
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.4865}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.4865}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Edge}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Exact squared norm}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1--2 & 29/3 \\
+2--6 & 274/3 \\
+6--30 & 7508/3 \\
+\end{longtable}
+
+The three constants in (2') are therefore confirmed. The norm in (8) is
+that of the explicit representative, not necessarily the smallest norm
+among all representatives on the closed subspace \(\mathcal{A}\).
+
+\textbf{Relational interpretation.} Each direction of the primorial cube
+describes the same information as the corresponding family of arithmetic
+foci, through a finite invertible divisor transform. This supplies an
+exact interface between the two laboratories; decay is a separate
+analytic condition.
+
+\section{Arithmetic radial reading: signature and change of magnitude}\label{arithmetic-radius-identity-and-change-of-magnitude}
+
+In the original coordinate \(x=1/t\), the jump located at \(t=k\) is
+observed at \(x=1/k\). Fix the reference unit at \(x=1\) and define the
+arithmetic radius \(R_k=1/k\). The signed signature \((k,J_k(f))\)
+records location and amplitude; \(R_k\) assigns its position relative to
+that unit. The full signature together with the common slope
+reconstructs \(f\in\mathcal A\): the slope determines the initial
+interval and jumps determine successive intercepts. In fact the full
+jump signature alone determines \(f\) in \(\mathcal A\), since the
+difference of two functions with identical jumps is \(st\), excluded by
+integrability at infinity unless \(s=0\).
+
+\textbf{Proposition R1 (radial covariance).} For an integer \(p\ge2\),
+let \(\mathscr D_pf(t)=f(t/p)\). This dilation is reversible on its
+image and maps \(\mathcal A\) into itself. Then
+
+\[J_{pk}(\mathscr D_pf)=J_k(f),\qquad R_{pk}=R_k/p,\]
+
+\[J_j(\mathscr D_pf)=0\quad(p\nmid j),\qquad \|\mathscr D_pf\|_H^2=p^{-1}\|f\|_H^2.\]
+
+Define \(\mathcal J(f)=\sum_{k\ge2}R_k^2|J_k(f)|^2\). Including the
+initial focus, \(\mathcal J_*(f)=\sum_{k\ge1}R_k^2|J_k(f)|^2\), gives
+
+\[\boxed{\mathcal J_*(\mathscr D_pf)=p^{-2}\mathcal J_*(f).}\qquad\mathrm{(R1)}\]
+
+\textbf{Proof.} The substitution \(t=ps\) gives the factor \(1/p\) in
+the norm; jumps are moved to multiples of \(p\), preserving amplitude
+and sign. Substituting \(j=pk\) into the sum gives \(1/p^2\). The
+inverse on the image is \(g(t)\mapsto g(pt)\). Excluding focus 1
+requires a correction: for \(p\ge2\),
+\(\mathcal J(\mathscr D_pf)=p^{-2}\mathcal J_*(f)\), not necessarily
+\(p^{-2}\mathcal J(f)\). ∎
+
+The two metrics respond with different exponents to the same operation.
+Transport contracts magnitude in one metric while preserving a nonzero
+difference in the other. For example, for \(f_m=\sqrt m\,e_m\), \(m\ge2\),
+
+\[\|f_m\|_H^2=\|e_1\|_H^2>0,\qquad \mathcal J(f_m)=\zeta(2)/m\longrightarrow0.\]
+
+The equality follows because \(J_k(e_m)=-1_{m\mid k}\). This
+example separates the metrics on the general space. Theorem 2 establishes
+strong convergence for optimal residuals under its stated hypotheses.
+Arithmetic dilation differs from orthogonal
+Hilbert reflection, which is an involution. The new binary dimension is
+interpreted as copying references, rather than automatically identifying
+these operators.
+
+\textbf{Proposition R2 (observation wall).} For \(L\ge1\), the signed
+profile retains pairs \((k,J_k(f))\), \(2\le k\le L\). Its cumulative
+quadratic reading is \(A_f(L)=\sum_{2\le k\le L}|J_k(f)|^2\). By
+Tonelli,
+
+\[\boxed{\mathcal J(f)=2\int_1^\infty A_f(L)L^{-3}\,dL.}\qquad\mathrm{(R2)}\]
+
+Indeed, \(1/k^2=2\int_k^\infty L^{-3}dL\). Moving the wall records where
+differences occur; the integral aggregates their radial weight. The
+quadratic profile records magnitude, while the signature records signs.
+Normalization uses a fixed unit, and recovery is assessed through the
+functional residual.
+
+\section{Weighted radial discrepancy and tensor
+structure}\label{weighted-radial-discrepancy-and-tensor-structure}
+
+Define the quadratic jump sum on \(\mathcal{A}\) by omitting the target
+jump at 1:
+
+\[\mathcal{J}(f) = \sum_{k = 2}^{\infty}\frac{\left| J_{k}(f) \right|^{2}}{k^{2}}.\quad\quad(9)\]
+
+\textbf{Theorem 8.} The map
+\(f \mapsto \left( J_{k}(f)/k \right)_{k \geq 2}\) is bounded from
+\(\mathcal{A}\) to \(\ell^{2}\), and
+\(\mathcal{J}(f) \leq 8 \Vert f \Vert^{2}\). Along the primorial chain,
+\(\mathcal{J}\left( u_{n} \right) \rightarrow 0\) if and only if RH
+holds.
+
+\textbf{Proof.} Let
+\(I_{j} = \int_{j}^{j + 1}\left| f(t) \right|^{2}dt/t^{2}\).
+Cauchy--Schwarz gives
+\(\left| M_{j}(f) \right|^{2} \leq \left( j^{2} + j + 1/3 \right)I_{j}\).
+For \(k \geq 2\), the factors for \(M_{k}/k\) and \(M_{k - 1}/k\) are
+bounded by \(19/12\) and 1, respectively. Also
+\(\left| s(f) \right|^{2} \leq I_{0}\). Using
+\(|a - b - c|^{2} \leq 3\left( |a|^{2} + |b|^{2} + |c|^{2} \right)\)
+yields
+
+\[\mathcal{J}(f) \leq \frac{31}{4}\sum_{j \geq 1}^{}I_{j} + 3\left( \zeta(2) - 1 \right)I_{0} \leq 8 \Vert f \Vert^{2}.\]
+
+Thus strong convergence of \(u_{n}\) gives convergence of the weighted
+jump sequence and its norm. If its limiting quadratic sum is zero,
+\(u_{\infty}\) has no jumps at \(k \geq 2\). The common-slope
+representation gives \(u_{\infty} = st + \lambda\chi\); square
+integrability at infinity forces \(s = 0\). Since
+\(u_{\infty}\bot e_{1}\) and \(\langle\chi,e_{1}\rangle > 0\),
+\(\lambda = 0\). Conversely \(Q_{n} \rightarrow 0\) implies the quadratic sum
+vanishes by the bound. Apply Theorem 3 and its corollary. ∎
+
+\textbf{Proposition 9 (tensor metric).} Set
+\(K_{n}(d,e) = lcm(d,e)^{- 2}\), \(d,e \in S_{n}\). Write
+\(\mathbf{\mu} = \left( \mu(d) \right)_{d \in S_{n}}\), and let
+\(\mathbf{e}_{1}\) be the coordinate vector at 1 (not the function
+\(e_{1}\)). Then
+
+\[K_{n} = \bigotimes_{p \mid P_{n}}\begin{pmatrix}
+1 & p^{- 2} \\
+p^{- 2} & p^{- 2}
+\end{pmatrix},\quad K_{n}\mathbf{\mu} = \delta_{n}^{(2)}\mathbf{e}_{1},\]
+
+\[\delta_{n}^{(2)} = \prod_{p \mid P_{n}}^{}\left( 1 - p^{- 2} \right),\quad\quad\mathcal{J}\left( u_{n} \right) = \zeta(2)c_{n}^{T}K_{n}c_{n} - c_{n}(1)^{2}.\quad\quad(10)\]
+
+\textbf{Proof.} The sum of \(k^{- 2}\) over multiples of \(lcm(d,e)\) is
+\(\zeta(2)K_{n}(d,e)\). For \(k \geq 2\),
+\(J_{k}\left( u_{n} \right) = \sum_{d \mid k}^{}c_{n}(d)\) (coefficients
+outside \(S_{n}\) are zero). Subtract the term at 1. In
+binary-coordinate order, the tensor factorization follows from
+squarefree divisors; each factor maps \((1, - 1)^{T}\) to
+\(\left( 1 - p^{- 2},0 \right)^{T}\). Each factor is positive definite.
+∎
+
+\textbf{Corollary R3 (fixed-radius control).} For optimal residuals, RH,
+\(\mathcal J(u_n)\to0\) and \(A_{u_n}(L)\to0\) for every fixed \(L\ge2\)
+are equivalent. In particular, focus labels must be preserved when
+comparing stages.
+
+\textbf{Proof.} Convergence of the weighted magnitude implies
+\(|J_k(u_n)|^2\le k^2\mathcal J(u_n)\) for each fixed \(k\). Conversely,
+a vanishing local profile implies that all fixed jumps from 2 tend to
+zero. By continuity and strong convergence they vanish in \(u_\infty\);
+the rigidity and orthogonality argument of Theorem 8 gives
+\(u_\infty=0\). Moreover, by continuity of the weighted jump map and
+strong convergence, the tails of this sequence are uniformly small:
+
+\[\lim_{L\to\infty}\sup_n\sum_{k>L}\frac{|J_k(u_n)|^2}{k^2}=0.\]
+
+This follows from compactness of a convergent sequence together with its
+limit in \(\ell^2\): first control the tail of the limit and then those
+of finitely many initial stages. Fixed focus values are examined
+separately. ∎
+
+\section{Combinatorial reading: edge
+coherence}\label{combinatorial-reading-edge-coherence}
+
+\textbf{Proposition 4.} For \(n \geq 1\) and real coefficients, with
+each edge counted once:
+
+\[\mathcal{E}_{n}(c) = \sum_{\{ x,y\} \in E\left( \Gamma_{n} \right)}^{}\left| c(x) + c(y) \right|^{2}.\]
+
+\[\mathcal{E}_{n}(c) \geq 2\min_{\lambda \in \mathbb{R}}\sum_{d \in S_{n}}^{}\left| c(d) - \lambda\mu(d) \right|^{2}.\quad\quad(3)\]
+
+\textbf{Proof.} Set \(b(x) = \mu\left( d(x) \right)c(x)\). Alternation
+changes the quadratic sum of sums into the quadratic sum of differences of \(b\).
+Walsh characters diagonalize the hypercube Laplacian with eigenvalues
+\(2|I|\); the constant mode has eigenvalue 0 and the first positive
+eigenvalue is 2. Poincaré's inequality on the orthogonal complement of
+constants proves (3). ∎
+
+\subsection{Control of fixed subcubes}\label{control-of-fixed-subcubes}
+
+Let \(F\) be a fixed subcube contained in every sufficiently large
+stage. Its vertices may fix certain factors and vary the others. Since
+\(C_{d}(\chi) + C_{pd}(\chi) = 0\), the defect is the negative of the
+functional \(C_{d} + C_{pd}\) applied to \(u_{n}\). By Cauchy--Schwarz:
+
+\[\mathcal{E}_{F,n} = \sum_{(d,p) \in E(F)}^{}\left| D_{n}(d,p) \right|^{2} \leq Q_{n}\sum_{(d,p) \in E(F)}^{} \Vert h_{d} + h_{pd} \Vert^{2}.\quad\quad(4)\]
+
+\textbf{Corollary 5.} RH is equivalent to the quadratic sum of every fixed
+subcube tending to zero. Bound (4) proves one direction; the other
+follows by treating each edge as a one-dimensional subcube and applying
+Theorem 3. The constant in (4) depends on the fixed references. It gives
+no uniform bound for the growing hypercube.
+
+The average quadratic sum and local edge control measure different aspects
+of the growing hypercube. The combinatorial Laplacian and the functional
+Gram matrix act in their respective models.
+
+\section{Orthogonal reflection and successive
+recovery}\label{orthogonal-reflection-and-successive-recovery}
+
+Let \(p = p_{n + 1}\). Signatures \(j_{d}(k) = 1_{d \mid k}\) factor by
+the Chinese remainder theorem; their Gram is
+\(H_{n} = \bigotimes_{q \mid P_{n}}\begin{pmatrix}
+1 & 1/q \\
+1/q & 1/q
+\end{pmatrix}\). In the functional space, \(G\) is the inherited Gram,
+\(C\) the cross block, and \(b,b_{p}\) the couplings with \(\chi\).
+
+\[G\prime = \begin{pmatrix}
+G & C \\
+C^{T} & G/p
+\end{pmatrix},\quad S_{p} = G/p - C^{T}G^{- 1}C,\quad v = b_{p} - C^{T}G^{- 1}b.\]
+
+\[\Delta Q = Q_{n} - Q_{n + 1} = v^{T}S_{p}^{- 1}v = \Vert \Pi_{Z_{n}}u_{n} \Vert^{2},\quad\eta_{p} = \Delta Q/Q_{n}.\]
+
+\[\eta_{p} = \sum_{j \geq 0}^{}m_{j},\quad m_{j} = \langle z,T^{j}z\rangle \geq 0,\quad m_{0} = \mu_{p},\quad T = A^{T}A,\quad \Vert T \Vert < 1.\]
+
+\[R_{p,k} = \sum_{j = 0}^{k}m_{j} \geq \mu_{p}\sum_{j = 0}^{k}\left( 1 - \frac{\mu_{p}}{\gamma_{p}^{G}} \right)^{j}.\quad\quad(5)\]
+
+With \(A = \sqrt{p}G^{- 1/2}CG^{- 1/2}\) and
+\(z = \sqrt{p/Q_{n}}G^{- 1/2}v\), the normalized Schur complement is
+\(I - T\). The Neumann series yields the reflection moments. The last
+inequality applies Jensen to the spectral measure of \(T\) normalized by
+\(m_{0}\): its mean is \(m_{1}/m_{0}\), so
+\(m_{j}/m_{0} \geq \left( m_{1}/m_{0} \right)^{j}\). Use
+\(\gamma_{p}^{G} = m_{0}^{2}/\left( m_{0} - m_{1} \right)\) when
+\(m_{0} > 0\) (if \(m_{0} = 0\), recovery is zero). The series of
+\(\eta_{p}\) diverges if and only if \(Q_{n} \rightarrow 0\), apart from
+immediate finite closure. An eventual bound \(\eta_{p} \geq c/p\),
+\(c > 0\), is sufficient by divergence of reciprocal primes. This T.1
+bridge differs from the combinatorial control (3).
+
+\textbf{Open obligation.} Prove that introducing new dimensions forces
+each fixed defect to vanish, or yields divergent cumulative recovery,
+through an autonomous arithmetic mechanism.
+
+\section{The sieve as a comparison
+reference}\label{the-sieve-as-a-comparison-reference}
+
+Put \(B_{n} = \zeta(2)\delta_{n}^{(2)} - 1\) and
+\(w_{n} = c_{n} - c_{n}(1)\mathbf{\mu}\). Equation (10) gives the exact
+decomposition
+
+\[\mathcal{J}\left( u_{n} \right) = c_{n}(1)^{2}B_{n} + \zeta(2)w_{n}^{T}K_{n}w_{n}.\quad\quad(11)\]
+
+Indeed \(w_{n}(1) = 0\), so the cross term vanishes by Proposition 9.
+For fixed initial coefficient, the unique minimizer of the weighted jump
+sum of a residual is the Möbius pattern with that coefficient. This
+is a variational principle in the focus metric, not in the functional
+Gram metric.
+
+Define the direct sieve approximation and its residual by
+
+\[a_{n}^{sieve} = - \sum_{d \mid P_{n}}^{}\mu(d)e_{d},\quad\quad r_{n}^{sieve} = \chi - a_{n}^{sieve}.\]
+
+\textbf{Corollary 10.}
+\(\mathcal{J}\left( r_{n}^{sieve} \right) = B_{n} \rightarrow 0\)
+unconditionally by the Euler product at 2. Also
+\(u_{n} = \left( I - \Pi_{n} \right)r_{n}^{sieve}\). The latter identity
+holds because the direct sieve approximant belongs to \(V_{n}\).
+
+The weighted focus sum vanishes for the direct sieve. Theorem 8
+uses strong convergence of the \emph{optimal} residuals, obtained from
+nesting. The unresolved step is the control of metric transfer on this
+particular arithmetic sequence.
+
+\textbf{Computational check.} The functional Gram matrix was recomputed
+using the Vasyunin implementation in the local-inheritance supplement
+{[}4{]}. Equation (10) and the decomposition (11) agree within
+\(10^{- 12}\) in double precision for the seven stages below. These new
+quantities are double-precision diagnostics.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1957}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3913}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1957}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1957}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Last prime}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(\mathcal{J}\left( u_{n} \right)\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(B_{n}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Ratio}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2 & 0.632888858 & 0.233700550 & 2.7081 \\
+3 & 0.223441093 & 0.096622711 & 2.3125 \\
+5 & 0.101731274 & 0.052757803 & 1.9283 \\
+7 & 0.062172955 & 0.031272950 & 1.9881 \\
+11 & 0.044916268 & 0.022750033 & 1.9743 \\
+13 & 0.035688084 & 0.016698257 & 2.1372 \\
+17 & 0.025332341 & 0.013180270 & 1.9220 \\
+\end{longtable}
+
+\subsection{Preservation of foci during reorganisation}\label{preservation-of-foci-during-renewed-closure}
+
+\textbf{Proposition R4 (reintroduction of differences).} For \(k\ge2\),
+the sieve residual satisfies
+
+\[J_k(r_n^{\mathrm{sieve}})=-\sum_{d\mid\gcd(k,P_n)}\mu(d)=-1_{\gcd(k,P_n)=1}.\]
+
+Indeed, \(J_k(\chi)=0\) and \(J_k(e_d)=-1_{d\mid k}\). The negative sign
+corresponds to an upward jump in \(t\); it corrects the sign error in
+the ontological supplement v1.0 {[}12{]}. Cancellation and its quadratic
+magnitude are unchanged. For any already cancelled focus, that is,
+\(\gcd(k,P_n)>1\),
+
+\[J_k(u_n)=-J_k(\Pi_n r_n^{\mathrm{sieve}}).\qquad\mathrm{(R4)}\]
+
+This identity follows by applying the linear jump functional to
+\(u_n=(I-\Pi_n)r_n^{\mathrm{sieve}}\). It locates precisely the
+difference reintroduced by functional reorganization. Projection changes
+the cancellation pattern. For every fixed \(k\ge2\), the
+gcd condition eventually holds.
+
+\textbf{Proposition R5 (cost of preserving a resolved interface).} Let
+\(F\) be a finite set of integer foci \(k\ge2\) already cancelled by the
+sieve at stage \(n\). Let \(L_F f=(J_k(f))_{k\in F}\), \(j=L_F u_n\),
+and let \(W_{n,F}\) be the Gram matrix of the vectors \(\Pi_n g_k\),
+\(k\in F\). Define the best residual respecting the interface:
+
+\[Q_{n,F}=\min_{a\in V_n,\ L_F(\chi-a)=0}\|\chi-a\|_H^2.\]
+
+The sieve is a feasibility witness. If \(W^+\) denotes the
+Moore--Penrose pseudoinverse, then
+
+\[\boxed{Q_{n,F}-Q_n=j^T W_{n,F}^{+}j.}\qquad\mathrm{(R5)}\]
+
+\textbf{Proof.} Write \(a=a_n+b\) with \(b\in V_n\). Orthogonality of
+\(u_n\) to \(V_n\) gives \(\|u_n-b\|^2=Q_n+\|b\|^2\). The constraint is
+\(L_F b=j\). For \(A=L_F|_{V_n}\), one has \(AA^*=W_{n,F}\) and
+\(j\in\operatorname{ran}A\) by feasibility. The minimum-norm solution is
+\(b=A^*W_{n,F}^+j\), whose squared norm is the expression in (R5). ∎
+
+For one focus with \(\Pi_n g_k\ne0\), the additional cost is
+\(|J_k(u_n)|^2/\|\Pi_n g_k\|^2\). For any fixed \(F\), the images of
+\(L_F|_{V_n}\) are nested and stabilize in finite dimension. On this
+image, \(W_{n,F}\) increases monotonically in quadratic-form order and
+is bounded by the Gram matrix of the \(g_k\). At a sufficiently late
+stage of nonzero rank, its smallest positive eigenvalue has a positive
+lower bound independent of subsequent stages. Hence the cost (R5) tends
+to zero if and only if \(L_F u_n\to0\); at rank zero both vanish. The
+cost of preserving every fixed interface tends to zero if and only if
+RH, by R3. The equivalence identifies vanishing cost as the target estimate.
+
+\textbf{First-stage check.} For \(S_1=\{1,2\}\), sieve focus 2 is
+already cancelled. Using the functional Gram and
+\(b_d=(\log d+1-\gamma)/d\), the optimal coefficients are approximately
+\((-0.82879705,1.90054286)\) and \(J_2(u_1)\simeq1.07174581\). We obtain
+\(Q_1\simeq0.28996457\), versus \(Q_{1,\{2\}}\simeq0.94727233\). This is
+a finite example of reintroduction; the new calculation is a double-
+precision diagnostic. The reproducible calculation
+accompanies this edition.
+
+\textbf{Limit of simultaneous closure.} If all foci \(d>1\) dividing
+\(P_n\) are imposed, their constraints are \(\sum_{e\mid d}c(e)=0\).
+Möbius inversion gives exactly \(c(d)=c(1)\mu(d)\). The admissible
+approximation space reduces to a line generated by
+\(\sum_{d\mid P_n}\mu(d)e_d\). Simultaneous arithmetic coherence is a
+strong constraint. Functional approximation with decreasing error is
+examined through fixed interfaces, their costs and their preservation
+during growth.
+
+\section{Computational evidence and
+scope}\label{computational-evidence-and-scope}
+
+The supplied Arb audit for T.1 v1.3 uses 192-bit precision and extends
+the calculation to \(p = 19\) (256 references after eight expansions;
+\(P_{8} = 9\, 699\, 690\)). The extended verifier of Annex T.1 v1.5 was
+run on 1 December 2026 (python-flint 0.9.0, 192 bits) and passes all its
+checks at all eight stages; its values agree with the supplied JSON to
+the 25 digits that file retains. The table reproduces rounded ball
+centers. Here \(\gamma_{p}\) is the witness bound in the signature
+metric, \(\gamma_{p}^{G}\) the witness bound in the functional metric,
+the one used in (5), \(\mu_{p}\) the mirror bound and \(\eta_{p}\) the
+exact relative gain.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.0920}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1609}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1839}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.2299}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1494}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1609}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\(p\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(Q_{n + 1}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(p\gamma_{p}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(p\gamma_{p}^{G}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(p\mu_{p}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(p\eta_{p}\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2 & 0.289964574 & 1.32426 & 1.32426 & 0.33051 & 1.32426 \\
+3 & 0.077184660 & 2.06753 & 2.00703 & 0.57509 & 2.20144 \\
+5 & 0.037263227 & 2.32831 & 2.20049 & 0.45310 & 2.58610 \\
+7 & 0.025337984 & 1.09467 & 1.39997 & 0.69250 & 2.24019 \\
+11 & 0.020608323 & 1.18593 & 1.67125 & 0.57528 & 2.05329 \\
+13 & 0.018012852 & 1.22297 & 1.42402 & 0.35983 & 1.63726 \\
+17 & 0.013135402 & 3.92469 & 4.18263 & 1.44900 & 4.60319 \\
+19 & 0.010954473 & 2.40518 & 2.01592 & 0.78438 & 3.15465 \\
+\end{longtable}
+
+In that run the residual at \(p = 19\) has radius
+\(6.4 \times 10^{- 46}\). Spectral endpoints are enclosed by Gershgorin
+discs applied in an approximate eigenvector basis; the enclosure is
+rigorous and its width depends on that basis. The new JSON retains
+centers, radii and endpoints {[}5{]}. The audit does not certify all
+edge defects. The local-inheritance supplement also reports a nonnatural
+transition (\(S = \{ 11\}\), \(p = 13\)) with
+\(0.70261 < 13\eta_{13} < 0.70263\), according to its interval
+certificate. Thus the universal bound \(1/p\) does not follow from
+inheritance alone.
+
+\subsection{Mathematical precedents and
+review}\label{mathematical-precedents-and-review}
+
+Báez-Duarte {[}1{]} supplies the analytic criterion; Weingartner {[}2{]}
+characterizes RH via projection coefficients in a related formulation;
+Balazard {[}3{]}, Props. 1, 4, 12 and 13, develops continuous
+extraction, convergence and characterization by Möbius. The primorial
+chain, absolute variation, edge criterion without separate
+normalization, and bridge for local quadratic sums are presented here with proofs
+for review. Their bibliographic originality requires further comparison.
+The comparison with Weingartner relies on his abstract and Balazard's
+exposition, not a full reading of the 2007 article.
+
+Independent corroboration is requested for Lemma 1, Theorems 2--3,
+Proposition 4 and Corollary 5, the squarefree restriction in {[}1{]},
+and possible arithmetic laws for local reduction of differences. The central issue is the
+value of the limit, rather than its existence.
+
+\section{Metric transfer and the closure
+target}\label{metric-transfer-and-the-closure-target}
+
+A finite constant \(C\) independent of \(n\) such that
+
+\[\mathcal{J}\left( u_{n} \right) \leq CB_{n}\quad\quad\text{eventually}\quad\quad(12)\]
+
+would imply RH by Theorem 8. A weaker sufficient condition is
+\(w_{n}^{T}K_{n}w_{n} \rightarrow 0\), since \(c_{n}(1)\) is bounded by
+Theorem 2 and \(B_{n} \rightarrow 0\); by (11), that weaker condition is
+also necessary for RH. No rate comparable to \(B_{n}\) has been proved.
+In particular, the finite ratios below 3 are not a uniform estimate. The
+transfer bound is specific to the sieve sequence: it cannot hold for
+arbitrary inputs to \(I - \Pi_{n}\) in the focus seminorm, since
+\(\mathcal{J}(\chi) = 0\) but \(\mathcal{J}\left( u_{n} \right) > 0\) at
+the computed stages.
+
+Review is requested for (6)--(11), interval certification of the new
+table (including extension to prime 19), and an arithmetic proof or
+counterexample to (12). The earlier counterexample with \(S = \{ 11\}\)
+and \(p = 13\) excludes the universal recovery constant 1, not every
+positive constant nor a bound restricted to the natural chain.
+
+\textbf{Scope.} The focus transfer, weighted quadratic criterion and sieve
+identity are mathematical deductions. Uniform transfer is formulated as
+an open sufficient condition for RH.
+
+\section{Periodic self-reference and divisibility classes}
+A new prime distinguishes positions that shared a divisibility identity in the previous totality. The arithmetic return makes that inheritance recoverable. Let $P$ be a primorial and $I_P(k)=1_{(k,P)=1}$. If $p\nmid P$ is prime, precisely one of the $p$ integers $k+jP$ ($0\le j<p$) is divisible by $p$. Consequently,
+\[\frac1p\sum_{j=0}^{p-1} I_{pP}(k+jP)=(1-p^{-1})I_P(k).\]
+Dividing by $1-p^{-1}$ recovers the inherited pattern. The class of a position is $g=(k,P)$. For $f\in V_n$, $J_k(f)=j_g=-\sum_{d\mid g}c(d)$; Möbius inversion gives a bijection between coefficients and class jumps. The radial weight of each class is
+\[W_P(g)=\sum_{(k,P)=g}k^{-2}=\frac{\zeta(2)}{g^2}\prod_{p\mid P/g}(1-p^{-2}).\]
+Write $k=gm$ and apply the Euler product to $m$ coprime to $P/g$. Upon adding a prime $p$, the class splits:
+\[W_{pP}(g)=(1-p^{-2})W_P(g),\qquad W_{pP}(pg)=p^{-2}W_P(g).\]
+Their sum preserves the weight. For $P=6$ and $p=5$, the ordinary return has factor $4/5$, whereas the radial weights divide as $24/25$ and $1/25$. These are two distinct observation contracts.
+\subsection{Periodic return in the functional metric}
+Let $H_P\subset H$ be the space of almost everywhere $P$-periodic functions. For $0<x<P$ set
+\[w_P(x)=\sum_{j\ge0}(x+jP)^{-2},\quad
+\mathcal R_P f(x)=\frac{\sum_{j\ge0}f(x+jP)(x+jP)^{-2}}{w_P(x)}.\]
+Its periodic extension is the orthogonal projection onto $H_P$: decompose the norm into fibres $x+jP$; the weighted mean minimises the scalar squared error in each fibre. The residual is orthogonal to functions constant in each fibre. In particular $H_P$ is closed and $\|\mathcal R_P f\|\le\|f\|$. Since $V_n\subset H_{P_n}$,
+\[Q_n=\|\chi-\mathcal R_{P_n}\chi\|^2+\operatorname{dist}^2(\mathcal R_{P_n}\chi,V_n).\]
+For $P\ge2$ the first term equals $\int_0^1 a(x)b(x)/(a(x)+b(x))\,dx$, with $a=x^{-2}$ and $b=\sum_{j\ge1}(x+jP)^{-2}$; for $x\ge1$ every fibre of $\chi$ is one. As $b\le\zeta(2)/P^2$,
+\[\|\chi-\mathcal R_P\chi\|^2\le\zeta(2)/P^2.\]
+The periodic contribution vanishes; the second term measures reconstruction in the arithmetic dictionary. This is the distinction between repeating a pattern and recovering its relations.
+\par\part{Capsules, extension and mirror cascade}
+\section{Saturation: the rank-one interface}
+For a prime boundary $q$ (the argument also holds for squarefree $q\ge2$), each exterior reference $d\ge q$ satisfies $e_d(t)=t/d$ on $(0,q)$. Let $E_q=\overline{\operatorname{span}}\{e_d:d\ge q,\ \mu(d)\ne0\}$. The interior restriction $f(t)=L_q(f)t$ defines a continuous map $L_q:E_q\to\mathbb R$, since $\sqrt q|L_q(f)|\le\|f\|$. It has rank one because $L_q(qe_q)=1$. Its kernel is
+\[K_q=\overline{\operatorname{span}}\{e_d-(q/d)e_q:d>q,\ \mu(d)\ne0\}.\]
+Indeed, finite exterior approximants to a kernel element can be corrected by subtracting their slope times $qe_q$; continuity makes that correction tend to zero. The minimum-norm unit-slope reference is $h_q=(I-P_{K_q})(qe_q)$, with $\sqrt q\le\|h_q\|\le\sqrt q\|e_1\|$. Define $C_q^\circ=\sum_{d<q}\mu(d)/d$ and $b_q=-\sum_{d<q}\mu(d)e_d$. The closed affine space of exact interior extensions is $b_q+C_q^\circ h_q+K_q$. Its minimum-error extension is
+\[f_q^*=\chi+(I-P_{K_q})(b_q+C_q^\circ h_q-\chi).\]
+The minimum of the norm of the extension itself is attained at $(I-P_{K_q})b_q+C_q^\circ h_q$. This distinguishes the two contracts. A multitude of exterior relations is expressed as one parameter under the interior query, while the kernel retains exterior reorganisations. In the gravity dossier, saturation similarly describes a collective identity relative to an observation boundary. This is an operational correspondence; a physical horizon requires a separate dynamical model and empirical corroboration.
+\section{Scale and exact extension: two contracts}
+Define, with $q=p_{m+1}$,
+\[R_m=\inf_{f\in\V,\ C_d(f)=-\mu(d)\ (d\mid P_m)}\|f\|,\qquad
+T(q)=\inf_{f\in\V,\ f=\chi\ \text{a.e. on }(0,q)}\|f-\chi\|.\]
+The first contract implies $f=\chi+at$ on $(0,q)$, since all squarefree $d<q$ divide $P_m$. Subtracting $aqe_q$ gives an exact extension; $|a|\sqrt q\le\|f-\chi\|$ yields $T(q)\le(1+\|e_1\|)(R_m+1)$. Direct integration yields
+\[\|f\|^2=1-\frac{1+\log^2q}{q}+q(a+\log q/q)^2+\int_q^\infty|f(t)|^2\frac{dt}{t^2}.\]
+For $\zeta(s)=0$, $1/2<\sigma=\Re s<1$, the Mellin identity $\int_0^\infty e_d(t)t^{-s-1}dt=-\zeta(s)/(sd^s)$ gives $\int_0^\infty(f-\chi)t^{-s-1}dt=-1/s$. Separating the linear part below $q$ and applying Cauchy--Schwarz to the two parts gives
+\[R_m+1\ge\frac{q^{\sigma-1/2}}{|s|\sqrt{|1-s|^{-2}+(2\sigma-1)^{-1}}}.\]
+Under RH the squarefree dictionary approximates $\chi$; correcting the finitely many fixed coefficients by continuity gives $R_m\le1$ for each $m$. The lower bound and zeta symmetry give
+\[\RH\iff\sup_m R_m<\infty\iff\liminf_m\frac{\log(1+R_m)}{\log p_{m+1}}=0.\]
+The corresponding exact-interior criterion is proved below for all squarefree boundaries.
+\subsection{Discrete cost of an explicit extension}
+Put $F_q=b_q+q C_q^\circ e_q$. The identity $\sum_{d\le t}\mu(d)\lfloor t/d\rfloor=\chi(t)$ gives zero slope and exact interior. At integer $k\ge q$,
+\[B_q(k)=\sum_{d<q}\mu(d)\lfloor k/d\rfloor-1-q C_q^\circ\lfloor k/q\rfloor,\quad
+\|F_q-\chi\|^2=\sum_{k\ge q}\frac{|B_q(k)|^2}{k(k+1)}.\]
+For $M(x)=\sum_{n\le x}\mu(n)$ and $A_q=M(q-1)-qC_q^\circ$,
+\[B_q(k)=A_q\lfloor k/q\rfloor-\sum_{j\le k/q}M(\lfloor k/j\rfloor).\]
+In particular $B_q(k)=A_q-M(k)$ for $q\le k<2q$. The bound $|C_q^\circ|\le q/(q-1)$ follows from the floor identity at $q-1$. The fractional-part expression yields $|B_q(k)|\le L_q=1+\sum_{d<q}|\mu(d)|+q|C_q^\circ|$, so the tail from $K\ge q$ is at most $L_q^2/K$. This gives $T(q)=O(\sqrt q)$; a stronger unconditional estimate appears below. This witness fixes the interior, whereas $R_m$ fixes the full primorial coefficient set.
+\section{Boundary concentration: an explicit radial minimiser}
+Write $P=P_n$, $j_g$ for the jump of $f\in V_n$ in class $g\mid P$, and $m_g=\varphi(P/g)$ for its multiplicity per period. Zero slope is equivalent to $\sum_g m_gj_g=0$. Minimising $\mathcal J_*(\chi-f)$ including the initial focus, subject to zero slope, is therefore the strictly convex problem
+\[\min\left(1-2j_1+\sum_{g\mid P}W_P(g)j_g^2\right),\qquad \sum_{g\mid P}m_gj_g=0.\]
+The Lagrange multiplier gives
+\[j_g=\frac{1_{g=1}-\lambda m_g}{W_P(g)},\qquad \lambda=\frac{m_1/W_P(1)}{\sum_{g\mid P}m_g^2/W_P(g)}=\frac1{2^nP}.\]
+The last equality follows by factoring $m_1/W_P(1)=\zeta(2)^{-1}\prod_{p\mid P}p^2/(p+1)$ and $\sum m_g^2/W_P(g)=\zeta(2)^{-1}\prod_{p\mid P}2p^3/(p+1)$. Thus
+\[j_P=-\frac{P}{2^n\zeta(2)},\quad
+\min\mathcal J_*(\chi-f)=1-\frac1{W_P(1)}+\frac1{\zeta(2)}\prod_{p\mid P}\frac{p}{2(p+1)}\longrightarrow0.\]
+For noninteger $t$, $e_d(t)+e_d(P-t)=1$ for every $d\mid P$. Hence $f(t)+f(P-t)=\sum c_d=-j_P$. Integrating the square on $(0,P)$ and using $t^{-2}\ge P^{-2}$ gives
+\[\|f\|^2\ge\frac{j_P^2}{4P}=\frac{P}{4^{n+1}\zeta(2)^2}\longrightarrow\infty.\]
+The product grows because each new factor $p/4$ eventually exceeds a fixed number greater than one. The functional error also diverges by the triangle inequality. The radial minimiser thus exhibits the concentration of a growing jump at the total boundary. The Hilbert-optimal residuals constitute a different sequence.
+
+
+\renewcommand{\theteo}{C.\arabic{teo}}
+\section{Exact capsule and reorganisation space}
+Work over real Hilbert spaces (complexified for Mellin transforms). Set $\Hs=L^2((0,\infty),dt/t^2)$, $e_d(t)=\{t/d\}$, $\chi=1_{[1,\infty)}$ and $\V=\operatorname{span}\{e_d:\mu(d)\ne0\}$, using finite combinations. Let $\A$ be the closed subspace of $\Hs$ consisting of functions affine on each interval $(k,k+1)$, $k\ge0$, with common slope $s$ and equal to $st$ on $(0,1)$. It contains $\V$ and $\chi$. The slope $s$ and upward jumps $J_k(f)=f(k^+)-f(k^-)$ are continuous functionals on $\A$. For $f=\sum c_de_d\in\V$, $J_k(f)=-\sum_{d\mid k}c_d$; Möbius inversion defines continuous coefficient functionals on $\A$, $C_d=-\sum_{k\mid d}\mu(d/k)J_k$, with $C_d(\chi)=-\mu(d)$.
+
+For a squarefree integer boundary $a\ge2$, define
+\[
+T(a)=\inf_{f\in\V,\ f=\chi\ \text{a.e. on }(0,a)}\norm{f-\chi}_{\Hs}.
+\]
+An explicit witness exists. With $C_a^{\circ}=\sum_{d<a}\mu(d)/d$ (here a scalar sum),
+\[
+F_a=-\sum_{d<a}\mu(d)e_d+aC_a^{\circ} e_a
+\]
+has zero slope and agrees with $\chi$ on $(0,a)$ by $\sum_{d\le t}\mu(d)\lfloor t/d\rfloor=1$ for $t\ge1$. For $0<t<1$ both sides of the reconstruction are zero.
+
+Let $K_a$ be the closure in $\Hs$ of finite dictionary combinations vanishing on $(0,a)$. Jump extraction by Möbius inversion forces the coefficients indexed by $d<a$ to vanish. Exterior references have slope $1/d$ on the interior. Hence
+\[
+K_a=\overline{\operatorname{span}}\{e_d-(a/d)e_a:\ d>a,\ \mu(d)\ne0\}.
+\]
+The closure of the extensions is $F_a+K_a$; the minimiser of distance to $\chi$ is unique:
+\[
+f_a^*=F_a+P_{K_a}(\chi-F_a),\qquad r_a=f_a^*-\chi=(I-P_{K_a})(F_a-\chi)\perp K_a.
+\]
+In particular $\norm{r_a}_{\Hs}=T(a)$. Each $f_a^*$ is a limit of finite exact extensions. Gram matrices and Schur complements on finite kernel subspaces provide a computational realisation.
+
+\section{Exact extension to a nearby reference}
+Let $a<b$ be consecutive squarefree integers and $h=b-a$. Bertrand's postulate gives $b\le2a$. Define
+\[
+g_{a,b}=e_a-(b/a)e_b,\qquad D_a=J_a(r_a).
+\]
+All exact extensions have slope zero. For $a<k<b$, every squarefree divisor of $k$ is less than $a$: otherwise it would equal $k$ or force $k\ge2a\ge b$. The coefficients of those divisors are fixed by the interior; Möbius inversion gives $J_k(f_a^*)=0$. Thus $r_a=D_a$ almost everywhere on $(a,b)$, where $g_{a,b}=-1$. The extension $f_a^*+D_ag_{a,b}$ recovers $(0,b)$ exactly. More precisely,
+\[
+K_b=\{v\in K_a:\ J_a(v)=0\}.
+\]
+For the equality of closures, approximate $v$ by finite combinations $v_j$ in $K_a$ and add $J_a(v_j)g_{a,b}$ to each. Continuity of the jump ensures convergence to $v$.
+
+\section{Exact marginal-cost law}
+\begin{prop}\label{p:ley}
+Let $w_a$ be the Riesz representative of $J_a$ restricted to $K_a$, so $J_a(v)=\langle v,w_a\rangle_{\Hs}$ for $v\in K_a$, and let $\kappa_a=\norm{w_a}_{\Hs}^2>0$. Then
+\begin{equation}\tag{C1}\label{eq:ley}
+T(b)^2-T(a)^2=\frac{|D_a|^2}{\kappa_a}.
+\end{equation}
+\end{prop}
+\begin{proof}
+As $J_a(g_{a,b})=-1$, the functional is nonzero. The difference between exact extensions at the two boundaries is a correction $v\in K_a$ with $J_a(v)=-D_a$. The minimum-norm correction is $v=-D_aw_a/\kappa_a$, by Cauchy--Schwarz. Since $r_a\perp K_a$, Pythagoras gives $\norm{r_a+v}_{\Hs}^2=T(a)^2+\norm{v}_{\Hs}^2$. The correction lies in the closure of the extensions at $b$ by the characterisation of $K_b$.
+\end{proof}
+The constant $\kappa_a$ measures the ability to produce a boundary difference while preserving interior answers. Its reciprocal is the minimum quadratic cost of a unit correction. The nearby correction is a witness, and every $v\in K_a$ equals $J_a(v)$ on $(a,b)$. Thus
+\begin{equation}\tag{C2}\label{eq:cotas}
+\frac{h}{ab}\le\frac1{\kappa_a}\le\norm{g_{a,b}}_{\Hs}^2\le\frac{h}{a^2}\Bigl(8+2\log\frac ah\Bigr).
+\end{equation}
+For the last estimate (v1.6, Section 5), put $U=a^2/h$. For $t<U$, the floor difference $L(t)=\lfloor t/a\rfloor-\lfloor t/b\rfloor$ is zero or one and is supported on $[ma,mb)$, $1\le m\le a/h$. Since $g_{a,b}=-L+(h/a)\lfloor t/b\rfloor$, the inequality $(x+y)^2\le2x^2+2y^2$ gives
+\[
+\int_0^U|g_{a,b}|^2\frac{dt}{t^2}\le\frac{2h}{ab}(1+\log(a/h))+\frac{2h^2U}{a^2b^2}.
+\]
+For $t\ge U$, $|g_{a,b}|\le b/a\le2$; the tail contributes at most $4/U$. Their sum is bounded by the right-hand side of (C2). Chaining (C1) over consecutive boundaries gives
+\begin{equation}\tag{C3}\label{eq:telescopio}
+T(a)^2=T(2)^2+\sum_{2\le a'<a}\frac{|D_{a'}|^2}{\kappa_{a'}},
+\end{equation}
+where $a'$ runs over squarefree integers.
+
+\section{Analytic connection}
+For a zero $\rho=\sigma+i\tau$ of $\zeta$ with $1/2<\sigma<1$, the Mellin identities
+\[
+\int_0^\infty e_d(t)t^{-\rho-1}dt=-\frac{\zeta(\rho)}{\rho d^{\rho}}=0,\qquad \int_0^\infty\chi(t)t^{-\rho-1}dt=\frac1\rho
+\]
+imply for every finite exact extension $f$ on $(0,a)$ that
+\[
+\int_a^\infty(f-\chi)t^{-\rho-1}dt=-\frac1\rho,
+\]
+since $f-\chi$ vanishes on $(0,a)$. Writing $t^{-\rho-1}=t^{1-\rho}t^{-2}$ and using Cauchy--Schwarz in $\Hs$ yields
+\[
+\frac1{|\rho|}\le\norm{f-\chi}_{\Hs}\Bigl(\int_a^\infty t^{-2\sigma}dt\Bigr)^{1/2}=\norm{f-\chi}_{\Hs}\frac{a^{1/2-\sigma}}{\sqrt{2\sigma-1}}.
+\]
+Taking the infimum gives
+\begin{equation}\tag{C4}\label{eq:mellin}
+T(a)\ge\frac{\sqrt{2\sigma-1}}{|\rho|}a^{\sigma-1/2}\qquad\text{for every boundary }a\ge2.
+\end{equation}
+The derivation uses the classical Mellin identity without assuming RH. By the symmetry $\rho\mapsto1-\bar\rho$, every off-line zero in the critical strip has a counterpart with $1/2<\sigma<1$.
+
+\section{Dichotomy and exact form of the obligation}
+\begin{teo}[Dichotomy]\label{t:dicotomia}\mbox{}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+\item Under RH, $T(a)=0$ and $D_a=0$ for every squarefree boundary $a\ge2$.
+\item If $\zeta(\rho)=0$ with $\rho=\sigma+i\tau$ and $1/2<\sigma<1$, then $T(a)\ge\sqrt{2\sigma-1}\,a^{\sigma-1/2}/|\rho|$ for every boundary $a\ge2$. In particular $T(2)>0$ and $T(a)\to\infty$.
+\end{enumerate}
+\end{teo}
+\begin{proof}
+(i) The change $t=1/x$ is an isometry from $L^2((0,\infty),dx)$ onto $\Hs$, taking $\{1/(dx)\}$ to $e_d$ and $1_{(0,1)}$ to $\chi$. Under RH, the Báez-Duarte theorem supplies regularised approximants with coefficients $-\mu(d)d^{-\varepsilon}$, supported on squarefree integers (arXiv:math/0202141, Section 2.2, pp.~3--5: first truncate, then let the regularisation tend to zero). Thus $f_n\in\V$ exists with $f_n\to\chi$ in $\Hs$. Correct the interior coefficients,
+\[
+f'_n=f_n+\sum_{d<a}(-\mu(d)-C_d(f_n))e_d,
+\]
+then the slope, $f''_n=f'_n-a\,s(f'_n)e_a$. Continuity of $C_d$ and $s$ on $\A$ ensures both corrections tend to zero in norm. Each $f''_n$ has the required interior coefficients and zero slope, so agrees with $F_a=\chi$ on $(0,a)$. Thus $T(a)\le\norm{f''_n-\chi}_{\Hs}\to0$, and $r_a=0$, $D_a=J_a(r_a)=0$. This is the argument of v1.6, Section 6, for squarefree boundaries.
+
+(ii) follows from (C4).
+\end{proof}
+\begin{cor}[Exact form of the obligation]\label{c:equivalencias}
+The following are equivalent:
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em,itemsep=1pt,topsep=1pt]
+\item RH;
+\item $T(2)=0$;
+\item $D_a=0$ for every boundary $a$;
+\item $\sup_aT(a)<\infty$;
+\item $\liminf_a\log(1+T(a))/\log a=0$;
+\item there exists $C$ with $|D_a|\le C\sqrt a$ at every sufficiently large boundary.
+\end{enumerate}
+\end{cor}
+\begin{proof}
+Theorem \ref{t:dicotomia}(i) gives (a)$\Rightarrow$(b)--(f). Equation (C3) gives (c)$\Rightarrow$(d), and (d)$\Rightarrow$(e). For (f)$\Rightarrow$(e), (C1)--(C2) imply $T(b)^2-T(a)^2\le C^2(h/a)(8+2\log a)$. Summing over boundaries gives $T(A)^2=O(1+\log^2 A)$ (compare with the integral of $(1+\log x)/x$, using $b\le2a$). If RH fails, (C4) contradicts (b) and implies $\liminf_a\log(1+T(a))/\log a\ge\sigma-1/2>0$, contradicting (e).
+\end{proof}
+Condition (f), proposed in v1.0 as an open obligation, is a form of RH. Under RH it holds with $D_a=0$. If RH fails, the following proposition shows that the optimal defects exceed $Ca^\beta$ infinitely often for every $\beta<\sigma$.
+
+\section{Defect gap and explicit witness}
+\begin{prop}[Gap]\label{p:brecha}
+Let $\rho=\sigma+i\tau$ be a zero of $\zeta$ with $1/2<\sigma<1$. For every $\beta<\sigma$ and $C>0$ there are infinitely many boundaries $a$ with $|D_a|>Ca^\beta$. Consequently, if such a zero exists,
+\[
+\limsup_a\frac{\log|D_a|}{\log a}\ge\Theta:=\sup\{\operatorname{Re}\rho:\zeta(\rho)=0,\ 0<\operatorname{Re}\rho<1\}.
+\]
+Use the convention $\log0=-\infty$.
+\end{prop}
+\begin{proof}
+It suffices to treat $1/2<\beta<\sigma$. Suppose $|D_{a'}|\le Ca'^\beta$ at every boundary $a'\ge a_1$. For consecutive $a'<b'$ with $h'=b'-a'\ge1$, (C1)--(C2) give
+\[
+T(b')^2-T(a')^2\le C^2a'^{2\beta}\frac{h'}{a'^2}(8+2\log a').
+\]
+For $x\in[a',b']$, $a'\le x\le2a'$, hence $a'^{2\beta-2}\le2x^{2\beta-2}$. The bound is at most $2C^2\int_{a'}^{b'}x^{2\beta-2}(8+2\log x)dx$. Summing yields
+\[
+T(a)^2\le T(a_1)^2+\frac{2C^2}{2\beta-1}a^{2\beta-1}(8+2\log a).
+\]
+Equation (C4) gives $T(a)^2\ge(2\sigma-1)a^{2\sigma-1}/|\rho|^2$. The exponents make the bounds incompatible for large $a$.
+\end{proof}
+\begin{obs}[Explicit witness]
+Let $m(x)=\sum_{n\le x}\mu(n)/n$. Since $C_b^{\circ}=C_a^{\circ}+\mu(a)/a=m(a)$, the explicit extension of v1.0, Section 7, satisfies
+\[
+D_a^{\exp}=-\mu(a)-aC_a^{\circ}=-a\,m(a),\qquad F_b-F_a=D_a^{\exp}g_{a,b}.
+\]
+Classically $|m(x)|\le1$; RH is equivalent to $m(x)=O(x^{-1/2+\varepsilon})$ for every $\varepsilon>0$; if $\Theta>1/2$, $m(x)=\Omega(x^{\Theta-1-\varepsilon})$. Thus $D_a^{\exp}=O(a^{1/2+\varepsilon})$ for every $\varepsilon>0$ is equivalent to RH; if RH fails $D_a^{\exp}=\Omega(a^{\Theta-\varepsilon})$. The $\sqrt a$ scale of v1.0 is the natural scale of the Mertens witness. The optimal defect is zero under RH; otherwise the limsup exponent of the optimal defect is at least $\Theta$. Equality for the optimal defect requires an additional upper bound, not supplied by the gap.
+\end{obs}
+
+\section{Finite dictionary: exact law and protocol}
+For $N\ge b$, where $b$ is the next squarefree boundary, put $K_a^{(N)}=\operatorname{span}\{e_d-(a/d)e_a:a<d\le N,\ \mu(d)\ne0\}$ and
+\[
+\begin{aligned}
+T_N(a)&=\min_{v\in K_a^{(N)}}\norm{F_a+v-\chi}_{\Hs},\\
+r_a^{(N)}&=(I-P_{K_a^{(N)}})(F_a-\chi),\qquad D_a^{(N)}=J_a(r_a^{(N)}).
+\end{aligned}
+\]
+Let $\kappa_a^{(N)}$ be the squared norm of the Riesz representative of $J_a$ on $K_a^{(N)}$. Since $J_a(e_d-(a/d)e_a)=a/d$ for $d>a$, the functional is nonzero.
+\begin{prop}[Finite law]\label{p:finita}
+For consecutive boundaries $a<b$ and $N\ge b$,
+\begin{equation}\tag{C5}\label{eq:finita}
+T_N(b)^2-T_N(a)^2=\frac{|D_a^{(N)}|^2}{\kappa_a^{(N)}}.
+\end{equation}
+As $N\to\infty$, $T_N(a)\downarrow T(a)$, $r_a^{(N)}\to r_a$, $D_a^{(N)}\to D_a$ and $\kappa_a^{(N)}\uparrow\kappa_a$.
+\end{prop}
+\begin{proof}
+For $d>b$, $e_d-(b/d)e_b=(e_d-(a/d)e_a)-(b/d)(e_b-(a/b)e_a)$ lies in $K_a^{(N)}$ and has zero jump at $a$. Hence $K_b^{(N)}\subset\ker J_a\cap K_a^{(N)}$; both have dimension $\dim K_a^{(N)}-1$, so they coincide. Moreover $g_{a,b}=-(b/a)(e_b-(a/b)e_a)\in K_a^{(N)}$ and $F_b=F_a+D_a^{\exp}g_{a,b}$. The extensions at $b$ are exactly $\{f\in F_a+K_a^{(N)}:J_a(f-\chi)=0\}$. The proof of (C1) applies in finite dimension. The kernels increase with dense union in $K_a$; strong convergence of projections yields $r_a^{(N)}\to r_a$ and $T_N(a)\downarrow T(a)$. Continuity of $J_a$ gives $D_a^{(N)}\to D_a$, and the variational expression $\kappa_a^{(N)}=\sup_{0\ne v\in K_a^{(N)}}|J_a(v)|^2/\norm v^2$ increases to $\kappa_a$.
+\end{proof}
+Every finite exact extension belongs to the span of $\{e_d:d\le N,\ \mu(d)\ne0\}$. Thus $T_N(a)\ge d_N$, where $d_N$ is the distance from $\chi$ to the span of $\{e_d:d\le N\}$ in Báez-Duarte's normalisation. Burnol proved unconditionally
+\[
+\liminf_{N\to\infty}d_N^2\log N\ge\sum_{\operatorname{Re}\rho=1/2}\frac{m_\rho^2}{|\rho|^2},
+\]
+with $m_\rho$ the multiplicity. Under RH with simple zeros, the sum equals $2+\gamma-\log4\pi\approx0.046191$; the conjectured asymptotic is $d_N^2\sim(2+\gamma-\log4\pi)/\log N$. The lower bound also applies to $T_N(a)^2$ at each fixed boundary and to the primorial chain of T.1, whose dictionary is contained in $\{d\le P_n\}$.
+
+\textbf{Experimental protocol.}
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=2pt]
+\item \emph{Arithmetic witness.} $D_a^{\exp}=-a\,m(a)$ and $\norm{F_a-\chi}^2=\sum_{k\ge a}|B_a(k)|^2/[k(k+1)]$, where $B_a(k)=F_a(k)-1$ for $k\ge a$. The tail is bounded as in v1.6, Section 7; rational coefficients permit exact evaluation of the truncated sum.
+\item \emph{Functional recovery.} Compute $T_N(a)$, $D_a^{(N)}$ and $\kappa_a^{(N)}$ by Gram matrices (Vasyunin's formula) and Schur complements for several boundaries and growing dictionaries.
+\item \emph{Internal control.} Check (C5) for each pair $(a,N)$; the numerical residual is a diagnostic of numerical error.
+\item \emph{Reading.} Record $T_N(a)^2\log N$ against $2+\gamma-\log4\pi$ and the evolution of $D_a^{(N)}$. Under RH these costs and defects tend to zero at fixed $a$; a zero with $\sigma>1/2$ imposes the floor (C4) independently of $N$. Finite calculations concern rates; Corollary \ref{c:equivalencias} governs the limiting statement.
+\end{enumerate}
+
+\section{Unconditional bound on extension cost}
+\begin{prop}[Arithmetic saving]\label{p:incondicional}
+There is $k>0$ such that for every boundary $a\ge2$,
+\[
+T(a)\ll\sqrt a\,e^{-k\sqrt{\log a}}.
+\]
+In particular $T(a)=O_B(\sqrt a/(\log a)^B)$ for every $B>0$.
+\end{prop}
+\begin{proof}
+Use two classical consequences of the zero-free region: $M(x)=\sum_{n\le x}\mu(n)\ll x e^{-c\sqrt{\log x}}$ for some $c>0$, and by partial summation and $m(\infty)=0$,
+\[
+m(x)=\frac{M(x)}x-\int_x^\infty\frac{M(t)}{t^2}dt\ll e^{-c\sqrt{\log x}},
+\]
+reducing $c$ if necessary. Choose $0<k\le c/8$, $L=e^{k\sqrt{\log a}}$, $Y=a/L$ and $R=aL^2$. For $a\le t\le R$,
+\[
+F_a(t)-\chi(t)=-\sum_{d\le Y}\mu(d)\{t/d\}-\sum_{Y<d<a}\mu(d)\{t/d\}+aC_a^{\circ}\{t/a\}-1.
+\]
+The first sum is bounded by $Y=a/L$. For the second, $d\mapsto\{t/d\}$ has total variation at most $1+2t/Y$ on $[Y,a]$: its continuous part contributes at most $t/Y$ and there are at most $t/Y+1$ unit jumps. Abel summation yields
+\[
+\Bigl|\sum_{Y<d<a}\mu(d)\{t/d\}\Bigr|\ll\sup_{Y\le u\le a}|M(u)|\Bigl(1+\frac tY\Bigr)\ll a e^{-c\sqrt{\log Y}}L^3.
+\]
+For large $a$, $\log Y\ge\tfrac12\log a$, so $e^{-c\sqrt{\log Y}}\le L^{-5}$ and the second sum is $\ll a/L^2$. The third satisfies $|aC_a^{\circ}|=|a\,m(a)-\mu(a)|\ll a e^{-c\sqrt{\log a}}+1\ll a/L$. Thus $|F_a-\chi|\ll a/L$ on $[a,R]$. For $t>R$ use $|F_a-\chi|\le a+|aC_a^{\circ}|+1\ll a$. Since $F_a-\chi$ vanishes on $(0,a)$,
+\[
+T(a)^2\le\norm{F_a-\chi}_{\Hs}^2\ll\frac{a^2}{L^2}\int_a^\infty\frac{dt}{t^2}+a^2\int_R^\infty\frac{dt}{t^2}=\frac a{L^2}+\frac{a^2}{R}\ll\frac a{L^2}.\qedhere
+\]
+\end{proof}
+This improves the $O(\sqrt a)$ bound of v1.6, Section 7. The saving comes from classical Möbius cancellation in the zero-free region and is subpolynomial; it is compatible with the lower bound (C4) imposed by an off-line zero. Wider zero-free regions improve the saving.
+
+\section{Dyadic sum of boundary differences}
+For $X\ge2$, let $a_X$ be the first squarefree boundary at least $X$, and put $h_a=b-a$ for consecutive boundaries. Define the quadratic sum on the octave $[X,2X)$:
+\[
+\mathcal E(X)=\sum_{\substack{X\le a<2X\\\mu(a)\ne0}}\frac{h_a|D_a|^2}{a^2}.
+\]
+\begin{prop}[Dyadic sum law]\label{p:diadica}
+For every $X\ge2$,
+\begin{equation}\tag{C6}\label{eq:diadica}
+\tfrac12\mathcal E(X)\le T(a_{2X})^2-T(a_X)^2\le(8+2\log2X)\mathcal E(X).
+\end{equation}
+\end{prop}
+\begin{proof}
+The boundaries $a_X\le a<a_{2X}$ are precisely the squarefree integers in $[X,2X)$. Equation (C3) gives the increment as $\sum |D_a|^2/\kappa_a$. By (C2) and $b\le2a$, $h_a/(2a^2)\le1/\kappa_a\le(h_a/a^2)(8+2\log(a/h_a))\le(h_a/a^2)(8+2\log2X)$.
+\end{proof}
+\begin{cor}[Dyadic criterion]\label{c:diadico}
+RH is equivalent to $\mathcal E(2^j)=O_\varepsilon(2^{\varepsilon j})$ for every $\varepsilon>0$.
+\end{cor}
+\begin{proof}
+Under RH, $D\equiv0$ and $\mathcal E\equiv0$. Conversely (C6) gives
+\[
+T(a_{2^J})^2=T(2)^2+\sum_{1\le j<J}(T(a_{2^{j+1}})^2-T(a_{2^j})^2)=O_\varepsilon(J2^{\varepsilon J}).
+\]
+Since $T$ is nondecreasing along boundaries by (C1), $T(a)=O_\varepsilon(a^\varepsilon)$ for every $\varepsilon>0$. A zero with $1/2<\sigma<1$ contradicts (C4) on choosing $\varepsilon<\sigma-1/2$.
+\end{proof}
+The dyadic sum groups pending differences by octaves of scale. Equation (C6) translates their growth into cost growth with at most a logarithmic loss.
+
+\section{Mirror cascade and arithmetic quadratic sum}
+Let $p_n$ denote the primes in increasing order, $P_n=\prod_{i=1}^n p_i$, and $m_n(x)=\sum_{d\mid P_n,\ d\le x}\mu(d)/d$, $\delta_n=\prod_{q\le p_n}(1-1/q)$ and $m(x)=\sum_{k\le x}\mu(k)/k$. Both sums are zero for $0<x<1$.
+\begin{prop}[Mirror cascade]\label{p:cascada}
+Let $p=p_{n+1}$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=1pt,topsep=2pt]
+\item $m_{n+1}(x)=m_n(x)-\dfrac1p m_n(x/p)$.\hfill\textup{(C7)}
+\item $m_n(x)=m(x)$ for $1\le x<p_{n+1}$, and $m_n(x)=\delta_n$ for $x\ge P_n$.
+\item For $\operatorname{Re}s>1$, $\displaystyle\int_1^\infty m_n(x)x^{-s}dx=\frac1{s-1}\prod_{q\le p_n}(1-q^{-s})$. Each step multiplies by $(1-p^{-s})$; in the limit $\displaystyle\int_1^\infty m(x)x^{-s}dx=\frac1{(s-1)\zeta(s)}$.
+\item With $A_n(X)=\int_X^{2X}m_n(t)^2dt$ and $B_{n,p}(X)=\int_X^{2X}m_n(t)m_n(t/p)dt$,
+\[
+A_{n+1}(X)=A_n(X)+\frac1p A_n(X/p)-\frac2p B_{n,p}(X),\tag{C8}
+\]
+\[
+\Bigl(\sqrt{A_n(X)}-\sqrt{A_n(X/p)/p}\Bigr)^2\le A_{n+1}(X)\le\Bigl(\sqrt{A_n(X)}+\sqrt{A_n(X/p)/p}\Bigr)^2.
+\]
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(i) The divisors of $P_{n+1}$ are $d$ and $pd$ with $d\mid P_n$, and $\mu(pd)=-\mu(d)$. (ii) Every squarefree $d<p_{n+1}$ divides $P_n$; for $x\ge P_n$ all divisors contribute and their weighted sum is $\delta_n$. (iii) Integrate termwise: $\int_d^\infty x^{-s}dx=d^{1-s}/(s-1)$. Absolute convergence holds for $\operatorname{Re}s>1$, and $\sum\mu(d)d^{-s}=1/\zeta(s)$. (iv) Square (C7), integrate and use $\int_X^{2X}m_n(t/p)^2dt=pA_n(X/p)$. Cauchy--Schwarz applied to $B_{n,p}$ gives the envelope.
+\end{proof}
+In the coordinate $y=\log x$, the normalisation $v_n(y)=e^{y/2}m_n(e^y)$ turns (C7) into $v_{n+1}(y)=v_n(y)-p^{-1/2}v_n(y-\log p)$. For $v=m_n$ or $m$ and a finite interval $[X,Y]$, $1\le X<Y$, Plancherel applied to $e^{y/2}v(e^y)1_{[\log X,\log Y]}(y)$ gives the rigorous identity
+\[
+\int_X^Y|v(x)|^2dx=\frac1{2\pi}\int_{\mathbb R}\left|\int_X^Y v(x)x^{-1/2-i\tau}dx\right|^2d\tau.
+\]
+The Euler product in (iii) concerns the untruncated transform for $\operatorname{Re}s>1$. A critical-line limit requires square integrability or regularisation, since $m_n$ has constant tail $\delta_n>0$. The finite-block identity gives a spectral reading; the following criterion is established by absolute convergence over octaves.
+\begin{prop}[Integral criterion]\label{p:integral}
+RH is equivalent to the assertion that, for every $\varepsilon>0$,
+\[
+\mathcal A(X)=\int_X^{2X}m(t)^2dt=O_\varepsilon(X^\varepsilon).
+\]
+\end{prop}
+\begin{proof}
+Under RH, $m(x)=O(x^{-1/2+\varepsilon})$ (Observation 5), hence $\mathcal A(X)\ll X^{2\varepsilon}$. Conversely, on each octave $[2^j,2^{j+1}]$, with $\sigma=\operatorname{Re}s$, Cauchy--Schwarz yields
+\[
+\int_{2^j}^{2^{j+1}}|m(x)x^{-s}|dx\le\sqrt{\mathcal A(2^j)}\Bigl(\int_{2^j}^{2^{j+1}}x^{-2\sigma}dx\Bigr)^{1/2}\ll2^{j(\varepsilon/2+1/2-\sigma)}.
+\]
+The octave series converges locally uniformly in $\operatorname{Re}s>1/2+\varepsilon/2$, so the Mellin integral is holomorphic there. By (iii) and the identity theorem, $(s-1)\zeta(s)\int_1^\infty m(x)x^{-s}dx=1$ in that half-plane. A zero there would imply $0=1$. As $\varepsilon$ is arbitrary, every nontrivial zero has real part at most $1/2$; symmetry completes RH.
+\end{proof}
+\begin{center}\small
+\begin{minipage}{\linewidth}\centering
+\begin{tabular}{lrrrr}\toprule
+& \multicolumn{2}{c}{$X=10^4$} & \multicolumn{2}{c}{$X=10^5$}\\\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Primes included through & $A_n(X)$ & $X\delta_n^2$ & $A_n(X)$ & $X\delta_n^2$\\\midrule
+2 & 2,500.000 & 2,500.000 & 25,000.000 & 25,000.000\\
+3 & 1,111.111 & 1,111.111 & 11,111.111 & 11,111.111\\
+5 & 711.111 & 711.111 & 7,111.111 & 7,111.111\\
+11 & 431.776 & 431.776 & 4,317.760 & 4,317.760\\
+29 & 250.637 & 249.473 & 2,494.735 & 2,494.733\\
+97 & 128.048 & 144.763 & 1,433.308 & 1,447.625\\
+$\sqrt{2X}$ (139; 443) & 122.045 & 124.022 & 780.894 & 834.238\\
+$2X$ (19,997; 199,999) & 0.018720 & 32.106 & 0.017616 & 211.508\\\bottomrule
+\end{tabular}
+\smallskip
+
+\textbf{Table 1.} Cascade quadratic sum on $[X,2X]$. The last row is $\mathcal A(X)$.
+\end{minipage}
+\end{center}
+For $P_n\le X$, Proposition \ref{p:cascada}(ii) gives $A_n(X)=X\delta_n^2$ exactly, as in the first four rows. The table compares intermediate stages numerically with $X\delta_n^2$. The final value reaches $\mathcal A(X)\approx0.018$ after including primes through $2X$: a decrease of about five orders of magnitude relative to the first stage at $X=10^4$ and six at $X=10^5$. Identity (C8) measures compensation between the inherited copy and its rescaled reflection. Compensation is cumulative and allows local increases. Double precision is used; the final row agrees with the 40-digit recalculation in the displayed digits (\texttt{cascada\_energia.py}).
+\begin{prop}[Collective compensation balance]\label{p:balance}
+Set $m_0(x)=1_{[1,\infty)}(x)$ and $A_0(X)=X$ for $X\ge1$. Let $N$ count the primes not exceeding $2X$. Then
+\[
+\mathcal A(X)=X-\sum_{n=0}^{N-1}\frac{2B_{n,p_{n+1}}(X)-A_n(X/p_{n+1})}{p_{n+1}}.
+\]
+The step $n\to n+1$ strictly decreases $A_n(X)$ if and only if $2B_{n,p}(X)>A_n(X/p)$. Equality is the exact compensation threshold; the reverse strict inequality yields an increase.
+\end{prop}
+\begin{proof}
+Subtract $A_n(X)$ from (C8) and telescope. For $t\in[X,2X]$, apart from endpoints irrelevant to integration, every squarefree $d\le t$ has all prime factors included. Hence $m_N(t)=m(t)$ and $A_N(X)=\mathcal A(X)$. The decrease criterion follows from $p>0$.
+\end{proof}
+On the block $X=10^4$, the observed values are $A_{p_n=131}\simeq121.996526$ and $A_{p_n=137}\simeq122.008505$. This local increase is reproduced with \texttt{verificar\_balance.py} and participates in the cumulative balance. The global criterion is collective recovery of $X$ with remainder $O_\varepsilon(X^\varepsilon)$; estimating the cross terms is the asymptotic task.
+\begin{obs}[Direct primorial sieve]
+The combination $f_n=-\sum_{d\mid P_n}\mu(d)e_d$ satisfies $f_n(t)=\Phi_n(t)-\delta_n t$, where $\Phi_n(t)$ counts the integers $k\le t$ coprime to $P_n$. On $[1,p_{n+1})$, $\Phi_n=1$, hence $f_n-\chi=-\delta_n t$ and
+\[
+\norm{f_n-\chi}_{\Hs}^2\ge\delta_n^2(p_{n+1}-1)\longrightarrow\infty,
+\]
+since $\delta_n\sim e^{-\gamma}/\log p_n$ (Mertens). The direct sieve fixes its jumps and retains the residual slope $\delta_n$, the same tail as in Proposition \ref{p:cascada}(ii). Functional recovery by projection reorganises the coefficients.
+\end{obs}
+\begin{obs}[Variational mirror bound]
+Let $V_n=\operatorname{span}\{e_d:d\mid P_n\}$, $u_n^*=\chi-P_{V_n}\chi$, $Q_n=\norm{u_n^*}^2$, $f_n^*=P_{V_n}\chi$ and $\mathcal D_pf(t)=f(t/p)$, so $\mathcal D_pe_d=e_{pd}$. For nonzero $w\in\mathcal D_pV_n$, $Q_n-Q_{n+1}\ge|\langle u_n^*,w\rangle|^2/\norm w^2$. The maximum of the quotient on $\mathcal D_pV_n$, divided by $Q_n$, is the T.1 mirror bound $\mu_p=m_0$. Choosing $w=\mathcal D_pf_n^*$, with $\norm{\mathcal D_pf_n^*}^2=(1-Q_n)/p$, gives
+\[
+\beta_p=\frac{p|\langle u_n^*,\mathcal D_pf_n^*\rangle|^2}{Q_n(1-Q_n)},\qquad \beta_p\le\mu_p\le\eta_p,
+\]
+where $\eta_p=(Q_n-Q_{n+1})/Q_n$ (when the denominators are positive), with coupling
+\[
+\langle u_n^*,\mathcal D_pf_n^*\rangle=\int_p^\infty u_n^*(t)\frac{dt}{t^2}-\langle u_n^*,\mathcal D_pu_n^*\rangle.
+\]
+The coupling separates the residual's response to the new horizon from its autocorrelation under dilation.
+\end{obs}
+
+
+\input{integracion_EN}\clearpage
+\par\part{Sufficiency of inheritance and corroboration}
+\section{An integrated image of recovery}
+Reflection, comparison and foci permit distinctions between relations. Self-referential resolution constitutes a singularity with its own radius; its normalisation permits subsequent comparisons. The laboratories realise particular operations of this thread. In the primorial model, periodic return and weight splitting are exact identities; in capsules, the interior query is represented by one slope and a kernel of exterior reorganisations. Minimum economy compares procedures recovering the same answers. The tree distinguishes the addition of edges from the evolution of inherited relations; functional recovery requires control of the latter. The gravitational correspondence and the graph and Navier--Stokes models guide transfer questions under their own contracts.
+\begin{center}\small
+\begin{tabular}{@{}p{.28\linewidth}p{.66\linewidth}@{}}\toprule
+Determinant & Realisation and scope \\\midrule
+ROSI & Recoverable signature, observation contract and cost of recovering identical answers.\\
+Mirrors / tesseract & Primorial copying, parity, return and Möbius cascade. Exact identities.\\
+Spheres / radius & Inverse scale, covariance and observation weights; declared functional norm.\\
+Capsules / graphs & Reorganisation kernel, rank-one compensation and marginal cost.\\
+Saturation & Exact reduction of the arithmetic interface; conceptual gravitational correspondence.\\
+Global closure & Analytic equivalences and an open asymptotic target.\\\bottomrule
+\end{tabular}
+\end{center}
+\section{Research programme: compensation at every scale}
+The current target can be expressed with $m(t)=\sum_{k\le t}\mu(k)/k$:
+\begin{equation}\tag{C9}\label{eq:vigente}
+\int_X^{2X}|m(t)|^2\,dt\le C_\varepsilon X^\varepsilon\quad\text{for every }\varepsilon>0,\ X\ge2.
+\end{equation}
+The integral criterion proves its equivalence with RH. This estimate still requires an autonomous proof. The research routes complement one another: control fixed foci of optimal residuals, establish a radial transfer specific to the sieve, prove divergent cumulative recovery, or control the exact extension cost and the cascade's cross balances. Individual balance steps may increase; collective compensation is the quantitative object.
+\textbf{Questions for critical discussion.} Which arithmetic property preserves cancellation of a fixed relation as the reference expands? Can extension cost be bounded without assuming RH? Which hypotheses on coupling between a configuration and its copy suffice for (C9)? Corroboration of identities, counterexamples, bibliographic comparison and proofs with explicit hypotheses are invited. The programme is offered as an intelligible research trajectory: intuitions guide the objects, operations produce statements, and proof determines their scope.
+\textbf{Evidence and reproducibility.} Historical Arb data reach $p=19$ (192 bits); published radial ratios reach $p=17$ (double precision). The v1.6 verifier records 3467 rational checks; the v1.3 annex records 298 exact rational transitions on small blocks and 2262 numerical transitions for $X=10^4$, with 88 local increases under its tolerance. The 40-digit results correspond to the two published blocks. Execution files are preserved; this edition's checks are not presented as a new Arb certification. Experiments are finite; theorems determine asymptotic scope.
+\textbf{Editorial traceability.} The v2.0 base integrates the bilingual v1.5 mathematical text, the new v1.6 sections and corrected closure annex v1.3. Equations (C1)--(C9) and propositions C.* refer to the capsule route. Original equation and result numbers from v1.5 are retained to facilitate comparison. The tensor matrix $K_n$ and extension kernel $K_a$ are distinguished by context; $D_n(d,p)$ is the edge defect and $D_a$ the boundary defect. $B_n$ denotes the sieve reading and $B_{n,p}$ the cross balance. Historical files are preserved; earlier epistemological references are cited as recorded in the recovered internal sources, without claiming a new exhaustive archival audit or bibliographic originality. Global functional sufficiency is the research target; this manuscript supplies its mechanisms and characterisations.
+
+\clearpage
+\small\setlength{\parskip}{2pt}\section*{References and traceability}\label{references-and-traceability}
+
+{[}1{]} L. Báez-Duarte (2003), \emph{A strengthening of the
+Nyman--Beurling criterion for the Riemann hypothesis}, Rend. Lincei 14,
+5--11. \href{https://arxiv.org/abs/math/0202141}{arXiv:math/0202141}.
+
+{[}2{]} A. Weingartner (2007), \emph{On a question of Balazard and Saias
+related to the Riemann hypothesis}, Adv. Math. 208(2), 905--908.
+\href{https://www.sciencedirect.com/science/article/pii/S0001870806001046}{Article}.
+
+{[}3{]} M. Balazard (2018), \emph{An arithmetical function related to
+Báez-Duarte's criterion for the Riemann hypothesis}.
+\href{https://arxiv.org/abs/1812.04309}{arXiv:1812.04309}.
+
+{[}4{]} Endless Monkey Project, T.1 v1.4, local inheritance supplement
+(A1--A5), T.1.5 Jensen and Arb audit, 28 Nov.~2026.
+\href{https://github.com/EndlessMonkeyProyect/programa-geometria-relacional/issues/16}{Dossier
+/ Issue 16}.
+
+{[}5{]} Endless Monkey Project, Annex T.1 v1.5: Krylov-space recovery
+supplement, Arb verifier and certificates for p ≤ 5 and p ≤ 19, run 1
+Dec.~2026.
+
+{[}6{]} Endless Monkey Project, R--01/R--02, Las escalas relacionales de
+la criba, 17 Nov.~2026; R--03, Herencia espectral, normalización y
+ubicación de los ceros, 18 Nov.~2026. Historical dossier / Issue 16.
+
+{[}7{]} Endless Monkey Project, \nolinkurl{COMPENDIO_RIEMANN_CME_2026-11-21.md},
+sections 4--8; \nolinkurl{PUENTE_GRANULARIDAD_TRES_VENTANAS_2026-11-21.md}.
+Internal working documents.
+
+{[}8{]} Endless Monkey Project, \emph{Canonical Generative Core}, v0.1,
+September 2026, §§15--16. Internal file
+\texttt{nucleo\_generativo\_canonico\_v0\_1.md}.
+
+{[}9{]} Endless Monkey Project, \emph{PGR --- Canonical Vocabulary},
+v0.1, section ``Radius, identity and inheritance''; \emph{Canonical
+formalization: reflection, cardinality, capsules and mass}, §§22--24.
+Internal files.
+
+{[}10{]} Endless Monkey Project, \emph{Total Image 3.9}, §9.4, ``The
+flywheel and organizational sensitivity.'' Internal file.
+
+{[}11{]} Endless Monkey Project, \emph{Programme mechanisms and the rule
+of elimination across scales}, second route;
+\href{https://github.com/EndlessMonkeyProyect/programa-geometria-relacional/blob/main/2026-10-24/02_REALIZACIONES/01_cubo_de_espejos/CME-002_pared_que_se_corre/CME-002_Pared_que_se_corre.md}{CME--002:
+moving wall};
+\href{https://github.com/EndlessMonkeyProyect/programa-geometria-relacional/blob/main/laboratorios/laboratorio_optica_radios_v5_1/README.md}{optical
+laboratory v5.1}. Links inherited from the dossier, not revalidated in
+this edition.
+
+{[}12{]} Endless Monkey Project, \emph{Uncertainty as generative
+structure: radius, inheritance and resolution in the Riemann dossier},
+ontological supplement v1.0, 3 December 2026, §§1--8 (Spanish original).
+Direct source of this integration; sign in §7 corrected in R4.
+
+{[}13{]} \emph{Foundational exploration: architecture of reality}, 14
+April 2025, pp.~11--16, 25--28; \emph{From indefinition to singularity},
+PGR Canonical Vocabulary v0.2, 1 December 2026, §§1--15. Version 0.2 was read in full for this edition and is included unchanged as a source. The foundational manuscript is cited through the provenance recorded there and in {[}12{]}.
+\section*{Additional references for the capsule route}
+J.-F. Burnol, \emph{A lower bound in an approximation problem involving the zeros of the Riemann zeta function}, \href{https://arxiv.org/abs/math/0103058}{arXiv:math/0103058}.\par
+L. Báez-Duarte, M. Balazard, B. Landreau, E. Saias, \emph{Notes sur la fonction $\zeta$ de Riemann 3}, Adv. Math. 149 (2000), 130--144.\par
+S. Bettin, J. B. Conrey, D. W. Farmer, \emph{An optimal choice of Dirichlet polynomials for the Nyman--Beurling criterion}, \href{https://arxiv.org/abs/1211.5191}{arXiv:1211.5191}.\par
+H. L. Montgomery, R. C. Vaughan, \emph{Multiplicative Number Theory I}, Cambridge University Press, 2007, ch. 2, 6.\par
+Endless Monkey Project / Relational Geometry Program, T.1-HC v1.6 and closure annex v1.3 (3 Dec. 2026); \href{https://github.com/EndlessMonkeyProyect/programa-geometria-relacional/issues/16}{Issue 16}.\par
+\par{[}14{]} Endless Monkey Project, \emph{Restitution of the Ontological Language}, PGR Canonical Language v0.1, 1 December 2026, §§1--6, antecedent of v2.2 (Spanish); v0.2 in [13] governs this edition.\par{[}15{]} \emph{T.1-HC Review Request EN v1.0}, §9 and Corollary 9.7; v1.2, §§12--15; note v2.1-R, §§4--8; R--03/T.1-HC bridge v1.0, §§3--6, 3 December 2026. Sources for the integrated sections.\par{[}16{]} \emph{Where is the minimum?}, 12 November 2026, construction and lower-bound certificates under a common contract; historical antecedent recorded in the dossier.\par
+\vspace{1em}\textbf{Endless Monkey Project / Relational Geometry Program}
+\end{document}

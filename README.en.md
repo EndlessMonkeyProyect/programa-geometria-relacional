@@ -2,7 +2,11 @@
 
 [Leer este repositorio en español](README.md).
 
-## Relational scales and the Riemann hypothesis · November 17, 2026
+## Riemann research line · current development: T.1-HC v2.3
+
+The [research line guide](riemann/README.en.md) presents the program's progression. [T.1-HC v2.3](riemann/t1_hc/06_T1_HC_v2_3/README.md) develops scale comparison, relational radius, inheritance, and recovery through arithmetic and Hilbert-space formulations. The bilingual edition includes the [English manuscript](riemann/t1_hc/06_T1_HC_v2_3/manuscritos/T1_HC_v2_3_EN.pdf), [Spanish manuscript](riemann/t1_hc/06_T1_HC_v2_3/manuscritos/T1_HC_v2_3_ES.pdf), sources, verifiers, and a request for independent mathematical review. [Guía en español](riemann/README.md).
+
+### R–01 to R–03 · earlier development
 
 The [delivery guide](2026-11-17_escalas_relacionales_riemann/README.en.md) introduces a [Spanish sieve formalization](2026-11-17_escalas_relacionales_riemann/FORMALIZACION_R01_R02_ES.md) ([PDF](2026-11-17_escalas_relacionales_riemann/FORMALIZACION_R01_R02_ES.pdf)) and the accompanying reflection [“One Number per Zero”](2026-11-17_escalas_relacionales_riemann/REFLEXION_UN_NUMERO_POR_CERO_ES.md) ([PDF](2026-11-17_escalas_relacionales_riemann/REFLEXION_UN_NUMERO_POR_CERO_ES.pdf)). The papers develop exact discrepancy inheritance across sieve scales, prime counting, and a reading of zeta-zero symmetry. Two verifiers reproduce the finite calculations; the Riemann hypothesis remains open.
 

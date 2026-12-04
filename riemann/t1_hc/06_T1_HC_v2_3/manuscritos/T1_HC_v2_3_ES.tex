@@ -1,0 +1,1416 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,xcolor,fancyhdr,booktabs,enumitem}
+\usepackage[spanish,es-noquoting,es-nodecimaldot,es-noshorthands,es-lcroman]{babel}
+\usepackage{hyperref}
+\geometry{left=25mm,right=25mm,top=23mm,bottom=24mm}
+\definecolor{ink}{HTML}{183543}\definecolor{teal}{HTML}{126B69}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,
+  pdftitle={T.1-HC v2.3 - Radio heredado y recuperación funcional},
+  pdfauthor={Le Matt Ansatz Di Ego}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink} PROGRAMA DE GEOMETRÍA RELACIONAL}
+\fancyhead[R]{\small\color{ink} T.1-HC / v2.3}
+\fancyfoot[L]{\small Le Matt Ansatz Di Ego}\fancyfoot[R]{\small\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\allowdisplaybreaks
+\newcommand{\RH}{\mathrm{RH}}\newcommand{\V}{\mathcal V}\newcommand{\A}{\mathcal A}
+\newcommand{\Hs}{H}\newcommand{\norm}[1]{\lVert #1\rVert}
+\theoremstyle{plain}
+\newtheorem{teo}{Teorema}\newtheorem{cor}[teo]{Corolario}\newtheorem{prop}[teo]{Proposición}
+\theoremstyle{definition}\newtheorem{obs}[teo]{Observación}
+\renewcommand{\proofname}{Demostración}
+
+\usepackage{longtable,array,calc,tikz,titlesec}
+\usepackage{mathrsfs}
+\usepackage{iftex}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\newcommand{\J}{\mathcal J}\newcommand{\Z}{\zeta(2)}
+\ifPDFTeX
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{220E}{\ensuremath{\square}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03C7}{\ensuremath{\chi}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^2}}
+\else
+\usepackage{newunicodechar}
+\newunicodechar{→}{\ensuremath{\to}}
+\newunicodechar{≤}{\ensuremath{\le}}
+\newunicodechar{≥}{\ensuremath{\ge}}
+\newunicodechar{∎}{\ensuremath{\square}}
+\newunicodechar{−}{\ensuremath{-}}
+\newunicodechar{ε}{\ensuremath{\varepsilon}}
+\newunicodechar{χ}{\ensuremath{\chi}}
+\newunicodechar{μ}{\ensuremath{\mu}}
+\newunicodechar{²}{\ensuremath{^2}}
+\fi
+\setcounter{tocdepth}{1}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{teal}}{\thesubsection}{.6em}{}
+\titleformat{\part}[display]{\huge\bfseries\color{ink}}{}{0pt}{}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\begin{document}\unaccentedoperators
+{\small\color{teal}\textbf{MANUSCRITO INTEGRADO \ensuremath{\cdot} T.1-HC v2.3 \ensuremath{\cdot} 4 DE DICIEMBRE DE 2026}}\\[14pt]
+{\Huge\bfseries\color{ink} De la indefinición a la singularidad}\\[6pt]
+{\LARGE\color{ink} Del radio heredado a la recuperación funcional}\\[10pt]
+{\large Autorreferencia, normalización y economía de la información}\\[12pt]
+Le Matt Ansatz Di Ego\\
+Endless Monkey Project / Relational Geometry Program\\
+Manuscrito para corroboración y discusión matemática independiente
+\par\vspace{6pt}\hrule\vspace{10pt}
+\textbf{Resumen.} La reflexión interna hace posible la comparación de escalas; el radio emerge como expresión de esas escalas. Cuando una organización resuelve sus relaciones mediante autorreferencia y adquiere radio propio, se reconoce como singularidad. El radio expresa la estructura resuelta que se hereda; la normalización permite reconocerla como unidad respecto de sí misma y como proporción frente a otra referencia. Esta genealogía orienta realizaciones aritméticas en el espacio de Báez-Duarte: hipercubos de divisores, clases de divisibilidad, retorno periódico, cápsulas de reproducción exacta, árbol de herencia y primeros retornos de Mersenne. La recuperación funcional y el costo marginal se cuantifican por proyecciones, sumas cuadráticas y complementos de Schur. Se integran las demostraciones previas, la comparación entre referencias simples y compuestas y los certificados finitos. La suficiencia funcional en el límite equivale a la hipótesis de Riemann (RH). La estimación global correspondiente constituye el objetivo cuantitativo de investigación. Se solicita corroboración de los resultados y de sus correspondencias.
+\par\textbf{Palabras clave.} Indefinición, radio relacional, ROSI, herencia, Möbius, periodicidad, cápsula, recuperación funcional.
+\vspace{8pt}
+\begin{center}
+\begin{tikzpicture}[>=stealth, every node/.style={align=center,font=\small}]
+\node[draw=teal,rounded corners=4pt,minimum width=44mm,minimum height=9mm] (a) at (0,0) {Indefinición / reflexión};
+\node[draw=teal,rounded corners=4pt,minimum width=44mm,minimum height=9mm] (b) at (5.3,0) {Radio / comparación};
+\node[draw=teal,rounded corners=4pt,minimum width=44mm,minimum height=9mm] (c) at (5.3,-1.3) {Singularidad / radio propio};
+\node[draw=teal,rounded corners=4pt,minimum width=44mm,minimum height=9mm] (d) at (0,-1.3) {Normalización / herencia};
+\draw[->,thick,teal] (a)--(b);\draw[->,thick,teal] (b)--(c);\draw[->,thick,teal] (c)--(d);\draw[->,dashed,teal] (d)--(a);
+\end{tikzpicture}
+\par\small El radio resuelto sostiene una unidad que puede actuar como nueva referencia.
+\end{center}
+\textbf{Guía de lectura.} Las partes I--III fijan la genealogía, la recuperación funcional y las cápsulas. La parte IV integra el árbol de herencia, los primeros retornos, la normalización, la economía y el puente espectral. La parte V reúne las preguntas de revisión y las fuentes.
+\clearpage\tableofcontents\clearpage
+\par\part{La generación de referencias}
+\section{Imagen conceptual: de la indefinición a la singularidad}\label{imagen-conceptual-de-la-incertidumbre-al-recierre}
+
+\subsection{La totalidad y la primera
+comparación}\label{la-totalidad-y-la-primera-comparaciuxf3n}
+
+La totalidad se reconoce como unidad cuya naturaleza relacional permanece indefinida. Su reflexión interna admite comparaciones de escala; el radio emerge como expresión de esas escalas y de la información relacional que permite compararlas. La coincidencia de relaciones puede constituir focos de incertidumbre: varias procedencias o soluciones comparten una condición observable. Cuando una organización resuelve sus relaciones en un radio propio y sostiene su autorreferencia, se constituye una singularidad. El radio expresa su identidad relacional, es decir, la estructura de relaciones resueltas que permite reconocerla. La normalización expresa la unidad respecto de sí misma y la proporción respecto de otra referencia. Esta formulación sigue el documento rector v0.2 del 1 de diciembre de 2026 [13], §§1--8. Una partición simétrica permite reconocer la mitad respecto del todo y el todo como dos respecto de la mitad: una relación determina ambas proporciones y su complemento. Cada realización matemática declara sus hipótesis.
+
+Una magnitud puede estar determinada mientras su orientación permanece
+abierta: \(x^2=r^2\) admite \(x=\pm r\) si \(r>0\). En el laboratorio de
+esferas, tres referencias no colineales y distancias compatibles a una
+cuarta pueden determinar dos posiciones especulares respecto de su
+plano. Una referencia adicional puede distinguirlas. En el laboratorio
+del cubo, la copia de un cuadrado en un plano paralelo preserva sus
+relaciones y añade otra dirección; con separación igual al lado se
+obtiene un cubo. Son realizaciones distintas del mecanismo de
+comparación.
+
+\textbf{Unidad en indefinición → reflexión y comparación de escalas → radio, diferencias y relaciones → focos de incertidumbre → organización autorreferida → singularidad con radio propio → normalización y herencia → nueva referencia.}
+
+\subsection{Incertidumbre, singularidad y
+radio}\label{incertidumbre-singularidad-y-radio}
+
+Una coincidencia de manifestaciones bajo una consulta puede dejar
+abiertas varias procedencias. En la ontología del programa, una
+singularidad es una organización con cierre propio capaz de sostener sus
+relaciones; la cápsula representa esa unidad, su frontera y sus
+continuaciones admisibles. El radio propio expresa su identidad
+relacional; la magnitud relativa del radio expresa su escala. Una unidad
+exteriormente determinada puede conservar incertidumbre interior. El salto aritmético es una lectura de una diferencia bajo un contrato matemático. La identificación con una singularidad física requiere su propio puente verificable.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Nivel
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Objeto y sentido
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Indefinición original & Condición ontológica anterior a la distinción \\
+Incertidumbre relacional & Posibilidades compatibles con las relaciones
+conocidas bajo una consulta \\
+Resto de recuperación & Diferencia respecto de un objetivo en un modelo
+explícito \\
+\end{longtable}
+
+Una diferencia reconocible y recuperable bajo un contrato de consulta
+constituye información. La herencia conserva las relaciones necesarias
+para recuperar las respuestas admitidas. La economía compara el costo de
+recuperar esas mismas respuestas y continuaciones; se determina mediante
+las operaciones y las consultas conservadas. El cierre propio expresa una resolución suficiente bajo el contrato. La nueva comparación examina si las relaciones resueltas se conservan y qué diferencias requieren otra organización. Lo heredado es el radio como estructura resuelta, incluidos los múltiplos comunes y particulares; la divisibilidad constituye aquí una realización aritmética.
+
+La genealogía del radio ya distingue el margen de diferencia de una
+identidad, su proporción frente a otra referencia y su eventual magnitud
+física. El Núcleo generativo canónico (septiembre, §§15--16) sitúa
+escala y orientación antes de las magnitudes dinámicas {[}8{]}. El
+lenguaje canónico distingue el radio como estructura relacional resuelta
+de su valor numérico {[}9{]}. Imagen Total 3.9 (§9.4) cuantifica la
+sensibilidad de una organización al girar respecto de un eje {[}10{]}.
+En el laboratorio de esferas se estudia la reconstruibilidad al variar
+el radio; en CME--002 la pared móvil cambia el marco de observación
+{[}7,11{]}.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Nivel
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Operación
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Qué se conserva o se mide
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+ROSI / distinción & Comparar y recuperar & Firma de una diferencia bajo
+consulta \\
+Caja de espejos & Copiar, reflejar, desplazar & Relación entre imagen y
+referencia \\
+Esferas / radio & Cambiar escala de observación & Identidad relativa y
+peso métrico \\
+Teseracto & Incorporar coordenada binaria & Herencia de vértices y
+paridad \\
+Focos de criba & Registrar saltos con signo & Relaciones aritméticas
+recuperables \\
+Proyección de Hilbert & Recuperar componente nueva & Resto y ganancia en
+la norma fijada \\
+\end{longtable}
+
+\textbf{Principio de lectura.} El radio relacional expresa escala desde la comparación y, en la singularidad, la estructura resuelta; la escala inversa y el peso métrico son lecturas numéricas declaradas. El momento requiere una operación de comparación propia y, cuando es físico, unidades y dinámica. Aquí se emplean magnitudes cuadráticas, diferencias ponderadas y normas de recuperación. Los momentos espectrales conservan su sentido matemático. El margen entre referencias, la amplitud de la diferencia pendiente y la capacidad de resolverla se distinguen. Una ampliación del diccionario tampoco acredita por sí sola novedad informacional: esa distinción depende de la consulta.
+
+La analogía del volante lo muestra: si \(r_i\) es la distancia
+perpendicular de un punto al eje, \(R_0\) una escala de normalización y
+\(\alpha_i\) pesos fijos, entonces
+
+\[C_\theta=4\sin^2(\theta/2)\sum_i\alpha_i(r_i/R_0)^2.\]
+
+Es la misma diferencia angular, expresada con distinta magnitud al
+modificar los radios relativos. La cuantificación conserva sentido si se
+declara el marco de comparación. Esta identidad geométrica motiva la
+lectura radial del resto aritmético; no se emplea como premisa del
+criterio de Riemann.
+
+\section{Herencia: el hipercubo de referencias
+primas}\label{herencia-el-hipercubo-de-referencias-primas}
+
+Sean \(p_{i}\) los primos en orden creciente. El conjunto de divisores
+de \(P_{n}\) se identifica con los vértices del hipercubo binario de
+dimensión \(n\).
+
+\[P_{n} = \prod_{i = 1}^{n}p_{i},\quad\quad S_{n} = \{ d:d \mid P_{n}\}.\]
+
+\[d(x) = \prod_{i = 1}^{n}p_{i}^{x_{i}},\quad x \in \{ 0,1\}^{n}.\]
+
+Denotamos este grafo por \(\Gamma_{n}\). Cada arista une \(d\) con
+\(pd\), donde \(p\) es un primo de \(P_{n}\) que no divide a \(d\). La
+ampliación duplica el cubo y añade una coordenada. La paridad cambia de
+signo a lo largo de cada arista.
+
+\[S_{n + 1} = S_{n} \sqcup p_{n + 1}S_{n},\quad\quad\mu\left( d(x) \right) = ( - 1)^{\sum_{i}^{}x_{i}}.\]
+
+\[\sum_{d \mid P_{n}}^{}\mu(d)d^{- s} = \prod_{p \mid P_{n}}^{}\left( 1 - p^{- s} \right).\]
+
+Para \(n = 4\), \(P_{4} = 210\): 16 vértices, 32 aristas y cuatro
+direcciones primas. Estas identidades son clásicas. En el lenguaje de
+ROSI y de la caja de espejos, la copia es una representación
+combinatoria de la herencia; la métrica funcional se estudia por
+separado.
+
+
+\begin{center}\begin{tikzpicture}[scale=.85, every node/.style={font=\scriptsize,inner sep=2pt}]
+\coordinate (v0000) at (0.0,0.0);
+\coordinate (v0001) at (4.6,0.0);
+\coordinate (v0010) at (0.65,0.65);
+\coordinate (v0011) at (5.25,0.65);
+\coordinate (v0100) at (0.0,1.6);
+\coordinate (v0101) at (4.6,1.6);
+\coordinate (v0110) at (0.65,2.25);
+\coordinate (v0111) at (5.25,2.25);
+\coordinate (v1000) at (1.6,0.0);
+\coordinate (v1001) at (6.199999999999999,0.0);
+\coordinate (v1010) at (2.25,0.65);
+\coordinate (v1011) at (6.85,0.65);
+\coordinate (v1100) at (1.6,1.6);
+\coordinate (v1101) at (6.199999999999999,1.6);
+\coordinate (v1110) at (2.25,2.25);
+\coordinate (v1111) at (6.85,2.25);
+\draw[ink!55] (v0000)--(v1000);
+\draw[ink!55] (v0000)--(v0100);
+\draw[ink!55] (v0000)--(v0010);
+\draw[teal!75,dashed] (v0000)--(v0001);
+\draw[ink!55] (v0001)--(v1001);
+\draw[ink!55] (v0001)--(v0101);
+\draw[ink!55] (v0001)--(v0011);
+\draw[ink!55] (v0010)--(v1010);
+\draw[ink!55] (v0010)--(v0110);
+\draw[teal!75,dashed] (v0010)--(v0011);
+\draw[ink!55] (v0011)--(v1011);
+\draw[ink!55] (v0011)--(v0111);
+\draw[ink!55] (v0100)--(v1100);
+\draw[ink!55] (v0100)--(v0110);
+\draw[teal!75,dashed] (v0100)--(v0101);
+\draw[ink!55] (v0101)--(v1101);
+\draw[ink!55] (v0101)--(v0111);
+\draw[ink!55] (v0110)--(v1110);
+\draw[teal!75,dashed] (v0110)--(v0111);
+\draw[ink!55] (v0111)--(v1111);
+\draw[ink!55] (v1000)--(v1100);
+\draw[ink!55] (v1000)--(v1010);
+\draw[teal!75,dashed] (v1000)--(v1001);
+\draw[ink!55] (v1001)--(v1101);
+\draw[ink!55] (v1001)--(v1011);
+\draw[ink!55] (v1010)--(v1110);
+\draw[teal!75,dashed] (v1010)--(v1011);
+\draw[ink!55] (v1011)--(v1111);
+\draw[ink!55] (v1100)--(v1110);
+\draw[teal!75,dashed] (v1100)--(v1101);
+\draw[ink!55] (v1101)--(v1111);
+\draw[teal!75,dashed] (v1110)--(v1111);
+\node[draw=ink!50,fill=teal!18,rounded corners=1pt] at (v0000) {1 $^{+}$};
+\node[draw=ink!50,fill=ink!8,rounded corners=1pt] at (v0001) {7 $^{-}$};
+\node[draw=ink!50,fill=ink!8,rounded corners=1pt] at (v0010) {5 $^{-}$};
+\node[draw=ink!50,fill=teal!18,rounded corners=1pt] at (v0011) {35 $^{+}$};
+\node[draw=ink!50,fill=ink!8,rounded corners=1pt] at (v0100) {3 $^{-}$};
+\node[draw=ink!50,fill=teal!18,rounded corners=1pt] at (v0101) {21 $^{+}$};
+\node[draw=ink!50,fill=teal!18,rounded corners=1pt] at (v0110) {15 $^{+}$};
+\node[draw=ink!50,fill=ink!8,rounded corners=1pt] at (v0111) {105 $^{-}$};
+\node[draw=ink!50,fill=ink!8,rounded corners=1pt] at (v1000) {2 $^{-}$};
+\node[draw=ink!50,fill=teal!18,rounded corners=1pt] at (v1001) {14 $^{+}$};
+\node[draw=ink!50,fill=teal!18,rounded corners=1pt] at (v1010) {10 $^{+}$};
+\node[draw=ink!50,fill=ink!8,rounded corners=1pt] at (v1011) {70 $^{-}$};
+\node[draw=ink!50,fill=teal!18,rounded corners=1pt] at (v1100) {6 $^{+}$};
+\node[draw=ink!50,fill=ink!8,rounded corners=1pt] at (v1101) {42 $^{-}$};
+\node[draw=ink!50,fill=ink!8,rounded corners=1pt] at (v1110) {30 $^{-}$};
+\node[draw=ink!50,fill=teal!18,rounded corners=1pt] at (v1111) {210 $^{+}$};
+\end{tikzpicture}\par\small Teseracto primorial: 16 referencias, 32 aristas. La dirección punteada incorpora el 7; los signos son la paridad de Möbius.\end{center}
+\section{El contrato funcional de
+recuperación}\label{el-contrato-funcional-de-recuperaciuxf3n}
+
+El cambio \(t = 1/x\) es una isometría desde \(L^{2}(dx)\); transforma
+\(\rho_{d}(x) = \{ 1/(dx)\}\) en \(e_{d}\). Sea \(\Pi_{n}\) la
+proyección ortogonal sobre \(V_{n}\). Definimos:
+
+\[H = L^{2}\left( (0,\infty),dt/t^{2} \right),\quad e_{d}(t) = \{ t/d\},\quad\chi(t) = 1_{t \geq 1}.\]
+
+\[V_{n} = span\{ e_{d}:d \in S_{n}\},\quad a_{n} = \Pi_{n}\chi = \sum_{d \in S_{n}}^{}c_{n}(d)e_{d}.\]
+
+\[u_{n} = \chi - a_{n},\quad Q_{n} = \Vert u_{n} \Vert^{2}.\]
+
+\[D_{n}(d,p) = c_{n}(d) + c_{n}(pd),\quad\quad d,pd \in S_{n},\quad p \nmid d.\]
+
+\section{Firmas y reconstrucción de
+coeficientes}\label{firmas-y-reconstrucciuxf3n-de-coeficientes}
+
+\textbf{Lema 1.} Sea \(\mathcal{A}\) el espacio de funciones de \(H\)
+afines en cada intervalo \((k,k + 1)\), con pendiente común y valor
+\(s(f)t\) en \((0,1)\). Es cerrado: los promedios de cada intervalo y la
+pendiente son funcionales continuos, y determinan el representante afín
+en cada intervalo. Contiene \(e_{d}\) y \(\chi\).
+
+Para \(f \in \mathcal{A}\) se definen la pendiente, los promedios y los
+saltos ascendentes:
+
+\[s(f) = \langle f,t1_{(0,1)}\rangle,\quad\quad M_{k}(f) = \int_{k}^{k + 1}f(t)\, dt.\]
+
+\[J_{k}(f) = M_{k}(f) - M_{k - 1}(f) - s(f) = \langle f,g_{k}\rangle,\]
+
+\[g_{k} = t^{2}\left( 1_{(k,k + 1)} - 1_{(k - 1,k)} \right) - t1_{(0,1)}.\]
+
+\[C_{d}(f) = - \sum_{k \mid d}^{}\mu(d/k)J_{k}(f) = \langle f,h_{d}\rangle,\quad h_{d} = - \sum_{k \mid d}^{}\mu(d/k)g_{k}.\]
+
+\[C_{d}\left( e_{b} \right) = 1_{d = b},\quad\quad C_{d}(\chi) = - \mu(d),\quad\quad C_{d}\left( a_{n} \right) = c_{n}(d).\]
+
+\[\left| c_{n}(d) + \mu(d) \right| \leq \Vert h_{d} \Vert \sqrt{Q_{n}}.\quad\quad(1)\]
+
+\textbf{Demostración.} La fórmula del salto resulta de restar los
+límites laterales de las dos funciones afines. Como
+\(J_{k}\left( e_{b} \right) = - 1_{b \mid k}\) y
+\(J_{k}(\chi) = 1_{k = 1}\), la inversión de Möbius proporciona las
+identidades de extracción. Esto prueba también independencia lineal de
+cada diccionario finito. Extendemos los coeficientes por cero fuera de
+\(S_{n}\). La cota (1) es Cauchy--Schwarz aplicada a
+\(C_{d}\left( u_{n} \right)\). El funcional utiliza únicamente
+intervalos hasta \(d + 1\). ∎
+
+\par\part{Herencia, radio y recuperación}
+\section{Estabilización de las
+relaciones}\label{estabilizaciuxf3n-de-las-relaciones}
+
+\textbf{Teorema 2.} Para todo entero fijo \(d\), \(c_{n}(d)\) converge y
+la serie de variaciones absolutas de sus incrementos es finita. Lo mismo
+vale para cada defecto fijo.
+
+\[Z_{j} = V_{j + 1} \cap V_{j}^{\bot},\quad w_{j} = a_{j + 1} - a_{j} \in Z_{j},\quad \Vert w_{j} \Vert^{2} = Q_{j} - Q_{j + 1}.\]
+
+\[\sum_{j \geq m}^{}\left| \langle w_{j},h\rangle \right| \leq \sqrt{Q_{m} - Q_{\infty}}\left( \sum_{j \geq m}^{} \Vert \Pi_{Z_{j}}h \Vert^{2} \right)^{1/2} \leq \Vert h \Vert \sqrt{Q_{m} - Q_{\infty}}.\quad(2)\]
+
+Para cada arista fija, con \(h_{d,p} = h_{d} + h_{pd}\), la misma
+desigualdad da:
+
+\[\sum_{j \geq m}^{}\left| D_{j + 1}(d,p) - D_{j}(d,p) \right| \leq \Vert h_{d,p} \Vert \sqrt{Q_{m} - Q_{\infty}}.\quad\quad(2\prime)\]
+
+\textbf{Demostración.} Los espacios \(Z_{j}\) son mutuamente ortogonales
+por anidamiento. Pitágoras da la identidad de normas; la suma
+telescópica implica convergencia fuerte a
+\(a_{\infty} = \Pi_{V_{\infty}}\chi\), con
+\(V_{\infty} = \overline{\bigcup V_{n}}\). La desigualdad (2) sigue de
+Cauchy--Schwarz y Bessel. Tomando \(h = h_{d}\) o \(h = h_{d} + h_{pd}\)
+se obtiene la afirmación. ∎
+
+La existencia del límite y su variación finita son incondicionales. La
+determinación de su valor exige una relación adicional.
+
+\section{Recuperación y normalización emergente}\label{cierre-y-normalizaciuxf3n-emergente}
+
+\textbf{Teorema 3.} Para la cadena primorial, son equivalentes: (i)
+\(Q_{n} \rightarrow 0\); (ii) \(c_{n}(d) \rightarrow - \mu(d)\) para
+todo \(d\) libre de cuadrados; (iii) \(D_{n}(d,p) \rightarrow 0\) para
+toda arista fija admisible; (iv)
+\(J_{k}\left( u_{n} \right) \rightarrow 0\) para todo \(k \geq 1\).
+
+\textbf{Demostración.} (i) implica (ii) por (1), y (iv) por continuidad.
+(ii) implica (iii) por la alternancia de Möbius. Para (iii), el Teorema
+2 asegura los límites y, recorriendo una ruta de aristas desde 1,
+resulta:
+
+\[c_{\infty}(d) = c_{\infty}(1)\mu(d),\quad\quad d\text{ libre de cuadrados}.\]
+
+\[J_{k}\left( a_{\infty} \right) = - \sum_{d \mid k}^{}C_{d}\left( a_{\infty} \right) = - c_{\infty}(1)1_{k = 1}.\]
+
+Para índices no libres de cuadrados,
+\(C_{d}\left( a_{\infty} \right) = 0\) por continuidad. La segunda
+igualdad sigue de la inversión. Así \(a_{\infty} + c_{\infty}(1)\chi\)
+tiene todos los saltos nulos. Una función de \(\mathcal{A}\) sin saltos
+es \(st\) en toda la semirrecta; pertenecer a \(H\) fuerza \(s = 0\).
+Luego \(a_{\infty} = \lambda\chi\). Por la identidad de proyección,
+\(\lambda = \lambda^{2}\). Además \(\langle\chi,e_{1}\rangle > 0\), de
+modo que \(a_{\infty} \neq 0\) y \(\lambda = 1\). Esto prueba (i) y fija
+\(c_{\infty}(1) = - 1\) sin imponerlo externamente. Finalmente, (iv)
+implica que \(u_{\infty}\) no tiene saltos y el mismo argumento da
+\(u_{\infty} = 0\). ∎
+
+\textbf{Corolario (Báez-Duarte).} Las cuatro condiciones equivalen a RH.
+Una dirección usa la inclusión en el diccionario entero. Para la
+recíproca, bajo RH los aproximantes regularizados de Báez-Duarte (Cor.
+3.1 y §2 de {[}1{]}) utilizan coeficientes \(\mu(d)d^{- \varepsilon}\) y
+convergen, tomando primero el truncamiento y luego
+\(\varepsilon \downarrow 0\). Cada suma finita utiliza únicamente
+enteros libres de cuadrados, contenidos en alguna etapa primorial. Se
+obtiene \(\chi \in V_{\infty}\). La equivalencia usa {[}1{]}, como en
+T.1 v1.4, Prop. 8.
+
+\section{Focos de determinación y aristas del
+teseracto}\label{focos-de-determinaciuxf3n-y-aristas-del-teseracto}
+
+Los focos de R--01/R--03 y del compendio de la caja de espejos
+{[}6--7{]} se conectan con el criterio de aristas del Teorema 3 sin
+identificar las métricas óptica y funcional. Los saltos son ascendentes
+en la variable \(t\), como en el Lema 1.
+
+\textbf{Proposición 6 (correspondencia exacta).} Para \(d\) libre de
+cuadrados y primo \(p \nmid d\), con \(pd \in S_{n}\),
+
+\[D_{n}(d,p) = \sum_{k \mid d}^{}\mu(d/k)J_{pk}\left( u_{n} \right),\quad\quad(6)\]
+
+\[J_{pd}\left( u_{n} \right) = \sum_{k \mid d}^{}D_{n}(k,p).\quad\quad(7)\]
+
+\textbf{Demostración.} Como
+\(D_{n}(d,p) = - \left( C_{d} + C_{pd} \right)\left( u_{n} \right)\), se
+separan los divisores de \(pd\) en \(k\) y \(pk\), con \(k \mid d\). Los
+términos en \(k\) se cancelan porque \(\mu(pd/k) = - \mu(d/k)\). Los
+términos restantes dan (6); la inversión de Möbius da (7). ∎
+
+\textbf{Corolario 7 (norma del funcional de arista).} En la notación del
+Lema 1, el representante explícito \(h_{d,p} = h_{d} + h_{pd}\) en
+\(\mathcal{H}\) satisface
+
+\[\Vert h_{d,p} \Vert^{2} = 2p^{2}\prod_{q \mid d}^{}\left( 1 + q^{2} \right) + \frac{2}{3}2^{\omega(d)} + 1_{d = 1}.\quad\quad(8)\]
+
+\textbf{Demostración.} Por (6),
+\(h_{d,p} = - \sum_{k \mid d}^{}\mu(d/k)g_{pk}\). Para distintos
+\(k \mid d\), los intervalos \((pk - 1,pk + 1)\) tienen interiores
+disjuntos y están por encima de 1. El término común de pendiente vive en
+\((0,1)\) y tiene norma cuadrada 1. La norma cuadrada del término de
+intervalo en \(g_{pk}\) es \(2p^{2}k^{2} + 2/3\). Sumando y usando
+\(\sum_{k \mid d}^{}\mu(d/k) = 1_{d = 1}\) resulta (8). ∎
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.4865}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.4865}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Arista}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Norma cuadrada exacta}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1--2 & 29/3 \\
+2--6 & 274/3 \\
+6--30 & 7508/3 \\
+\end{longtable}
+
+Quedan confirmadas las tres constantes de (2'). La norma de (8) es la
+del representante explícito, no necesariamente la mínima entre todos los
+representantes sobre el subespacio cerrado \(\mathcal{A}\).
+
+\textbf{Lectura relacional.} Cada dirección del cubo primorial describe
+la misma información que la familia correspondiente de focos
+aritméticos, mediante una transformación finita e invertible de
+divisores. Se obtiene una interfaz exacta entre ambos laboratorios;
+todavía falta demostrar la disipación.
+
+\section{Lectura radial aritmética: firma y cambio de magnitud}\label{radio-aritmuxe9tico-identidad-y-cambio-de-magnitud}
+
+En la coordenada original \(x=1/t\), el salto situado en \(t=k\) se
+observa en \(x=1/k\). Se fija la unidad de referencia en \(x=1\) y se
+define el radio aritmético \(R_k=1/k\). La firma con signo
+\((k,J_k(f))\) registra la localización y la amplitud; \(R_k\) asigna su
+posición respecto de esa unidad. La firma completa, junto con la
+pendiente común, reconstruye \(f\in\mathcal A\): la pendiente determina
+el tramo inicial y los saltos determinan los interceptos sucesivos.
+Incluso la firma completa por sí sola determina \(f\) en \(\mathcal A\),
+pues la diferencia de dos funciones con los mismos saltos es \(st\),
+excluida por la integrabilidad en infinito salvo \(s=0\).
+
+\textbf{Proposición R1 (covariancia radial).} Para un entero \(p\ge2\),
+sea \(\mathscr D_pf(t)=f(t/p)\). La operación es una dilatación
+reversible en su imagen y transforma \(\mathcal A\) en sí misma.
+Entonces
+
+\[J_{pk}(\mathscr D_pf)=J_k(f),\qquad R_{pk}=R_k/p,\]
+
+\[J_j(\mathscr D_pf)=0\quad(p\nmid j),\qquad \|\mathscr D_pf\|_H^2=p^{-1}\|f\|_H^2.\]
+
+Se define \(\mathcal J(f)=\sum_{k\ge2}R_k^2|J_k(f)|^2\). Si se incluye
+el foco inicial, \(\mathcal J_*(f)=\sum_{k\ge1}R_k^2|J_k(f)|^2\), se
+obtiene
+
+\[\boxed{\mathcal J_*(\mathscr D_pf)=p^{-2}\mathcal J_*(f).}\qquad\mathrm{(R1)}\]
+
+\textbf{Demostración.} El cambio de variable \(t=ps\) produce el factor
+\(1/p\) en la norma; los saltos se trasladan a múltiplos de \(p\),
+conservando amplitud y signo. Sustituir \(j=pk\) en la suma produce
+\(1/p^2\). La inversa sobre la imagen es \(g(t)\mapsto g(pt)\). La
+exclusión del foco 1 requiere una corrección: para \(p\ge2\),
+\(\mathcal J(\mathscr D_pf)=p^{-2}\mathcal J_*(f)\), no necesariamente
+\(p^{-2}\mathcal J(f)\). ∎
+
+Las dos métricas responden con exponentes distintos a la misma
+operación. Una contracción de la magnitud por transporte no equivale a
+cancelar la diferencia. Por ejemplo, para \(f_m=\sqrt m\,e_m\),
+\(m\ge2\),
+
+\[\|f_m\|_H^2=\|e_1\|_H^2>0,\qquad \mathcal J(f_m)=\zeta(2)/m\longrightarrow0.\]
+
+La igualdad se obtiene porque \(J_k(e_m)=-1_{m\mid k}\). Este
+contraejemplo separa las métricas en el espacio general; no contradice
+el criterio para los restos óptimos, cuya convergencia fuerte está
+demostrada en el Teorema 2. La dilatación aritmética es distinta de la
+reflexión ortogonal de Hilbert, que sí es una involución. La nueva
+dimensión binaria se interpreta como una copia de referencias, no como
+una identificación automática de estos operadores.
+
+\textbf{Proposición R2 (pared de observación).} Para \(L\ge1\), el
+perfil firmado conserva los pares \((k,J_k(f))\), \(2\le k\le L\). Su
+lectura cuadrática acumulada es \(A_f(L)=\sum_{2\le k\le L}|J_k(f)|^2\).
+Por Tonelli,
+
+\[\boxed{\mathcal J(f)=2\int_1^\infty A_f(L)L^{-3}\,dL.}\qquad\mathrm{(R2)}\]
+
+En efecto, \(1/k^2=2\int_k^\infty L^{-3}dL\). Mover la pared permite
+registrar dónde se sitúan las diferencias; la integral agrega su peso
+radial. El perfil cuadrático no conserva signos, por lo cual la firma
+debe mantenerse como registro primario. La normalización usa una unidad
+fija; una pared móvil por sí sola no acredita recuperación.
+
+\section{Desajuste radial ponderado y estructura
+tensorial}\label{desajuste-radial-ponderado-y-estructura-tensorial}
+
+Se define la suma cuadrática de saltos en \(\mathcal{A}\), omitiendo el salto
+de la consulta en 1:
+
+\[\mathcal{J}(f) = \sum_{k = 2}^{\infty}\frac{\left| J_{k}(f) \right|^{2}}{k^{2}}.\quad\quad(9)\]
+
+\textbf{Teorema 8.} El mapa
+\(f \mapsto \left( J_{k}(f)/k \right)_{k \geq 2}\) es acotado de
+\(\mathcal{A}\) a \(\ell^{2}\), y
+\(\mathcal{J}(f) \leq 8 \Vert f \Vert^{2}\). En la cadena primorial,
+\(\mathcal{J}\left( u_{n} \right) \rightarrow 0\) si y solo si se cumple
+RH.
+
+\textbf{Demostración.} Sea
+\(I_{j} = \int_{j}^{j + 1}\left| f(t) \right|^{2}dt/t^{2}\). Por
+Cauchy--Schwarz,
+\(\left| M_{j}(f) \right|^{2} \leq \left( j^{2} + j + 1/3 \right)I_{j}\).
+Para \(k \geq 2\), los factores correspondientes a \(M_{k}/k\) y
+\(M_{k - 1}/k\) están acotados por \(19/12\) y 1, respectivamente.
+Además \(\left| s(f) \right|^{2} \leq I_{0}\). Aplicando
+\(|a - b - c|^{2} \leq 3\left( |a|^{2} + |b|^{2} + |c|^{2} \right)\) se
+obtiene
+
+\[\mathcal{J}(f) \leq \frac{31}{4}\sum_{j \geq 1}^{}I_{j} + 3\left( \zeta(2) - 1 \right)I_{0} \leq 8 \Vert f \Vert^{2}.\]
+
+Así, la convergencia fuerte de \(u_{n}\) implica la convergencia de la
+sucesión de saltos ponderados y su norma. Si su suma cuadrática límite es cero,
+\(u_{\infty}\) carece de saltos en \(k \geq 2\). La representación de
+pendiente común da \(u_{\infty} = st + \lambda\chi\); la integrabilidad
+cuadrática en infinito fuerza \(s = 0\). Como \(u_{\infty}\bot e_{1}\) y
+\(\langle\chi,e_{1}\rangle > 0\), resulta \(\lambda = 0\).
+Recíprocamente \(Q_{n} \rightarrow 0\) implica la anulación de la
+suma cuadrática por la cota. Se aplica el Teorema 3 y su corolario. ∎
+
+\textbf{Proposición 9 (métrica tensorial).} Sea
+\(K_{n}(d,e) = mcm(d,e)^{- 2}\), \(d,e \in S_{n}\). Escribimos
+\(\mathbf{\mu} = \left( \mu(d) \right)_{d \in S_{n}}\) y denotamos por
+\(\mathbf{e}_{1}\) el vector coordenado en 1 (distinto de la función
+\(e_{1}\)). Entonces
+
+\[K_{n} = \bigotimes_{p \mid P_{n}}\begin{pmatrix}
+1 & p^{- 2} \\
+p^{- 2} & p^{- 2}
+\end{pmatrix},\quad K_{n}\mathbf{\mu} = \delta_{n}^{(2)}\mathbf{e}_{1},\]
+
+\[\delta_{n}^{(2)} = \prod_{p \mid P_{n}}^{}\left( 1 - p^{- 2} \right),\quad\quad\mathcal{J}\left( u_{n} \right) = \zeta(2)c_{n}^{T}K_{n}c_{n} - c_{n}(1)^{2}.\quad\quad(10)\]
+
+\textbf{Demostración.} La suma de \(k^{- 2}\) sobre los múltiplos de
+\(mcm(d,e)\) vale \(\zeta(2)K_{n}(d,e)\). Para \(k \geq 2\),
+\(J_{k}\left( u_{n} \right) = \sum_{d \mid k}^{}c_{n}(d)\) (coeficientes
+fuera de \(S_{n}\) nulos). Se resta el término en 1. En orden de
+coordenadas binarias, la factorización tensorial sigue de los divisores
+libres de cuadrados; cada factor lleva \((1, - 1)^{T}\) a
+\(\left( 1 - p^{- 2},0 \right)^{T}\). Cada factor es definido positivo.
+∎
+
+\textbf{Corolario R3 (control a radio fijo).} Para los restos óptimos,
+son equivalentes RH, \(\mathcal J(u_n)\to0\) y \(A_{u_n}(L)\to0\) para
+todo \(L\ge2\) fijo. En particular, el criterio debe conservar las
+etiquetas de los focos al comparar etapas.
+
+\textbf{Demostración.} La convergencia de la magnitud ponderada implica
+\(|J_k(u_n)|^2\le k^2\mathcal J(u_n)\) para cada \(k\) fijo. En sentido
+inverso, el perfil local nulo implica que todos los saltos fijos desde 2
+tienden a cero. Por continuidad y convergencia fuerte, estos saltos se
+anulan en \(u_\infty\); el argumento de rigidez y ortogonalidad del
+Teorema 8 da \(u_\infty=0\). Además, por la continuidad del mapa de
+saltos ponderados y la convergencia fuerte, las colas de esta secuencia
+son uniformemente pequeñas:
+
+\[\lim_{L\to\infty}\sup_n\sum_{k>L}\frac{|J_k(u_n)|^2}{k^2}=0.\]
+
+Esto sigue de la compacidad de una sucesión convergente junto con su
+límite en \(\ell^2\): se controla primero la cola del límite, después
+las de un número finito de etapas iniciales. Esta propiedad no implica
+que los focos fijos desaparezcan. ∎
+
+\section{Lectura combinatoria: coherencia de
+aristas}\label{lectura-combinatoria-coherencia-de-aristas}
+
+\textbf{Proposición 4.} Para \(n \geq 1\) y coeficientes reales, con
+cada arista contada una sola vez:
+
+\[\mathcal{E}_{n}(c) = \sum_{\{ x,y\} \in E\left( \Gamma_{n} \right)}^{}\left| c(x) + c(y) \right|^{2}.\]
+
+\[\mathcal{E}_{n}(c) \geq 2\min_{\lambda \in \mathbb{R}}\sum_{d \in S_{n}}^{}\left| c(d) - \lambda\mu(d) \right|^{2}.\quad\quad(3)\]
+
+\textbf{Demostración.} Escribimos \(b(x) = \mu\left( d(x) \right)c(x)\).
+La alternancia transforma la suma de cuadrados de sumas en la suma cuadrática de
+diferencias de \(b\). Los caracteres de Walsh diagonalizan el laplaciano
+del hipercubo con autovalores \(2|I|\); el modo constante tiene
+autovalor 0 y el primer positivo es 2. Aplicar la desigualdad de
+Poincaré al complemento de las constantes demuestra (3). ∎
+
+\subsection{Control de subcubos fijos}\label{control-de-subcubos-fijos}
+
+Sea \(F\) un subcubo fijo, contenido en todas las etapas suficientemente
+grandes. Sus vértices pueden fijar ciertos factores y variar los
+restantes. Como \(C_{d}(\chi) + C_{pd}(\chi) = 0\), el defecto es el
+negativo del funcional \(C_{d} + C_{pd}\) aplicado a \(u_{n}\). Por
+Cauchy--Schwarz:
+
+\[\mathcal{E}_{F,n} = \sum_{(d,p) \in E(F)}^{}\left| D_{n}(d,p) \right|^{2} \leq Q_{n}\sum_{(d,p) \in E(F)}^{} \Vert h_{d} + h_{pd} \Vert^{2}.\quad\quad(4)\]
+
+\textbf{Corolario 5.} RH equivale a que la suma cuadrática de cada subcubo fijo
+tienda a cero. En efecto, (4) prueba una dirección; la otra se obtiene
+considerando cada arista como subcubo de dimensión uno y aplicando el
+Teorema 3. La constante de (4) depende de las referencias fijas. No se
+obtiene de ella una cota uniforme en el hipercubo creciente.
+
+La media de las sumas cuadráticas del hipercubo creciente puede ocultar una arista fija;
+el objetivo es el control local. No se identifica el laplaciano
+combinatorio con la matriz de Gram funcional.
+
+\section{Reflexión ortogonal y recuperación
+sucesiva}\label{reflexiuxf3n-ortogonal-y-recuperaciuxf3n-sucesiva}
+
+Sea \(p = p_{n + 1}\). Las firmas \(j_{d}(k) = 1_{d \mid k}\) se
+factorizan por el teorema chino del resto; su Gram es
+\(H_{n} = \bigotimes_{q \mid P_{n}}\begin{pmatrix}
+1 & 1/q \\
+1/q & 1/q
+\end{pmatrix}\). En el espacio funcional, \(G\) es el Gram heredado,
+\(C\) el bloque cruzado y \(b,b_{p}\) los acoplamientos con \(\chi\).
+
+\[G\prime = \begin{pmatrix}
+G & C \\
+C^{T} & G/p
+\end{pmatrix},\quad S_{p} = G/p - C^{T}G^{- 1}C,\quad v = b_{p} - C^{T}G^{- 1}b.\]
+
+\[\Delta Q = Q_{n} - Q_{n + 1} = v^{T}S_{p}^{- 1}v = \Vert \Pi_{Z_{n}}u_{n} \Vert^{2},\quad\eta_{p} = \Delta Q/Q_{n}.\]
+
+\[\eta_{p} = \sum_{j \geq 0}^{}m_{j},\quad m_{j} = \langle z,T^{j}z\rangle \geq 0,\quad m_{0} = \mu_{p},\quad T = A^{T}A,\quad \Vert T \Vert < 1.\]
+
+\[R_{p,k} = \sum_{j = 0}^{k}m_{j} \geq \mu_{p}\sum_{j = 0}^{k}\left( 1 - \frac{\mu_{p}}{\gamma_{p}^{G}} \right)^{j}.\quad\quad(5)\]
+
+Con \(A = \sqrt{p}G^{- 1/2}CG^{- 1/2}\) y
+\(z = \sqrt{p/Q_{n}}G^{- 1/2}v\), el complemento de Schur normalizado es
+\(I - T\). La serie de Neumann da los momentos de reflexión. La última
+desigualdad aplica Jensen a la medida espectral de \(T\) normalizada por
+\(m_{0}\): su media es \(m_{1}/m_{0}\) y
+\(m_{j}/m_{0} \geq \left( m_{1}/m_{0} \right)^{j}\). Se usa
+\(\gamma_{p}^{G} = m_{0}^{2}/\left( m_{0} - m_{1} \right)\), para
+\(m_{0} > 0\) (si \(m_{0} = 0\), la recuperación es cero). La serie de
+\(\eta_{p}\) diverge si y solo si \(Q_{n} \rightarrow 0\), salvo cierre
+finito inmediato. Una cota eventual \(\eta_{p} \geq c/p\), \(c > 0\), es
+suficiente, por la divergencia de la suma de inversos de primos. Este
+puente de T.1 es distinto del control combinatorio (3).
+
+\textbf{Obligación abierta.} Demostrar que la incorporación de nuevas
+dimensiones fuerza la anulación de cada defecto fijo, o una recuperación
+acumulada divergente, a partir de un mecanismo aritmético autónomo.
+
+\section{La criba como referencia de
+comparación}\label{la-criba-como-referencia-de-comparaciuxf3n}
+
+Sean \(B_{n} = \zeta(2)\delta_{n}^{(2)} - 1\) y
+\(w_{n} = c_{n} - c_{n}(1)\mathbf{\mu}\). De (10) resulta la
+descomposición exacta
+
+\[\mathcal{J}\left( u_{n} \right) = c_{n}(1)^{2}B_{n} + \zeta(2)w_{n}^{T}K_{n}w_{n}.\quad\quad(11)\]
+
+En efecto, \(w_{n}(1) = 0\), por lo que el término cruzado se anula por
+la Proposición 9. Fijado el coeficiente inicial, el minimizador único de
+la suma cuadrática de saltos ponderados de un resto es el patrón de Möbius con
+ese coeficiente. Es un principio variacional en la métrica de focos, no
+en la del Gram funcional.
+
+Se definen el aproximante de criba directa y su resto:
+
+\[a_{n}^{criba} = - \sum_{d \mid P_{n}}^{}\mu(d)e_{d},\quad\quad r_{n}^{criba} = \chi - a_{n}^{criba}.\]
+
+\textbf{Corolario 10.}
+\(\mathcal{J}\left( r_{n}^{criba} \right) = B_{n} \rightarrow 0\)
+incondicionalmente, por el producto de Euler en 2. Además
+\(u_{n} = \left( I - \Pi_{n} \right)r_{n}^{criba}\), ya que el
+aproximante directo pertenece a \(V_{n}\).
+
+La anulación de la suma ponderada de focos de la criba directa no
+implica la convergencia fuerte de su resto en \(\mathcal{H}\). El
+Teorema 8 utiliza la convergencia fuerte de los restos \emph{óptimos},
+obtenida por anidamiento. El paso pendiente es controlar la
+transferencia de métrica sobre esta secuencia aritmética concreta.
+
+\textbf{Control computacional.} Se recalculó el Gram funcional con la
+implementación de Vasyunin del complemento de herencia local {[}4{]}. La
+ecuación (10) y la descomposición (11) concuerdan dentro de
+\(10^{- 12}\) en doble precisión para las siete etapas. Estas nuevas
+cantidades no son certificados Arb.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2043}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3871}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1935}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1935}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Último primo}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(\mathcal{J}\left( u_{n} \right)\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(B_{n}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Cociente}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2 & 0.632888858 & 0.233700550 & 2.7081 \\
+3 & 0.223441093 & 0.096622711 & 2.3125 \\
+5 & 0.101731274 & 0.052757803 & 1.9283 \\
+7 & 0.062172955 & 0.031272950 & 1.9881 \\
+11 & 0.044916268 & 0.022750033 & 1.9743 \\
+13 & 0.035688084 & 0.016698257 & 2.1372 \\
+17 & 0.025332341 & 0.013180270 & 1.9220 \\
+\end{longtable}
+
+\subsection{Conservación de focos durante la reorganización}\label{conservaciuxf3n-de-focos-durante-el-recierre}
+
+\textbf{Proposición R4 (reintroducción de diferencias).} Para \(k\ge2\),
+el resto de criba satisface
+
+\[J_k(r_n^{\mathrm{criba}})=-\sum_{d\mid\gcd(k,P_n)}\mu(d)=-1_{\gcd(k,P_n)=1}.\]
+
+En efecto, \(J_k(\chi)=0\) y \(J_k(e_d)=-1_{d\mid k}\). El signo
+negativo corresponde al salto ascendente en \(t\); corrige la errata de
+signo del complemento ontológico v1.0 {[}12{]}. La cancelación y su
+magnitud cuadrática permanecen intactas. Para todo foco ya cancelado, es
+decir, \(\gcd(k,P_n)>1\),
+
+\[J_k(u_n)=-J_k(\Pi_n r_n^{\mathrm{criba}}).\qquad\mathrm{(R4)}\]
+
+La identidad resulta de aplicar el funcional lineal de salto a
+\(u_n=(I-\Pi_n)r_n^{\mathrm{criba}}\). Localiza exactamente la
+diferencia reintroducida por la reorganización funcional. No afirma que
+la proyección conserve la cancelación. Para todo \(k\ge2\) fijo la
+condición sobre el máximo común divisor se cumple eventualmente.
+
+\textbf{Proposición R5 (costo de conservar una interfaz resuelta).} Sea
+\(F\) un conjunto finito de focos enteros \(k\ge2\), ya cancelados por
+la criba en la etapa \(n\). Sea \(L_F f=(J_k(f))_{k\in F}\),
+\(j=L_F u_n\) y \(W_{n,F}\) la matriz de Gram de los vectores
+\(\Pi_n g_k\) para \(k\in F\). Se define el mejor resto que respeta la
+interfaz:
+
+\[Q_{n,F}=\min_{a\in V_n,\ L_F(\chi-a)=0}\|\chi-a\|_H^2.\]
+
+La criba es un testigo de factibilidad. Si \(W^+\) denota la
+pseudoinversa de Moore--Penrose, entonces
+
+\[\boxed{Q_{n,F}-Q_n=j^T W_{n,F}^{+}j.}\qquad\mathrm{(R5)}\]
+
+\textbf{Demostración.} Escribimos \(a=a_n+b\) con \(b\in V_n\). La
+ortogonalidad de \(u_n\) a \(V_n\) da \(\|u_n-b\|^2=Q_n+\|b\|^2\). La
+restricción es \(L_F b=j\). Para \(A=L_F|_{V_n}\), se tiene
+\(AA^*=W_{n,F}\) y \(j\in\operatorname{ran}A\) por factibilidad. La
+solución de norma mínima es \(b=A^*W_{n,F}^+j\), cuya norma cuadrada es
+la expresión de (R5). ∎
+
+Para un foco único con \(\Pi_n g_k\ne0\), el costo adicional es
+\(|J_k(u_n)|^2/\|\Pi_n g_k\|^2\). Para cualquier \(F\) fijo, los
+espacios imagen de \(L_F|_{V_n}\) son anidados y se estabilizan en
+dimensión finita. Sobre esa imagen, \(W_{n,F}\) es monótonamente
+creciente en el orden de formas cuadráticas y queda acotada por la
+matriz de Gram de los \(g_k\). En una etapa suficientemente grande de
+rango no nulo, su menor autovalor positivo tiene una cota inferior
+positiva independiente de las etapas posteriores. Por tanto el costo
+(R5) tiende a cero si y solo si \(L_F u_n\to0\); en rango cero ambos son
+nulos. El costo de conservar todas las interfaces fijas tiende a cero si
+y solo si RH, por R3. Es una equivalencia, no una estimación de
+desaparición del costo.
+
+\textbf{Control de la primera etapa.} Para \(S_1=\{1,2\}\), el foco 2 de
+la criba ya está cancelado. Con el Gram funcional y
+\(b_d=(\log d+1-\gamma)/d\), los coeficientes óptimos son
+aproximadamente \((-0.82879705,1.90054286)\) y
+\(J_2(u_1)\simeq1.07174581\). Se obtiene \(Q_1\simeq0.28996457\), frente
+a \(Q_{1,\{2\}}\simeq0.94727233\). Es un ejemplo finito de
+reintroducción; el nuevo cálculo es de doble precisión, no un
+certificado Arb. El cálculo reproducible acompaña esta edición.
+
+\textbf{Límite del cierre simultáneo.} Si se imponen todos los focos
+\(d>1\) divisores de \(P_n\), sus restricciones son
+\(\sum_{e\mid d}c(e)=0\). Por inversión de Möbius resultan exactamente
+\(c(d)=c(1)\mu(d)\). El espacio admisible de aproximantes se reduce a
+una recta generada por \(\sum_{d\mid P_n}\mu(d)e_d\). La coherencia
+aritmética simultánea es una restricción fuerte; no acredita por sí
+misma una aproximación funcional de error decreciente. Esto motiva
+estudiar interfaces fijas, sus costos y su conservación durante el
+crecimiento, en lugar de imponer de una vez toda la paridad.
+
+\section{Evidencia computacional y
+alcance}\label{evidencia-computacional-y-alcance}
+
+La auditoría Arb remitida para T.1 v1.3 emplea 192 bits de precisión y
+extiende el cálculo hasta \(p = 19\) (256 referencias después de ocho
+ampliaciones; \(P_{8} = 9\, 699\, 690\)). El verificador ampliado del
+Anexo T.1 v1.5 se ejecutó el 1 de diciembre de 2026 (python-flint 0.9.0,
+192 bits) y pasa todas sus comprobaciones en las ocho etapas; sus
+valores coinciden con los del JSON remitido en las 25 cifras que este
+conserva. La tabla reproduce los centros de las bolas, redondeados.
+\(\gamma_{p}\) es la cota testigo en la métrica de firmas;
+\(\gamma_{p}^{G}\) la cota testigo en la métrica funcional, la que entra
+en (5); \(\mu_{p}\) la cota del espejo y \(\eta_{p}\) la ganancia
+relativa exacta.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.0920}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1609}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1839}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.2299}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1494}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1609}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\(p\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(Q_{n + 1}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(p\gamma_{p}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(p\gamma_{p}^{G}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(p\mu_{p}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(p\eta_{p}\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2 & 0.289964574 & 1.32426 & 1.32426 & 0.33051 & 1.32426 \\
+3 & 0.077184660 & 2.06753 & 2.00703 & 0.57509 & 2.20144 \\
+5 & 0.037263227 & 2.32831 & 2.20049 & 0.45310 & 2.58610 \\
+7 & 0.025337984 & 1.09467 & 1.39997 & 0.69250 & 2.24019 \\
+11 & 0.020608323 & 1.18593 & 1.67125 & 0.57528 & 2.05329 \\
+13 & 0.018012852 & 1.22297 & 1.42402 & 0.35983 & 1.63726 \\
+17 & 0.013135402 & 3.92469 & 4.18263 & 1.44900 & 4.60319 \\
+19 & 0.010954473 & 2.40518 & 2.01592 & 0.78438 & 3.15465 \\
+\end{longtable}
+
+En esa ejecución el resto en \(p = 19\) tiene radio
+\(6.4 \times 10^{- 46}\). Los extremos espectrales se encierran mediante
+discos de Gershgorin en una base aproximada de autovectores; la anchura
+depende de dicha base, y el nuevo JSON conserva centros, radios y
+extremos {[}5{]}. La auditoría no certifica todos los defectos de
+arista. El complemento de herencia local registra además una transición
+no natural (\(S = \{ 11\}\), \(p = 13\)) con
+\(0.70261 < 13\eta_{13} < 0.70263\), según su certificado intervalar.
+Por ello la cota universal \(1/p\) no se deduce de la herencia por sí
+sola.
+
+\subsection{Antecedentes matemáticos y
+revisión}\label{antecedentes-matemuxe1ticos-y-revisiuxf3n}
+
+Báez-Duarte {[}1{]} aporta el criterio analítico; Weingartner {[}2{]}
+caracteriza RH mediante coeficientes de proyección en una formulación
+relacionada; Balazard {[}3{]}, Props. 1, 4, 12 y 13, desarrolla
+extracción continua, convergencia y caracterización por Möbius. La
+cadena primorial, la variación absoluta, el criterio de aristas sin
+normalización impuesta y el puente de sumas cuadráticas locales se presentan aquí
+con demostraciones para revisión. Su originalidad bibliográfica requiere
+un cotejo adicional. La comparación con Weingartner se apoya en su
+resumen y la exposición de Balazard, no en una lectura completa del
+artículo de 2007.
+
+Se solicita corroborar el Lema 1, los Teoremas 2--3, la Proposición 4 y
+el Corolario 5, la restricción libre de cuadrados en {[}1{]}, y explorar
+una ley aritmética de reducción local de diferencias. La cuestión de fondo es el valor
+del límite, no su existencia.
+
+\section{Transferencia entre métricas y objetivo de
+cierre}\label{transferencia-entre-muxe9tricas-y-objetivo-de-cierre}
+
+Una constante finita \(C\) independiente de \(n\) tal que
+
+\[\mathcal{J}\left( u_{n} \right) \leq CB_{n}\quad\quad\text{eventualmente}\quad\quad(12)\]
+
+implicaría RH por el Teorema 8. Una condición suficiente más débil es
+\(w_{n}^{T}K_{n}w_{n} \rightarrow 0\), pues \(c_{n}(1)\) está acotado
+por el Teorema 2 y \(B_{n} \rightarrow 0\); por (11), esa condición más
+débil también es necesaria para RH. No se ha demostrado una tasa
+comparable con \(B_{n}\). En particular, los cocientes finitos
+inferiores a 3 no constituyen una estimación uniforme. La transferencia
+es específica de la secuencia de criba: no puede valer para entradas
+arbitrarias de \(I - \Pi_{n}\) en la seminorma de focos, pues
+\(\mathcal{J}(\chi) = 0\) pero \(\mathcal{J}\left( u_{n} \right) > 0\)
+en las etapas calculadas.
+
+Se solicita revisar (6)--(11), certificar por intervalos la tabla nueva
+(incluida su extensión a 19) y buscar una prueba aritmética o
+contraejemplo de (12). El contraejemplo anterior con \(S = \{ 11\}\) y
+\(p = 13\) excluye la constante universal de recuperación 1, no toda
+constante positiva ni una cota restringida a la cadena natural.
+
+\textbf{Alcance.} La transferencia de focos, el criterio de sumas cuadráticas
+ponderado y la identidad de criba son deducciones matemáticas; la
+transferencia uniforme es una condición suficiente abierta. El trabajo
+no establece el cierre autónomo de RH.
+
+\section{Autorreferencia periódica y clases de divisibilidad}
+Sea $P$ un primorial. La criba $I_P(k)=1_{(k,P)=1}$ tiene periodo $P$. Si $p\nmid P$ es primo, exactamente uno de los $p$ enteros $k+jP$ ($0\le j<p$) es divisible por $p$. Así
+\[\frac1p\sum_{j=0}^{p-1}I_{pP}(k+jP)=(1-p^{-1})I_P(k).\]
+La división por $1-p^{-1}$ recupera la criba heredada. Este retorno aritmético es distinto del retorno funcional de abajo. La clase de una posición es $g=(k,P)$; para $f\in V_n$, $J_k(f)=j(g)=-\sum_{d\mid g}c(d)$. La inversión de Möbius hace biyectiva la correspondencia entre coeficientes y clases de saltos.
+
+El peso radial de la clase $g\mid P$ es
+\[W_P(g)=\sum_{(k,P)=g}k^{-2}=\frac{\Z}{g^2}\prod_{p\mid P/g}(1-p^{-2}).\]
+La identidad se obtiene escribiendo $k=gm$ y aplicando Euler a $m$ coprimo con $P/g$. Al ampliar a $pP$, la clase heredada se divide:
+\[W_{pP}(g)=(1-p^{-2})W_P(g),\qquad W_{pP}(pg)=p^{-2}W_P(g).\]
+Los pesos se conservan en la suma. Con el ejemplo $P=6,p=5$, el retorno uniforme recupera cuatro quintos del patrón, mientras el peso radial se divide en $24/25$ y $1/25$. Son dos contratos de consulta distintos.
+
+\subsection{Retorno periódico en la métrica funcional}
+Sea $H_P\subset H$ el subespacio de funciones $P$-periódicas (casi en todas partes). En $0<x<P$ definimos
+\[w_P(x)=\sum_{j\ge0}(x+jP)^{-2},\qquad
+\mathcal R_P f(x)=\frac{\sum_{j\ge0} f(x+jP)(x+jP)^{-2}}{w_P(x)}.\]
+La extensión periódica de esta expresión es la proyección ortogonal sobre $H_P$. En efecto, la norma se descompone por fibras $x+jP$; el promedio ponderado es su minimizador escalar, por Cauchy--Schwarz, y la diferencia es ortogonal a toda función constante en cada fibra. Así $H_P$ es cerrado y $\|\mathcal R_P f\|\le\|f\|$. Puesto que $V_n\subset H_{P_n}$,
+\[Q_n=\|\chi-\mathcal R_{P_n}\chi\|^2+\operatorname{dist}^2(\mathcal R_{P_n}\chi,V_n).\]
+Para $P\ge2$, el primer término es exactamente $\int_0^1 a(x)b(x)/(a(x)+b(x))\,dx$, donde $a=x^{-2}$ y $b=\sum_{j\ge1}(x+jP)^{-2}$. Para $x\ge1$ todas las fibras de $\chi$ son iguales a uno. Como $b\le\Z/P^2$,
+\[\|\chi-\mathcal R_P\chi\|^2\le\Z/P^2.\]
+El costo de periodicidad desaparece. La reconstrucción en el diccionario de divisores permanece como segundo término: el retorno periódico actúa sobre un espacio mayor que el diccionario aritmético.
+\par\part{Cápsulas, extensión y cascada del espejo}
+\section{Cápsulas: interfaz de rango uno y sintonización}
+Para una frontera prima $q$ (el argumento vale también para $q$ libre de cuadrados), toda referencia exterior $d\ge q$ satisface $e_d(t)=t/d$ para $0<t<q$. Sea $E_q=\overline{\operatorname{span}}\{e_d:d\ge q,\ \mu(d)\ne0\}$. La restricción interior $L_q:E_q\to\mathbb R$, definida por $f(t)=L_q(f)t$ en $(0,q)$, es continua: $\sqrt q|L_q(f)|\le\|f\|$. Tiene rango uno, pues $L_q(qe_q)=1$. El núcleo $K_q=\ker L_q$ conserva el interior. De hecho,
+\[K_q=\overline{\operatorname{span}}\{e_d-(q/d)e_q:d>q,\ \mu(d)\ne0\}.\]
+Para probar la igualdad se aproxima una función del núcleo por combinaciones finitas exteriores y se resta su pendiente multiplicada por $qe_q$. Esta corrección tiende a cero por continuidad.
+
+La referencia colectiva mínima de pendiente unitaria es $h_q=(I-P_{K_q})(qe_q)$, con $\sqrt q\le\|h_q\|\le\sqrt q\|e_1\|$. Sea $C_q^\circ=\sum_{d<q}\mu(d)/d$ y $b_q=-\sum_{d<q}\mu(d)e_d$. Todo representante con interior exacto tiene esos coeficientes interiores (por extracción) y pendiente nula; la clausura de las extensiones es $b_q+C_q^\circ h_q+K_q$. Se obtiene la extensión de mínimo \emph{error respecto de $\chi$}:
+\[f_q^*=\chi+(I-P_{K_q})(b_q+C_q^\circ h_q-\chi).\]
+La extensión de mínima norma propia es $(I-P_{K_q})b_q+C_q^\circ h_q$, una optimización distinta. La fórmula para $f_q^*$ permite calcular el error mediante proyección sobre el núcleo.
+
+\textbf{Correspondencia epistemológica.} La interfaz condensa todas las referencias exteriores en una pendiente. El núcleo identifica configuraciones indistinguibles bajo la consulta interior. El horizonte de esta realización es la frontera de restricción, no un horizonte métrico de la relatividad general. La saturación gravitatoria de v7 (septiembre de 2026, §§18--19, antecedente recuperado en la conversación) orienta la comparación de accesibilidad; su validación física requiere ecuaciones y observables propios.
+
+\section{Exponente crítico del costo de extensión}
+Se distinguen dos contratos de cápsula:
+\[R_m=\inf_{f\in\V,\ C_d(f)=-\mu(d)\ (d\mid P_m)}\|f\|,\quad
+ T(q)=\inf_{f\in\V,\ f|_{(0,q)}=\chi|_{(0,q)}}\|f-\chi\|.\]
+Con $q=p_{m+1}$, el primer contrato implica $f=\chi+at$ en $(0,q)$ y $\tilde f=f-aqe_q$ satisface el segundo. Como $|a|\sqrt q\le\|f-\chi\|$, $T(q)\le(1+\|e_1\|)(R_m+1)$. Además
+\[\|f\|^2=1-\frac{1+\log^2 q}{q}+q(a+\log q/q)^2+\int_q^\infty |f(t)|^2\frac{dt}{t^2}.\]
+Por la identidad de Mellin, $\int_0^\infty e_d(t)t^{-s-1}dt=-\zeta(s)/(s d^s)$ para $0<\Re s<1$ (integración de la parte fraccionaria), mientras el integral de $\chi$ es $1/s$. Si $\zeta(s)=0$, $\sigma=\Re s>1/2$, entonces para $h=f-\chi$ la integral vale $-1/s$. Separando en $q$, e integrando la parte lineal y usando Cauchy--Schwarz en la cola, se obtiene
+\[R_m+1\ge\frac{q^{\sigma-1/2}}{|s|\sqrt{|1-s|^{-2}+(2\sigma-1)^{-1}}},\quad T(q)\ge\frac{\sqrt{2\sigma-1}}{|s|}q^{\sigma-1/2}.\]
+Bajo RH, se aproxima $\chi$ en $\V$; se corrigen los coeficientes fijos de cada cápsula por continuidad de $C_d$, y luego la pendiente, con correcciones de norma tendente a cero. Resultan $R_m\le1$ y $T(q)=0$ para cada $q$ fijo. Recíprocamente, las cotas de Mellin excluyen todo cero con $\sigma>1/2$ si cualquiera de los exponentes siguientes es cero. Por simetría de zeta,
+\[\boxed{\RH\iff\sup_m R_m<\infty\iff\liminf_m\frac{\log(1+R_m)}{\log p_{m+1}}=0}
+\]
+\[\boxed{\RH\iff\liminf_m\frac{\log(1+T(p_{m+1}))}{\log p_{m+1}}=0.}\]
+\subsection{Costo discreto de una extensión explícita}
+Sea $F_q=b_q+qC_q^\circ e_q$. Tiene pendiente cero e interior exacto por $\sum_{d\le t}\mu(d)\lfloor t/d\rfloor=\chi(t)$. Para $k\ge q$ entero,
+\[B_q(k)=F_q(k+)-1=\sum_{d<q}\mu(d)\lfloor k/d\rfloor-1-qC_q^\circ\lfloor k/q\rfloor,\quad
+\|F_q-\chi\|^2=\sum_{k\ge q}\frac{|B_q(k)|^2}{k(k+1)}.\]
+Con $M(x)=\sum_{n\le x}\mu(n)$ y $A_q=M(q-1)-qC_q^\circ$,
+\[B_q(k)=A_q\lfloor k/q\rfloor-\sum_{j\le k/q}M(\lfloor k/j\rfloor).\]
+En particular $B_q(k)=A_q-M(k)$ en $q\le k<2q$. La identidad de pisos en $q-1$ da $|C_q^\circ|\le q/(q-1)$, y por la expresión en partes fraccionarias $|B_q(k)|\le L_q=1+\sum_{d<q}|\mu(d)|+q|C_q^\circ|$. La cola desde $K\ge q$ es a lo sumo $L_q^2/K$. Así $T(q)\le\|F_q-\chi\|=O(\sqrt q)$; la estimación subpolinómica permanece abierta. $F_q$ satisface el contrato interior, no necesariamente todos los coeficientes primoriales.
+\section{Concentración de frontera: un minimizador radial explícito}
+Para $P=P_n$, sea $j_g$ el salto de $f\in V_n$ en la clase $g\mid P$, y $m_g=\varphi(P/g)$ su multiplicidad en un periodo. La pendiente de $f$ es cero si y solo si $\sum_g m_g j_g=0$ (la variación total en un periodo es cero). El problema preciso es minimizar $\J_*(\chi-f)$, incluyendo el foco inicial, bajo esa restricción. Por la biyección de saltos y coeficientes, se trata de minimizar
+\[1-2j_1+\sum_{g\mid P}W_P(g)j_g^2,\qquad \sum_{g\mid P} m_g j_g=0.\]
+La estricta positividad de los pesos asegura un mínimo único. El multiplicador de Lagrange da
+\[j_g=\frac{1_{g=1}-\lambda m_g}{W_P(g)},\qquad
+\lambda=\frac{m_1/W_P(1)}{\sum_{g\mid P}m_g^2/W_P(g)}=\frac1{2^nP}.\]
+La última identidad resulta de factorizar ambos productos: $m_1/W_P(1)=\Z^{-1}\prod_{p\mid P}p^2/(p+1)$ y $\sum m_g^2/W_P(g)=\Z^{-1}\prod_{p\mid P}2p^3/(p+1)$. Por tanto
+\[j_P=-\frac{P}{2^n\Z},\qquad \min\J_*(\chi-f)=1-\frac1{W_P(1)}+\frac1{\Z}\prod_{p\mid P}\frac{p}{2(p+1)}\longrightarrow0.\]
+Se ha resuelto la minimización radial bajo pendiente nula. Sin embargo, fuera de los saltos, $e_d(t)+e_d(P-t)=1$ para todo $d\mid P$. Luego $f(t)+f(P-t)=\sum c_d=-j_P$. Integrando el cuadrado y usando $t^{-2}\ge P^{-2}$ en $(0,P)$,
+\[\boxed{\|f\|^2\ge\frac{j_P^2}{4P}=\frac{P}{4^{n+1}\Z^2}\longrightarrow\infty.}\]
+La divergencia se debe a que cada nuevo factor $p/4$ supera uno desde $p=5$ y crece indefinidamente. También $\|f-\chi\|\ge\|f\|-1\to\infty$. La optimización radial concentra un salto creciente en la frontera total. Esto desarrolla la distinción ya presente en v1.5 entre magnitud observada y recuperación funcional.
+
+El teorema se refiere a este minimizador; la secuencia de restos óptimos de Hilbert responde al contrato funcional.
+
+
+\renewcommand{\theteo}{C.\arabic{teo}}
+\section{Cápsula exacta y espacio de reorganización}
+Se trabaja sobre espacios de Hilbert reales (con complexificación para Mellin). Se fija $\Hs=L^2((0,\infty),dt/t^2)$, $e_d(t)=\{t/d\}$, $\chi=1_{[1,\infty)}$ y $\V=\operatorname{span}\{e_d:\mu(d)\ne0\}$, con combinaciones finitas. Sea $\A$ el subespacio cerrado de $\Hs$ formado por las funciones afines en cada intervalo $(k,k+1)$, $k\ge0$, con pendiente común $s$ y de la forma $st$ en $(0,1)$. Contiene a $\V$ y a $\chi$. La pendiente $s$ y los saltos $J_k(f)=f(k^+)-f(k^-)$ son funcionales continuos en $\A$. Para $f=\sum c_de_d\in\V$ se tiene $J_k(f)=-\sum_{d\mid k}c_d$; la inversión de Möbius define en todo $\A$ los funcionales continuos de coeficiente $C_d=-\sum_{k\mid d}\mu(d/k)J_k$, con $C_d(\chi)=-\mu(d)$.
+
+Para una frontera entera libre de cuadrados $a\ge2$, se define
+\[
+T(a)=\inf_{f\in\V,\ f=\chi\ \text{c.t.p. en }(0,a)}\norm{f-\chi}_{\Hs}.
+\]
+La familia de extensiones contiene un testigo explícito. En efecto, con la suma escalar $C_a^{\circ}=\sum_{d<a}\mu(d)/d$,
+\[
+F_a=-\sum_{d<a}\mu(d)e_d+aC_a^{\circ} e_a
+\]
+tiene pendiente nula y coincide con $\chi$ en $(0,a)$ por la identidad $\sum_{d\le t}\mu(d)\lfloor t/d\rfloor=1$ para $t\ge1$. Para $0<t<1$, ambos lados de la reconstrucción valen cero.
+
+Sea $K_a$ la clausura en $\Hs$ de las combinaciones finitas del diccionario que se anulan en $(0,a)$. La extracción de saltos por inversión de Möbius obliga a que los coeficientes de los índices $d<a$ sean cero en tales combinaciones. Las referencias exteriores tienen pendiente $1/d$ en el interior. Por tanto,
+\[
+K_a=\overline{\operatorname{span}}\{e_d-(a/d)e_a:\ d>a,\ \mu(d)\ne0\}.
+\]
+La clausura de las extensiones es $F_a+K_a$; su minimizador de distancia a $\chi$ es único:
+\[
+f_a^*=F_a+P_{K_a}(\chi-F_a),\qquad r_a=f_a^*-\chi=(I-P_{K_a})(F_a-\chi)\perp K_a.
+\]
+En particular $\norm{r_a}_{\Hs}=T(a)$. Cada $f_a^*$ es un límite de extensiones finitas exactas. La minimización puede ejecutarse mediante Gram y complemento de Schur en subespacios finitos del núcleo.
+
+\section{Extensión exacta hasta una referencia próxima}
+Sean $a<b$ consecutivos entre los enteros libres de cuadrados, $h=b-a$. Por Bertrand, $b\le2a$. Se define la corrección
+\[
+g_{a,b}=e_a-(b/a)e_b,\qquad D_a=J_a(r_a).
+\]
+Todas las extensiones exactas tienen pendiente cero. Entre $a$ y $b$ solo hay enteros con factor cuadrado; los saltos de los múltiplos de índices anteriores quedan fijados por los coeficientes interiores. En efecto, para $a<k<b$ todo divisor libre de cuadrados de $k$ es menor que $a$ (si dividiera $k$ y fuera $\ge a$, tendría que ser $k$ o $k\ge 2a\ge b$). Por inversión, $J_k(f_a^*)=0$. De ello se deduce que $r_a=D_a$ casi en todas partes de $(a,b)$ y que $g_{a,b}=-1$ en ese intervalo. La extensión $f_a^*+D_ag_{a,b}$ recupera exactamente $(0,b)$. Más precisamente,
+\[
+K_b=\{v\in K_a:\ J_a(v)=0\}.
+\]
+Para justificar la igualdad también en las clausuras, se aproxima $v$ por combinaciones finitas de $K_a$ y se añade $J_a(v_j)g_{a,b}$ a cada aproximante $v_j$. La continuidad del salto asegura la convergencia a $v$.
+
+\section{Ley exacta de costo marginal}
+\begin{prop}\label{p:ley}
+Sea $w_a$ el representante de Riesz de $J_a$ restringido a $K_a$, es decir, $J_a(v)=\langle v,w_a\rangle_{\Hs}$ para $v\in K_a$, y sea $\kappa_a=\norm{w_a}_{\Hs}^2>0$. Entonces
+\begin{equation}\tag{C1}\label{eq:ley}
+T(b)^2-T(a)^2=\frac{|D_a|^2}{\kappa_a}.
+\end{equation}
+\end{prop}
+\begin{proof}
+Como $J_a(g_{a,b})=-1$, el funcional es distinto de cero. La diferencia entre las extensiones exactas en ambas fronteras es una corrección $v\in K_a$ con $J_a(v)=-D_a$. La de norma mínima es $v=-D_aw_a/\kappa_a$, por Cauchy--Schwarz. El resto $r_a$ es ortogonal a $K_a$; por Pitágoras, $\norm{r_a+v}_{\Hs}^2=T(a)^2+\norm{v}_{\Hs}^2$. La corrección pertenece a la clausura del conjunto de extensiones en $b$, por la caracterización de $K_b$.
+\end{proof}
+La constante $\kappa_a$ mide la capacidad de producir una diferencia en la frontera conservando todas las respuestas interiores. Su inverso es el costo cuadrático mínimo de una corrección unitaria. La corrección próxima proporciona un testigo y, como cada $v\in K_a$ vale $J_a(v)$ en $(a,b)$, se obtienen las cotas
+\begin{equation}\tag{C2}\label{eq:cotas}
+\frac{h}{ab}\le\frac1{\kappa_a}\le\norm{g_{a,b}}_{\Hs}^2\le\frac{h}{a^2}\Bigl(8+2\log\frac ah\Bigr).
+\end{equation}
+Para la última estimación (v1.6, §5), sea $U=a^2/h$. En $t<U$ la diferencia $L(t)=\lfloor t/a\rfloor-\lfloor t/b\rfloor$ vale cero o uno y está soportada en los intervalos $[ma,mb)$, $1\le m\le a/h$. Se tiene $g_{a,b}=-L+(h/a)\lfloor t/b\rfloor$. Por $(x+y)^2\le2x^2+2y^2$,
+\[
+\int_0^U|g_{a,b}|^2\frac{dt}{t^2}\le\frac{2h}{ab}(1+\log(a/h))+\frac{2h^2U}{a^2b^2}.
+\]
+Para $t\ge U$, $|g_{a,b}|\le b/a\le2$; la cola aporta a lo sumo $4/U$. La suma queda acotada por el último miembro de (C2). La primera cota es la contribución exacta del intervalo $(a,b)$. Al encadenar \eqref{eq:ley} sobre fronteras consecutivas,
+\begin{equation}\tag{C3}\label{eq:telescopio}
+T(a)^2=T(2)^2+\sum_{2\le a'<a}\frac{|D_{a'}|^2}{\kappa_{a'}},
+\end{equation}
+donde $a'$ recorre los enteros libres de cuadrados.
+
+\section{Conexión analítica}
+Para un cero $\rho=\sigma+i\tau$ de $\zeta$ con $1/2<\sigma<1$, las identidades de Mellin
+\[
+\int_0^\infty e_d(t)\,t^{-\rho-1}\,dt=-\frac{\zeta(\rho)}{\rho\,d^{\rho}}=0,\qquad \int_0^\infty\chi(t)\,t^{-\rho-1}\,dt=\frac1\rho
+\]
+implican, para toda extensión finita exacta $f$ en $(0,a)$,
+\[
+\int_a^\infty(f-\chi)\,t^{-\rho-1}\,dt=-\frac1\rho,
+\]
+pues $f-\chi$ se anula en $(0,a)$. Al escribir $t^{-\rho-1}=t^{1-\rho}\cdot t^{-2}$ y aplicar Cauchy--Schwarz en $\Hs$,
+\[
+\frac1{|\rho|}\le\norm{f-\chi}_{\Hs}\Bigl(\int_a^\infty t^{-2\sigma}\,dt\Bigr)^{1/2}=\norm{f-\chi}_{\Hs}\,\frac{a^{1/2-\sigma}}{\sqrt{2\sigma-1}}.
+\]
+Al tomar el ínfimo,
+\begin{equation}\tag{C4}\label{eq:mellin}
+T(a)\ge\frac{\sqrt{2\sigma-1}}{|\rho|}\,a^{\sigma-1/2}\qquad\text{para toda frontera }a\ge2.
+\end{equation}
+La derivación es incondicional y usa la identidad de Mellin clásica. Por la simetría $\rho\mapsto1-\bar\rho$, todo cero de la banda crítica fuera de la línea tiene un simétrico con $1/2<\sigma<1$.
+
+\section{Dicotomía y forma exacta de la obligación}
+\begin{teo}[Dicotomía]\label{t:dicotomia}\mbox{}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+\item Si RH es cierta, $T(a)=0$ y $D_a=0$ para toda frontera libre de cuadrados $a\ge2$.
+\item Si $\zeta(\rho)=0$ con $\rho=\sigma+i\tau$ y $1/2<\sigma<1$, entonces $T(a)\ge\sqrt{2\sigma-1}\,a^{\sigma-1/2}/|\rho|$ para toda frontera $a\ge2$. En particular $T(2)>0$ y $T(a)\to\infty$.
+\end{enumerate}
+\end{teo}
+\begin{proof}
+(i) El cambio $t=1/x$ es una isometría de $L^2((0,\infty),dx)$ sobre $\Hs$ que envía $\{1/(dx)\}$ en $e_d$ y $1_{(0,1)}$ en $\chi$. Bajo RH, el teorema de Báez-Duarte da aproximantes de $\chi$ con coeficientes $-\mu(d)d^{-\varepsilon}$, soportados en enteros libres de cuadrados (arXiv:math/0202141, §2.2, pp.~3--5: primero truncar, luego $\varepsilon\downarrow0$). Hay entonces $f_n\in\V$ con $f_n\to\chi$ en $\Hs$. Se corrigen los coeficientes interiores,
+\[
+f_n'=f_n+\sum_{d<a}\bigl(-\mu(d)-C_d(f_n)\bigr)e_d,
+\]
+y luego la pendiente, $f_n''=f_n'-a\,s(f_n')\,e_a$. Por continuidad de $C_d$ y de $s$ en $\A$, ambas correcciones tienden a cero en norma. Cada $f_n''$ tiene los coeficientes interiores $-\mu(d)$ y pendiente nula, luego coincide con $F_a=\chi$ en $(0,a)$. Así $T(a)\le\norm{f_n''-\chi}_{\Hs}\to0$. En consecuencia $r_a=0$ y $D_a=J_a(r_a)=0$. Este es el argumento de v1.6, §6, para fronteras libres de cuadrados.
+
+(ii) Es la cota \eqref{eq:mellin}.
+\end{proof}
+
+\begin{cor}[Forma exacta de la obligación]\label{c:equivalencias}
+Son equivalentes:
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em,itemsep=1pt,topsep=2pt]
+\item RH;
+\item $T(2)=0$;
+\item $D_a=0$ para toda frontera $a$;
+\item $\sup_aT(a)<\infty$;
+\item $\liminf_a\log(1+T(a))/\log a=0$;
+\item existe $C$ con $|D_a|\le C\sqrt a$ para toda frontera suficientemente grande.
+\end{enumerate}
+\end{cor}
+\begin{proof}
+Por el teorema \ref{t:dicotomia}(i), (a) implica $T\equiv0$ y $D\equiv0$, y con ello (b)--(f). Por \eqref{eq:telescopio}, (c) da $T(a)=T(2)$ para todo $a$, que es (d); y (d) implica (e). La implicación de (f) a (e) es la de v1.0, §5: por \eqref{eq:ley} y \eqref{eq:cotas}, $T(b)^2-T(a)^2\le C^2(h/a)(8+2\log a)$, y la suma sobre fronteras da $T(A)^2=O(1+\log^2A)$. Finalmente, si RH falla, el teorema \ref{t:dicotomia}(ii) contradice (b) y da $\liminf_a\log(1+T(a))/\log a\ge\sigma-1/2>0$, que contradice (e).
+\end{proof}
+
+La condición (f), propuesta en v1.0 como obligación abierta, es una de las formas de RH. Bajo RH se cumple con $D_a=0$. Si RH falla, la proposición siguiente muestra que los defectos óptimos superan $C a^\beta$ infinitas veces para todo $\beta<\sigma$. Las condiciones de crecimiento sobre los defectos óptimos se reducen así a la alternativa entre $D\equiv0$ y crecimiento de orden $a^{\sigma-\varepsilon}$.
+
+\section{Brecha de los defectos y testigo explícito}
+\begin{prop}[Brecha]\label{p:brecha}
+Sea $\rho=\sigma+i\tau$ un cero de $\zeta$ con $1/2<\sigma<1$. Para todo $\beta<\sigma$ y todo $C>0$ existen infinitas fronteras $a$ con $|D_a|>Ca^\beta$. En consecuencia, si existe tal cero,
+\[
+\limsup_{a}\frac{\log|D_a|}{\log a}\ \ge\ \Theta:=\sup\{\operatorname{Re}\rho:\ \zeta(\rho)=0,\ 0<\operatorname{Re}\rho<1\}.
+\]
+Se usa la convención $\log 0=-\infty$.
+\end{prop}
+\begin{proof}
+Basta tratar $1/2<\beta<\sigma$. Supóngase $|D_{a'}|\le Ca'^\beta$ para toda frontera $a'\ge a_1$. Para fronteras consecutivas $a'<b'$ con $a'\ge a_1$, por \eqref{eq:ley}, \eqref{eq:cotas} y $h'=b'-a'\ge1$,
+\[
+T(b')^2-T(a')^2\le C^2a'^{2\beta}\,\frac{h'}{a'^2}\,(8+2\log a').
+\]
+Para $x\in[a',b']$ se tiene $a'\le x\le2a'$; como $2\beta-2<0$, $a'^{2\beta-2}\le2x^{2\beta-2}$. El miembro derecho es entonces a lo sumo $2C^2\int_{a'}^{b'}x^{2\beta-2}(8+2\log x)\,dx$. Al sumar,
+\[
+T(a)^2\le T(a_1)^2+\frac{2C^2}{2\beta-1}\,a^{2\beta-1}(8+2\log a).
+\]
+Por \eqref{eq:mellin}, $T(a)^2\ge(2\sigma-1)a^{2\sigma-1}/|\rho|^2$. Como $2\sigma-1>2\beta-1$, ambas cotas son incompatibles para $a$ grande.
+\end{proof}
+
+\begin{obs}[Testigo explícito]
+Sea $m(x)=\sum_{n\le x}\mu(n)/n$. Como $C_b^{\circ}=C_a^{\circ}+\mu(a)/a=m(a)$, el defecto de la extensión explícita de v1.0, §7, es
+\[
+D_a^{\exp}=-\mu(a)-aC_a^{\circ}=-a\,m(a),\qquad F_b-F_a=D_a^{\exp}\,g_{a,b}.
+\]
+Clásicamente, $|m(x)|\le1$; RH equivale a $m(x)=O(x^{-1/2+\varepsilon})$ para todo $\varepsilon>0$; y, si $\Theta>1/2$, $m(x)=\Omega(x^{\Theta-1-\varepsilon})$. Por tanto $D_a^{\exp}=O(a^{1/2+\varepsilon})$ equivale a RH, y si RH falla $D_a^{\exp}=\Omega(a^{\Theta-\varepsilon})$. La escala $\sqrt a$ de v1.0, §5, es la escala natural del testigo de Mertens. El defecto óptimo vale cero bajo RH; si RH falla, el exponente de crecimiento dado por el límite superior del defecto óptimo es al menos $\Theta$. La igualdad para el defecto óptimo requiere una cota superior adicional; no se deduce de la brecha.
+\end{obs}
+
+\section{Diccionario finito: ley exacta y protocolo}
+Para $N\ge b$, donde $b$ es la siguiente frontera libre de cuadrados, se fija el núcleo finito $K_a^{(N)}=\operatorname{span}\{e_d-(a/d)e_a:\ a<d\le N,\ \mu(d)\ne0\}$ y
+\[
+T_N(a)=\min_{v\in K_a^{(N)}}\norm{F_a+v-\chi}_{\Hs},\qquad r_a^{(N)}=(I-P_{K_a^{(N)}})(F_a-\chi),\qquad D_a^{(N)}=J_a\bigl(r_a^{(N)}\bigr).
+\]
+Sea $\kappa_a^{(N)}$ el cuadrado de la norma del representante de Riesz de $J_a$ en $K_a^{(N)}$. Como $J_a(e_d-(a/d)e_a)=a/d$ para $d>a$, el funcional es distinto de cero.
+
+\begin{prop}[Ley finita]\label{p:finita}
+Sean $a<b$ fronteras consecutivas y $N\ge b$. Entonces
+\begin{equation}\tag{C5}\label{eq:finita}
+T_N(b)^2-T_N(a)^2=\frac{|D_a^{(N)}|^2}{\kappa_a^{(N)}}.
+\end{equation}
+Además, cuando $N\to\infty$: $T_N(a)\downarrow T(a)$, $r_a^{(N)}\to r_a$, $D_a^{(N)}\to D_a$ y $\kappa_a^{(N)}\uparrow\kappa_a$.
+\end{prop}
+\begin{proof}
+Para $d>b$, $e_d-(b/d)e_b=(e_d-(a/d)e_a)-(b/d)(e_b-(a/b)e_a)$ pertenece a $K_a^{(N)}$ y tiene salto nulo en $a$. Luego $K_b^{(N)}\subset\ker J_a\cap K_a^{(N)}$, y ambos espacios tienen dimensión $\dim K_a^{(N)}-1$; son iguales. Además $g_{a,b}=-(b/a)(e_b-(a/b)e_a)\in K_a^{(N)}$ y $F_b=F_a+D_a^{\exp}g_{a,b}$, de modo que las extensiones en $b$ forman el conjunto $\{f\in F_a+K_a^{(N)}:\ J_a(f-\chi)=0\}$. La prueba de \eqref{eq:ley} se aplica sin cambios en dimensión finita. Los núcleos $K_a^{(N)}$ crecen con $N$ y su unión es densa en $K_a$; las proyecciones convergen fuertemente, lo que da $r_a^{(N)}\to r_a$ y $T_N(a)\downarrow T(a)$. La continuidad de $J_a$ en $\A$ da $D_a^{(N)}\to D_a$, y $\kappa_a^{(N)}=\sup_{0\ne v\in K_a^{(N)}}|J_a(v)|^2/\norm v^2$ crece hacia $\kappa_a$.
+\end{proof}
+
+Toda extensión finita exacta es una combinación de $\{e_d:\ d\le N,\ \mu(d)\ne0\}$. Por tanto $T_N(a)\ge d_N$, donde $d_N$ es la distancia de $\chi$ al espacio generado por $\{e_d:\ d\le N\}$ en la normalización de Báez-Duarte. Burnol demostró incondicionalmente
+\[
+\liminf_{N\to\infty}d_N^2\log N\ \ge\ \sum_{\operatorname{Re}\rho=1/2}\frac{m_\rho^2}{|\rho|^2},
+\]
+con $m_\rho$ la multiplicidad. Bajo RH con ceros simples, la suma vale $2+\gamma-\log4\pi\approx0{,}046191$, y se conjetura $d_N^2\sim(2+\gamma-\log4\pi)/\log N$. La misma cota alcanza a $T_N(a)^2$ para cada frontera fija, y a la cadena primorial de T.1, cuyo diccionario de divisores de $P_n$ está contenido en $\{d\le P_n\}$.
+
+\textbf{Protocolo de ensayo.}
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=2pt]
+\item \emph{Testigo aritmético.} $D_a^{\exp}=-a\,m(a)$ y $\norm{F_a-\chi}^2=\sum_{k\ge a}|B_a(k)|^2/[k(k+1)]$, donde $B_a(k)=F_a(k)-1$ para $k\ge a$, con la cola acotada como en v1.6, §7. Coeficientes racionales permiten evaluar la suma truncada con aritmética exacta.
+\item \emph{Recuperación funcional.} Calcular $T_N(a)$, $D_a^{(N)}$ y $\kappa_a^{(N)}$ por Gram (fórmula de Vasyunin) y complemento de Schur en $K_a^{(N)}$, para varias fronteras y diccionarios crecientes.
+\item \emph{Control interno.} Comprobar la identidad exacta \eqref{eq:finita} en cada par $(a,N)$; su residuo mide el error numérico de la ejecución.
+\item \emph{Lectura.} Registrar $T_N(a)^2\log N$ frente a $2+\gamma-\log4\pi$ y la caída de $D_a^{(N)}$ con $N$. Bajo RH, $T_N(a)\to0$ y $D_a^{(N)}\to0$ para cada $a$; un cero con $\sigma>1/2$ impondría el piso \eqref{eq:mellin}, independiente de $N$. Un cálculo finito aporta evidencia sobre tasas; el enunciado límite es el corolario \ref{c:equivalencias}.
+\end{enumerate}
+
+\section{Cota incondicional del costo de extensión}
+\begin{prop}[Ahorro aritmético]\label{p:incondicional}
+Existe $k>0$ tal que, para toda frontera $a\ge2$,
+\[
+T(a)\ll\sqrt a\;e^{-k\sqrt{\log a}}.
+\]
+En particular, $T(a)=O_B\bigl(\sqrt a/(\log a)^B\bigr)$ para todo $B>0$.
+\end{prop}
+\begin{proof}
+Se usan dos hechos clásicos de la región sin ceros: $M(x)=\sum_{n\le x}\mu(n)\ll x\,e^{-c\sqrt{\log x}}$ para alguna $c>0$, y, por sumación parcial y $m(\infty)=0$,
+\[
+m(x)=\frac{M(x)}x-\int_x^\infty\frac{M(t)}{t^2}\,dt\ll e^{-c\sqrt{\log x}},
+\]
+reduciendo $c$ si hace falta. Sea $0<k\le c/8$ y sean $L=e^{k\sqrt{\log a}}$, $Y=a/L$ y $R=aL^2$. Para $a\le t\le R$,
+\[
+F_a(t)-\chi(t)=-\sum_{d\le Y}\mu(d)\{t/d\}-\sum_{Y<d<a}\mu(d)\{t/d\}+aC_a^{\circ}\{t/a\}-1 .
+\]
+El primer sumando está acotado por $Y=a/L$. En el segundo, la función $d\mapsto\{t/d\}$ tiene en $[Y,a]$ variación total a lo sumo $1+2t/Y$: la parte continua aporta $\int_Y^a t\,u^{-2}du\le t/Y$ y los saltos unitarios son a lo sumo $t/Y+1$. La sumación de Abel da
+\[
+\Bigl|\sum_{Y<d<a}\mu(d)\{t/d\}\Bigr|\ll\sup_{Y\le u\le a}|M(u)|\,\Bigl(1+\frac tY\Bigr)\ll a\,e^{-c\sqrt{\log Y}}\,L^3 .
+\]
+Para $a$ grande, $\log Y\ge\frac12\log a$, de modo que $e^{-c\sqrt{\log Y}}\le e^{-(c/\sqrt2)\sqrt{\log a}}\le L^{-5}$; el segundo sumando es $\ll a/L^2$. El tercero cumple $|aC_a^{\circ}|=|a\,m(a)-\mu(a)|\ll a\,e^{-c\sqrt{\log a}}+1\ll a/L$. Así $|F_a-\chi|\ll a/L$ en $[a,R]$. Para $t>R$ basta la cota elemental $|F_a-\chi|\le a+|aC_a^{\circ}|+1\ll a$. Como $F_a-\chi$ se anula en $(0,a)$,
+\[
+T(a)^2\le\norm{F_a-\chi}_{\Hs}^2\ll\frac{a^2}{L^2}\int_a^\infty\frac{dt}{t^2}+a^2\int_R^\infty\frac{dt}{t^2}=\frac{a}{L^2}+\frac{a^2}{R}\ll\frac a{L^2}.\qedhere
+\]
+\end{proof}
+La proposición mejora la cota $T(a)=O(\sqrt a)$ de v1.6, §7. Su ahorro procede de la cancelación de Möbius en la región clásica sin ceros y es subpolinómico; convive con la cota inferior \eqref{eq:mellin}, que un cero con $1/2<\sigma<1$ impondría con exponente $\sigma-1/2$. Regiones sin ceros más amplias mejoran el exponente del ahorro.
+
+\section{Suma diádica de diferencias de frontera}
+Para $X\ge2$, sea $a_X$ la primera frontera libre de cuadrados mayor o igual que $X$, y para cada frontera $a$ sea $h_a=b-a$, con $b$ la frontera siguiente. Se define la suma cuadrática de la octava $[X,2X)$:
+\[
+\mathcal E(X)=\sum_{\substack{X\le a<2X\\ \mu(a)\ne0}}\frac{h_a\,|D_a|^2}{a^2}.
+\]
+\begin{prop}[Ley de suma diádica]\label{p:diadica}
+Para todo $X\ge2$,
+\begin{equation}\tag{C6}\label{eq:diadica}
+\tfrac12\,\mathcal E(X)\ \le\ T(a_{2X})^2-T(a_X)^2\ \le\ (8+2\log2X)\,\mathcal E(X).
+\end{equation}
+\end{prop}
+\begin{proof}
+Las fronteras $a$ con $a_X\le a<a_{2X}$ son exactamente las libres de cuadrados de $[X,2X)$, y \eqref{eq:telescopio} da $T(a_{2X})^2-T(a_X)^2=\sum|D_a|^2/\kappa_a$ sobre ellas. Por \eqref{eq:cotas} y $b\le2a$, $h_a/(2a^2)\le1/\kappa_a\le(h_a/a^2)(8+2\log(a/h_a))\le(h_a/a^2)(8+2\log2X)$.
+\end{proof}
+
+\begin{cor}[Criterio diádico]\label{c:diadico}
+RH equivale a que $\mathcal E(2^j)=O_\varepsilon(2^{\varepsilon j})$ para todo $\varepsilon>0$.
+\end{cor}
+\begin{proof}
+Bajo RH, $D\equiv0$ y $\mathcal E\equiv0$. Recíprocamente, por \eqref{eq:diadica},
+\[
+T(a_{2^J})^2=T(2)^2+\sum_{1\le j<J}\bigl(T(a_{2^{j+1}})^2-T(a_{2^j})^2\bigr)=O_\varepsilon\bigl(J\,2^{\varepsilon J}\bigr).
+\]
+Como $T$ crece a lo largo de las fronteras, por \eqref{eq:ley}, resulta $T(a)=O_\varepsilon(a^{\varepsilon})$ para todo $\varepsilon>0$. Un cero con $1/2<\sigma<1$ contradice \eqref{eq:mellin} al tomar $\varepsilon<\sigma-1/2$.
+\end{proof}
+La suma diádica agrupa las diferencias pendientes por octavas de escala. La ley \eqref{eq:diadica} traduce su crecimiento en el del costo, con una pérdida a lo sumo logarítmica.
+
+\section{Cascada del espejo y suma cuadrática aritmética}
+Sean $p_n$ los primos en orden creciente, $P_n=\prod_{i=1}^n p_i$, y $m_n(x)=\sum_{d\mid P_n,\ d\le x}\mu(d)/d$, $\delta_n=\prod_{q\le p_n}(1-1/q)$ y $m(x)=\sum_{k\le x}\mu(k)/k$. Se toman ambas sumas como cero para $0<x<1$.
+
+\begin{prop}[Cascada del espejo]\label{p:cascada}
+Sea $p=p_{n+1}$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=1pt,topsep=2pt]
+\item $m_{n+1}(x)=m_n(x)-\dfrac1p\,m_n(x/p)$.\hfill\textup{(C7)}
+\item $m_n(x)=m(x)$ para $1\le x<p_{n+1}$, y $m_n(x)=\delta_n$ para $x\ge P_n$.
+\item Para $\operatorname{Re}s>1$, $\displaystyle\int_1^\infty m_n(x)\,x^{-s}\,dx=\frac{1}{s-1}\prod_{q\le p_n}(1-q^{-s})$. Cada paso de (C7) multiplica por el factor $(1-p^{-s})$, y en el límite $\displaystyle\int_1^\infty m(x)\,x^{-s}\,dx=\frac1{(s-1)\zeta(s)}$.
+\item Con $A_n(X)=\int_X^{2X}m_n(t)^2\,dt$ y $B_{n,p}(X)=\int_X^{2X}m_n(t)\,m_n(t/p)\,dt$,
+\[
+A_{n+1}(X)=A_n(X)+\frac1p\,A_n(X/p)-\frac2p\,B_{n,p}(X),\tag{C8}
+\]
+\[
+\Bigl(\sqrt{A_n(X)}-\sqrt{A_n(X/p)/p}\Bigr)^2\le A_{n+1}(X)\le\Bigl(\sqrt{A_n(X)}+\sqrt{A_n(X/p)/p}\Bigr)^2 .
+\]
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(i) Los divisores de $P_{n+1}$ son $d$ y $pd$ con $d\mid P_n$, y $\mu(pd)=-\mu(d)$. (ii) Todo entero libre de cuadrados $d<p_{n+1}$ divide a $P_n$; para $x\ge P_n$ entran todos los divisores y $\sum_{d\mid P_n}\mu(d)/d=\delta_n$. (iii) Se integra término a término: $\int_d^\infty x^{-s}dx=d^{1-s}/(s-1)$; la convergencia es absoluta para $\operatorname{Re}s>1$ y $\sum\mu(d)d^{-s}=1/\zeta(s)$. (iv) Se eleva (C7) al cuadrado, se integra y se usa $\int_X^{2X}m_n(t/p)^2dt=p\,A_n(X/p)$; la envolvente es la desigualdad de Cauchy--Schwarz para $B_{n,p}$.
+\end{proof}
+En la coordenada $y=\log x$, la normalización $v_n(y)=e^{y/2}m_n(e^y)$ convierte (C7) en $v_{n+1}(y)=v_n(y)-p^{-1/2}\,v_n(y-\log p)$. Para una función $v=m_n$ o $m$ y un intervalo finito $[X,Y]$ con $1\le X<Y$, Plancherel aplicado a $e^{y/2}v(e^y)1_{[\log X,\log Y]}(y)$ da la identidad rigurosa
+\[
+\int_X^Y |v(x)|^2dx=\frac1{2\pi}\int_{\mathbb R}\left|\int_X^Y v(x)x^{-1/2-i\tau}dx\right|^2d\tau.
+\]
+El producto de Euler de (iii) corresponde a la transformada no truncada para $\operatorname{Re}s>1$. La lectura espectral rigurosa emplea la identidad en bloques finitos. Para un paso al límite sobre la recta crítica se requiere integrabilidad cuadrática o regularización, pues $m_n$ tiene cola constante $\delta_n>0$. El criterio integral siguiente se establece mediante convergencia absoluta por octavas.
+
+\begin{prop}[Criterio integral]\label{p:integral}
+RH equivale a que, para todo $\varepsilon>0$,
+\[
+\mathcal A(X)=\int_X^{2X}m(t)^2\,dt=O_\varepsilon(X^\varepsilon).
+\]
+\end{prop}
+\begin{proof}
+Bajo RH, $m(x)=O(x^{-1/2+\varepsilon})$ (observación~5) y $\mathcal A(X)\ll X^{2\varepsilon}$. Recíprocamente, en cada octava $[2^j,2^{j+1}]$ y para $\sigma=\operatorname{Re}s$, Cauchy--Schwarz da
+\[
+\int_{2^j}^{2^{j+1}}|m(x)\,x^{-s}|\,dx\le\sqrt{\mathcal A(2^j)}\,\Bigl(\int_{2^j}^{2^{j+1}}x^{-2\sigma}dx\Bigr)^{1/2}\ll2^{j(\varepsilon/2+1/2-\sigma)}.
+\]
+La serie de octavas converge localmente uniformemente en $\operatorname{Re}s>1/2+\varepsilon/2$, de modo que $\int_1^\infty m\,x^{-s}dx$ es holomorfa allí. Por (iii) y el principio de identidad, $(s-1)\zeta(s)\int_1^\infty m\,x^{-s}dx=1$ en ese semiplano; un cero $\rho$ en él daría $0=1$. Como $\varepsilon$ es arbitrario, todo cero tiene $\sigma\le1/2$, y la simetría completa RH.
+\end{proof}
+
+\begin{center}\small
+\begin{minipage}{\linewidth}\centering
+\begin{tabular}{lrrrr}\toprule
+& \multicolumn{2}{c}{$X=10^4$} & \multicolumn{2}{c}{$X=10^5$}\\\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Primos incorporados hasta & $A_n(X)$ & $X\delta_n^2$ & $A_n(X)$ & $X\delta_n^2$\\\midrule
+2 & 2\,500{,}000 & 2\,500{,}000 & 25\,000{,}000 & 25\,000{,}000\\
+3 & 1\,111{,}111 & 1\,111{,}111 & 11\,111{,}111 & 11\,111{,}111\\
+5 & 711{,}111 & 711{,}111 & 7\,111{,}111 & 7\,111{,}111\\
+11 & 431{,}776 & 431{,}776 & 4\,317{,}760 & 4\,317{,}760\\
+29 & 250{,}637 & 249{,}473 & 2\,494{,}735 & 2\,494{,}733\\
+97 & 128{,}048 & 144{,}763 & 1\,433{,}308 & 1\,447{,}625\\
+$\sqrt{2X}$ (139; 443) & 122{,}045 & 124{,}022 & 780{,}894 & 834{,}238\\
+$2X$ (19\,997; 199\,999) & 0{,}018720 & 32{,}106 & 0{,}017616 & 211{,}508\\\bottomrule
+\end{tabular}
+
+\smallskip
+\textbf{Tabla 1.} Suma cuadrática de la cascada en el bloque $[X,2X]$. La última fila es $\mathcal A(X)$.
+\end{minipage}
+\end{center}
+Para $P_n\le X$, la proposición \ref{p:cascada}(ii) da $A_n(X)=X\delta_n^2$ exactamente; las cuatro primeras filas lo registran. La tabla compara numéricamente las etapas intermedias con $X\delta_n^2$. El valor final llega a $\mathcal A(X)\approx0{,}018$ al incorporarse los primos hasta $2X$: cinco órdenes de magnitud respecto de la etapa del 2 en $X=10^4$ y seis en $X=10^5$. La identidad (C8) cuantifica la compensación acumulada entre la copia heredada y su reflejo reescalado. El umbral exacto de cada paso se expresa en la proposición siguiente; el balance admite incrementos locales. El cálculo usa doble precisión; la fila final coincide con un recálculo a 40 dígitos en las cifras mostradas (\texttt{cascada\_energia.py}).
+
+
+\begin{prop}[Balance de compensación colectiva]\label{p:balance}
+Se define $m_0(x)=1_{[1,\infty)}(x)$ y $A_0(X)=X$ para $X\ge1$. Sea $N$ el número de primos no mayores que $2X$. Entonces
+\[
+\mathcal A(X)=X-\sum_{n=0}^{N-1}\frac{2B_{n,p_{n+1}}(X)-A_n(X/p_{n+1})}{p_{n+1}}.
+\]
+El paso $n\to n+1$ disminuye estrictamente $A_n(X)$ si y solo si $2B_{n,p}(X)>A_n(X/p)$. La igualdad es el umbral exacto de compensación; el sentido contrario produce un incremento.
+\end{prop}
+\begin{proof}
+Se resta $A_n(X)$ en (C8) y se telescopa. Para $t\in[X,2X]$, salvo extremos irrelevantes para la integral, todos los índices libres de cuadrados $d\le t$ tienen sus factores primos incorporados. Por tanto $m_N(t)=m(t)$ y $A_N(X)=\mathcal A(X)$. El criterio de descenso se sigue de $p>0$.
+\end{proof}
+En el bloque $X=10^4$ se observa $A_{p_n=131}\simeq121{,}996526$ y $A_{p_n=137}\simeq122{,}008505$. Este incremento local se reproduce con \texttt{verificar\_balance.py} y participa en el balance acumulado. La condición cuantitativa asociada es que el balance colectivo recupere $X$ con resto $O_\varepsilon(X^\varepsilon)$; demostrarla requiere estimar los términos cruzados a todas las escalas.
+
+\begin{obs}[Criba primorial directa]
+La combinación $f_n=-\sum_{d\mid P_n}\mu(d)e_d$ cumple $f_n(t)=\Phi_n(t)-\delta_n t$, donde $\Phi_n(t)$ cuenta los enteros $k\le t$ coprimos con $P_n$. En $[1,p_{n+1})$, $\Phi_n=1$; por tanto, $f_n-\chi=-\delta_nt$ y
+\[
+\norm{f_n-\chi}_{\Hs}^2\ \ge\ \delta_n^2\,(p_{n+1}-1)\ \longrightarrow\ \infty,
+\]
+pues $\delta_n\sim e^{-\gamma}/\log p_n$ (Mertens). La criba directa fija todos los saltos y conserva la pendiente residual $\delta_n$, la misma cola de la proposición \ref{p:cascada}(ii). La recuperación funcional ocurre por proyección, que reorganiza los coeficientes.
+\end{obs}
+
+\begin{obs}[Cota variacional del espejo]
+Sean $V_n=\operatorname{span}\{e_d:d\mid P_n\}$, $u_n^*=\chi-P_{V_n}\chi$, $f_n^*=P_{V_n}\chi$, $Q_n=\norm{u_n^*}^2$ y $\mathcal D_pf(t)=f(t/p)$, de modo que $\mathcal D_pe_d=e_{pd}$. Para toda $w\ne0$ en $\mathcal D_pV_n$, $Q_n-Q_{n+1}\ge|\langle u_n^*,w\rangle|^2/\norm{w}^2$. El máximo de ese cociente sobre $\mathcal D_pV_n$, dividido por $Q_n$, es la cota del espejo $\mu_p=m_0$ de T.1. La elección $w=\mathcal D_pf_n^*$, con $\norm{\mathcal D_pf_n^*}^2=(1-Q_n)/p$, da el valor particular
+\[
+\beta_p=\frac{p\,|\langle u_n^*,\mathcal D_pf_n^*\rangle|^2}{Q_n(1-Q_n)},\qquad \beta_p\le\mu_p\le\eta_p,
+\]
+donde $\eta_p=(Q_n-Q_{n+1})/Q_n$ (cuando los denominadores son positivos), con el acoplamiento
+\[
+\langle u_n^*,\mathcal D_pf_n^*\rangle=\int_p^\infty u_n^*(t)\,\frac{dt}{t^2}-\langle u_n^*,\mathcal D_pu_n^*\rangle .
+\]
+El acoplamiento se descompone en la respuesta del resto al nuevo horizonte y la autocorrelación del resto bajo dilatación.
+\end{obs}
+
+
+\input{integracion_ES}\clearpage
+\par\part{Suficiencia de la herencia y corroboración}
+\section{Una imagen integral de la recuperación}
+La reflexión, la comparación y los focos permiten distinguir relaciones. Su resolución autorreferenciada constituye una singularidad con radio propio; su normalización permite continuar la comparación. Los laboratorios realizan operaciones específicas de ese hilo. En el modelo primorial, el retorno periódico y el reparto del peso son identidades exactas; en las cápsulas, la consulta interior se expresa mediante una pendiente y un núcleo de reorganizaciones exteriores. La economía mínima compara procedimientos capaces de recuperar las mismas respuestas. El árbol distingue la incorporación de aristas y la evolución de las relaciones heredadas; la recuperación funcional requiere el control de estas últimas. La correspondencia gravitatoria y los modelos de grafos y Navier--Stokes orientan preguntas de transferencia bajo sus propios contratos.
+\begin{center}\small
+\begin{tabular}{@{}p{.28\linewidth}p{.66\linewidth}@{}}\toprule
+Determinante & Realización y alcance \\\midrule
+ROSI & Firma recuperable, contrato de consulta y costo de recuperar respuestas iguales.\\
+Espejos / teseracto & Copia primorial, paridad, retorno y cascada de Möbius. Identidades exactas.\\
+Esferas / radio & Escala inversa, covariancia y pesos de observación; norma funcional declarada.\\
+Cápsulas / grafos & Núcleo de reorganización, compensación de rango uno y costo marginal.\\
+Saturación & Reducción exacta de la interfaz aritmética; correspondencia gravitatoria conceptual.\\
+Cierre global & Equivalencias analíticas y objetivo asintótico abierto.\\\bottomrule
+\end{tabular}
+\end{center}
+\section{Programa de investigación: compensación a todas las escalas}
+El objetivo vigente puede escribirse con la suma ponderada $m(t)=\sum_{k\le t}\mu(k)/k$:
+\begin{equation}\tag{C9}\label{eq:vigente}
+\int_X^{2X}|m(t)|^2\,dt\le C_\varepsilon X^\varepsilon\quad\text{para todo }\varepsilon>0,\ X\ge2.
+\end{equation}
+La proposición del criterio integral demuestra su equivalencia con RH. Demostrar esta estimación de manera autónoma es el objetivo cuantitativo del programa. Las rutas de investigación se complementan: controlar los focos fijos de los restos óptimos, establecer una transferencia radial específica de la criba, acreditar la recuperación acumulada divergente, o controlar el costo exacto de extensión y los balances cruzados de la cascada. El balance individual admite aumentos; la compensación colectiva es el objeto cuantitativo.
+\textbf{Preguntas para una comunidad con criterio.} ¿Qué propiedad aritmética permite conservar la cancelación de una relación fija cuando se amplía la referencia? ¿Puede establecerse una cota del costo de extensión sin asumir RH? ¿Qué hipótesis sobre el acoplamiento entre una configuración y su copia bastan para la estimación (C9)? Se solicita corroboración de las identidades, búsqueda de contraejemplos y comparación bibliográfica, junto con propuestas de pruebas que declaren sus hipótesis. La aportación del programa se ofrece como un itinerario inteligible de investigación: las intuiciones orientan los objetos, las operaciones producen enunciados y la demostración determina el alcance.
+\textbf{Evidencia y reproducibilidad.} Los datos Arb históricos alcanzan $p=19$ (192 bits) y los cocientes radiales publicados $p=17$ (doble precisión). El verificador v1.6 registra 3467 comprobaciones racionales; el anexo v1.3 registra 298 transiciones racionales exactas en bloques pequeños y 2262 transiciones numéricas para $X=10^4$, con 88 aumentos locales según su tolerancia. Los resultados a 40 dígitos corresponden a los dos bloques publicados. Los registros Arb proceden de la certificación histórica indicada. Los ensayos son finitos y el alcance asintótico se determina por los teoremas.
+\textbf{Trazabilidad editorial.} La base v2.0 integra el texto matemático de v1.5 bilingüe, las secciones nuevas de v1.6 y el anexo v1.3 corregido. Las ecuaciones (C1)--(C9) y las proposiciones C.* pertenecen a la ruta de cápsulas. Los números de las ecuaciones y resultados heredados de v1.5 se mantienen para facilitar el cotejo. El símbolo $K_n$ de la matriz tensorial y $K_a$ del núcleo de extensión se distinguen por su contexto; $D_n(d,p)$ denota el defecto de arista y $D_a$ el de frontera. Se conserva la notación $B_n$ para la criba y $B_{n,p}$ para el balance cruzado. Los antecedentes se archivan íntegros; las referencias epistemológicas anteriores se citan según las fuentes internas recuperadas. La auditoría bibliográfica exhaustiva queda como tarea de revisión. El resultado buscado es la suficiencia funcional global; el presente manuscrito aporta sus mecanismos y caracterizaciones.
+
+\clearpage
+\small\setlength{\parskip}{2pt}\section*{Referencias y trazabilidad}\label{referencias-y-trazabilidad}
+
+{[}1{]} L. Báez-Duarte (2003), \emph{A strengthening of the
+Nyman--Beurling criterion for the Riemann hypothesis}, Rend. Lincei 14,
+5--11. \href{https://arxiv.org/abs/math/0202141}{arXiv:math/0202141}.
+
+{[}2{]} A. Weingartner (2007), \emph{On a question of Balazard and Saias
+related to the Riemann hypothesis}, Adv. Math. 208(2), 905--908.
+\href{https://www.sciencedirect.com/science/article/pii/S0001870806001046}{Artículo}.
+
+{[}3{]} M. Balazard (2018), \emph{An arithmetical function related to
+Báez-Duarte's criterion for the Riemann hypothesis}.
+\href{https://arxiv.org/abs/1812.04309}{arXiv:1812.04309}.
+
+{[}4{]} Endless Monkey Project, T.1 v1.4, complemento de herencia local
+(A1--A5), T.1.5 Jensen y auditoría Arb, 28 nov. 2026.
+\href{https://github.com/EndlessMonkeyProyect/programa-geometria-relacional/issues/16}{Expediente
+/ Issue 16}.
+
+{[}5{]} Endless Monkey Project, Anexo T.1 v1.5: suplemento de
+recuperación por espacios de Krylov, verificador Arb y certificados para
+p ≤ 5 y p ≤ 19, ejecutado el 1 dic. 2026.
+
+{[}6{]} Endless Monkey Project, R--01/R--02, Las escalas relacionales de
+la criba, 17 nov. 2026; R--03, Herencia espectral, normalización y
+ubicación de los ceros, 18 nov. 2026. Expediente histórico / Issue 16.
+
+{[}7{]} Endless Monkey Project, \nolinkurl{COMPENDIO_RIEMANN_CME_2026-11-21.md},
+secciones 4--8; \nolinkurl{PUENTE_GRANULARIDAD_TRES_VENTANAS_2026-11-21.md}.
+Documentos internos de trabajo.
+
+{[}8{]} Endless Monkey Project, \emph{Núcleo generativo canónico}, v0.1,
+septiembre de 2026, §§15--16. Archivo interno
+\texttt{nucleo\_generativo\_canonico\_v0\_1.md}.
+
+{[}9{]} Endless Monkey Project, \emph{PGR --- Lenguaje canónico}, v0.1,
+apartado «Radio, identidad y herencia»; \emph{Formalización canónica:
+reflexión, cardinalidad, cápsulas y masa}, §§22--24. Archivos internos.
+
+{[}10{]} Endless Monkey Project, \emph{Imagen Total 3.9}, §9.4, «El
+volante y la sensibilidad de una organización». Archivo interno.
+
+{[}11{]} Endless Monkey Project, \emph{Mecanismos del programa frente a
+la regla de eliminación entre escalas}, segunda vía;
+\href{https://github.com/EndlessMonkeyProyect/programa-geometria-relacional/blob/main/2026-10-24/02_REALIZACIONES/01_cubo_de_espejos/CME-002_pared_que_se_corre/CME-002_Pared_que_se_corre.md}{CME--002:
+pared que se corre};
+\href{https://github.com/EndlessMonkeyProyect/programa-geometria-relacional/blob/main/laboratorios/laboratorio_optica_radios_v5_1/README.md}{laboratorio
+óptico v5.1}. Enlaces heredados del expediente, no revalidados en esta
+edición.
+
+{[}12{]} Endless Monkey Project, \emph{La incertidumbre como estructura
+generativa: radio, herencia y resolución en el expediente de Riemann},
+complemento ontológico v1.0, 3 de diciembre de 2026, §§1--8. Fuente
+directa de esta integración; signo de §7 corregido en R4.
+
+{[}13{]} Exploración fundacional: arquitectura de la realidad, 14 de
+abril de 2025, pp.~11--16, 25--28; \emph{De la indefinición a la
+singularidad}, PGR Lenguaje canónico v0.2, 1 de diciembre de 2026,
+§§1--15. La v0.2 se cotejó íntegramente en esta edición y se incluye sin cambios como fuente. El manuscrito fundacional se cita por la procedencia consignada en ella y en {[}12{]}.
+\section*{Referencias complementarias de la ruta de cápsulas}
+J.-F. Burnol, \emph{A lower bound in an approximation problem involving the zeros of the Riemann zeta function}, \href{https://arxiv.org/abs/math/0103058}{arXiv:math/0103058}.\par
+L. Báez-Duarte, M. Balazard, B. Landreau, E. Saias, \emph{Notes sur la fonction $\zeta$ de Riemann 3}, Adv. Math. 149 (2000), 130--144.\par
+S. Bettin, J. B. Conrey, D. W. Farmer, \emph{An optimal choice of Dirichlet polynomials for the Nyman--Beurling criterion}, \href{https://arxiv.org/abs/1211.5191}{arXiv:1211.5191}.\par
+H. L. Montgomery, R. C. Vaughan, \emph{Multiplicative Number Theory I}, Cambridge University Press, 2007, ch. 2, 6.\par
+Endless Monkey Project / Relational Geometry Program, T.1-HC v1.6 and closure annex v1.3 (3 Dec. 2026); \href{https://github.com/EndlessMonkeyProyect/programa-geometria-relacional/issues/16}{Issue 16}.\par
+\par{[}14{]} Endless Monkey Project, \emph{Restitución del lenguaje ontológico}, PGR Lenguaje Canónico v0.1, 1 de diciembre de 2026, §§1--6, antecedente de la revisión v2.2; la v0.2 de [13] rige esta edición.\par{[}15{]} \emph{T.1-HC Review Request EN v1.0}, §9 y corolario 9.7; v1.2, §§12--15; nota v2.1-R, §§4--8; puente R--03/T.1-HC v1.0, §§3--6, 3 de diciembre de 2026. Fuentes de los apartados integrados.\par{[}16{]} \emph{¿Dónde está el mínimo?}, 12 de noviembre de 2026, certificado de construcción y cota inferior bajo un contrato común; antecedente registrado en el expediente.\par
+\vspace{1em}\textbf{Le Matt Ansatz Di Ego \ensuremath{\cdot} Endless Monkey Project / Relational Geometry Program}
+\end{document}

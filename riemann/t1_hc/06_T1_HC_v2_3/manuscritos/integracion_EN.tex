@@ -1,0 +1,133 @@
+\part{Inheritance and recovery economy}
+\section{First returns and compound references}
+\label{sec:retornos}
+A new distinction can be expressed through a relation with inherited structure. In the sequence $2^k-1$, five first appears as a factor of $15=3\cdot5$. This Mersenne reading is realised by $o(p)=\operatorname{ord}_p(2)$ for odd primes. Set
+\[
+ S_k=\{2\}\cup\{p>2:o(p)\le k\},\qquad B_k=S_k\setminus S_{k-1}\quad(k\ge2).
+\]
+By Fermat, $o(p)\mid p-1$, so $S_k$ contains every prime up to $k+1$. The set $B_k$ contains the primes first dividing $2^k-1$. Inclusions are non-strict; an empty stage preserves the dictionary. A change in magnitude and a new distinction under a query are different properties.
+\begin{center}\small
+\begin{tabular}{r r l l}\toprule
+$k$ & $2^k-1$ & Factors & $B_k$\\\midrule
+2&3&3&$\{3\}$\\3&7&7&$\{7\}$\\4&15&$3\cdot5$&$\{5\}$\\5&31&31&$\{31\}$\\6&63&$3^2\cdot7$&$\varnothing$\\7&127&127&$\{127\}$\\8&255&$3\cdot5\cdot17$&$\{17\}$\\9&511&$7\cdot73$&$\{73\}$\\10&1023&$3\cdot11\cdot31$&$\{11\}$\\11&2047&$23\cdot89$&$\{23,89\}$\\12&4095&$3^2\cdot5\cdot7\cdot13$&$\{13\}$\\\bottomrule
+\end{tabular}
+\end{center}
+For disjoint finite prime sets $S,B$, put $P_S=\prod_{p\in S}p$, $D(S)=\{d:d\mid P_S\}$ and $V(S)=\operatorname{span}\{e_d:d\in D(S)\}$. Unique factorisation gives
+\[
+D(S\cup B)=\bigsqcup_{q\mid P_B}qD(S),\qquad V(S\cup B)=\sum_{q\mid P_B}\mathcal D_q V(S),
+\]
+where $\mathcal D_qf(t)=f(t/q)$. Each index occurs once. The jump at the least index with nonzero coefficient proves linear independence. The block adds $|D(S)|(2^{|B|}-1)$ independent directions, including relations between several new primes. Effective recovery is then measured in the functional metric.
+
+\section{Inheritance tree and uniform reconstruction}
+\label{sec:arbol}
+Any non-decreasing chain of finite prime sets exhausting the primes is admitted, including the first-return chain. Order primes by stage of entry (then by size within each stage). For each squarefree integer $d>1$, its parent is $\pi(d)=d/p^*(d)$, where $p^*(d)$ is the last prime in that order. Each stage's divisors form a tree rooted at 1 with $|D(S_k)|-1$ edges. Relations of provenance are retained along with the product's magnitude.
+
+Set $\omega(d)=\prod_{p\mid d}(p^2-1)^{-1}$, $\|F\|_\omega^2=\sum_{d>1}\omega(d)|F(d)|^2$, with $F(1)=0$. Define $UF(d)=F(\pi(d))$ for $d>1$ and $UF(1)=0$. Grouping by parents yields
+\[
+ \|UF\|_\omega^2\le \Big(\sum_{m=2}^{\infty}\frac1{m^2-1}\Big)\|F\|_\omega^2=\frac34\|F\|_\omega^2.
+\]
+Thus, with $\alpha=\sqrt3/2$, differences between each reference and its parent determine the profile with uniform constants:
+\[
+(1-\alpha)\|F\|_\omega\le\|(I-U)F\|_\omega\le(1+\alpha)\|F\|_\omega,
+\qquad (I-U)^{-1}=\sum_{j\ge0}U^j.
+\]
+At stage $k$, write $P=P_{S_k}$, $u_k=\chi-\Pi_{V(S_k)}\chi$, $c_k(d)=C_d(\Pi_{V(S_k)}\chi)$, and $b_k=\zeta(2)\prod_{p\in S_k}(1-p^{-2})-1$. The profile $F_k(d)=J_d(u_k)$ for $1<d\mid P$ is extended by zero outside these divisors and at the root. The class weights satisfy
+\[
+ W_P(d)=(1+b_k)\omega(d),\qquad \sum_{\operatorname{rad}(m)=d}m^{-2}=\omega(d).
+\]
+The first identity follows from the Euler product, the second from the geometric series for prime powers. Since jumps of $u_k$ for $m\ge2$ are constant on each $\gcd(m,P)$ class, separating class 1 gives
+\[
+ \mathcal J(u_k)=b_k c_k(1)^2+(1+b_k)\|F_k\|_\omega^2.
+\]
+Nested projections converge strongly to the same limit $u_\infty$ as along the primorial chain, since both unions generate the squarefree dictionary. The weighted jump map is continuous by Theorem 8; hence its tails are uniformly small. Also $b_k\to0$ by the Euler product and $c_k(1)$ is bounded by continuity of the coefficient functional. The class identity gives $\|F_k\|_\omega^2\le\mathcal J(u_k)\le8$. In particular, for $N\ge1$,
+\[
+ \sum_{d>N}\omega(d)|F_k(d)|^2\le\sum_{m>N}\frac{|J_m(u_k)|^2}{m^2}.
+\]
+Coordinate convergence and these tails give $F_k\to F_\infty$ strongly in the weighted norm, with $F_\infty(d)=J_d(u_\infty)$ for $d>1$ and $F_\infty(1)=0$.
+
+Let $E_k=\sum_{1<d\mid P}\omega(d)|F_k(d)-F_k(\pi(d))|^2=E_k^{\rm new}+E_k^{\rm inherited}$, according to whether the index is newly inserted or already present. At nonempty stages, $q_k=\min B_k\to\infty$ and every new index contains a prime from $B_k$. Its vertex contribution is bounded by the jump tail from $q_k$. Its parent contribution is bounded by $\|F_k\|_\omega^2\sum_{p\in B_k}(p^2-1)^{-1}$, grouping by parents. The latter weight is summable over stages; for first returns, $p=jk+1$ implies
+\[
+ \sum_{p\in B_k}\frac1{p^2-1}\le \frac{\zeta(2)}{k^2}.
+\]
+By $|x-y|^2\le2|x|^2+2|y|^2$, $E_k^{\rm new}\to0$; at empty stages it is zero. Strong convergence of the profile and boundedness of $U$ give $E_k\to\|(I-U)F_\infty\|_\omega^2$, since restrictions to the finite trees converge strongly to the identity. Also $\mathcal J(u_\infty)=\|F_\infty\|_\omega^2$ by the class identity. If this is zero, the residual has only a possible jump at 1; membership in $H$ forces it to be a multiple of $\chi$, and orthogonality to $e_1$ forces it to vanish. Hence
+\[
+ \boxed{\RH\iff E_k^{\rm inherited}\to0.}
+\]
+Equivalently, every fixed inherited edge difference tends to zero: coordinate continuity and invertibility of $I-U$ give both directions. If RH fails, a fixed edge retains a difference bounded away from zero. The decreasing contribution of inserted edges is a result in this metric; the obligation remains in inherited relations (review request v1.0, §9, [15]).
+
+\section{Normalisation: weight conservation and signature variation}
+In a class $g\mid P$, adding $p\nmid P$ gives weights $\alpha_p W_P(g)$ and $\beta_p W_P(g)$, where $\alpha_p=1-p^{-2}$, $\beta_p=p^{-2}$. If $z$ is the previous signature and $x,y$ the subsequent signatures, with $m=\alpha_p x+\beta_p y$, the variance identity is
+\[
+\alpha_p|x-z|^2+\beta_p|y-z|^2=|m-z|^2+\alpha_p\beta_p|x-y|^2.
+\]
+The cross term cancels on expanding around $m$. The first term measures variation of the inherited mean; the second the weighted internal distinction. If $p\mid k$, $J_{pk}(f)=J_k(f)$ in the squarefree dictionary, extending to its closure by continuity. If $p\nmid k$, the difference is $-\sum_{d\mid k} C_{pd}(f)$ by Möbius inversion. These signature recurrences differ from a sequence of consecutive boundaries.
+
+Along the primorial chain, apply the variance identity to the signatures of optimal approximants $a_n$ and $a_{n+1}$ and sum over classes. With $\mathcal J_*(v)=\sum_{k\ge1}k^{-2}|J_k(v)|^2$, continuity of $J_1$ and Theorem 8 give $\mathcal J_*(v)\le C_0\|v\|^2$. Pythagoras yields
+\[
+\sum_{n\ge1}\sum_{g\mid P_n} W_{P_n}(g)
+\big(|m_g-z_g|^2+\alpha_p\beta_p|x_g-y_g|^2\big)
+\le C_0 Q_1.
+\]
+The sum controls variation of approximants, while functional sufficiency requires the residual to vanish. Weight and magnitude are distinct determinants.
+
+For consecutive boundaries $a,b$, the radial margin is $g_a=1/a-1/b$, the pending difference is $D_a$, and $\kappa_a$ measures compensation capacity. The marginal-cost law gives $r_b=r_a-D_a w_a/\kappa_a$. Setting $S_a=1+T(a)^2$ and $\xi_a=|D_a|^2/(\kappa_a S_a)$ gives
+\[
+ S_b=S_a(1+\xi_a),\qquad \log(S_A/S_2)=\sum_{2\le a<A}\log(1+\xi_a),
+\]
+where the sum is over squarefree boundaries and $A$ is also a boundary. The positive unit keeps the ratio defined even under exact recovery. By the Mellin dichotomy, RH is equivalent to the lower limit of the last sum divided by $\log A$ being zero. Under RH all summands vanish; if a zero has real part $\sigma>1/2$, the lower limit is at least $2\sigma-1$. This mathematical normalisation compares costs without identifying them with ontological radius.
+
+An additional comparison from note v2.1-R uses $z_a=1_{(a,b)}/\sqrt{g_a}$ and the closed space $L_a=\{v\in\mathcal A:v=0\text{ on }(0,a),\ C_d(v)=0\text{ if }\mu(d)=0\}$. It contains $K_a$ and $r_a$. Its elements are constant on $(a,b)$ by inversion and the absence of exterior squarefree divisors between the boundaries. Thus $\theta_a=\|\Pi_{K_a}z_a\|^2=g_a\kappa_a$, $\lambda_a=\|\Pi_{L_a}z_a\|^2$, and $r_a\perp K_a$ gives
+\[
+ g_a|D_a|^2\le T(a)^2(\lambda_a-\theta_a).
+\]
+The uniform condition $\lambda_a-\theta_a\le Cg_a$ would imply $\xi_a\le C/\kappa_a$. The sum of $1/\kappa_a$ converges by the interface bound and comparison with $\int_2^\infty(1+\log x)x^{-2}dx$; RH would follow by the previous criterion. The uniform condition remains open.
+
+\section{Minimum economy: block recovery certificate}
+Let $P$ be the projection onto $V(S)$, $u=(I-P)\chi$, $Q=\|u\|^2$, and $z_i=(I-P)e_i$ for new indices in block $B$. With $C_{ij}=\langle z_i,z_j\rangle$, $v_i=\langle u,z_i\rangle$, dictionary independence implies $C\succ0$ for nonempty blocks. The new squared distance $Q'$ satisfies
+\[
+\boxed{Q-Q'=v^TC^{-1}v=\max_x L(x)},\qquad L(x)=2v^Tx-x^TCx.
+\]
+Expand $\|u-\sum_i x_i z_i\|^2$ and complete the square. Each proposed vector certifies a lower recovery bound. Given a certified bound $C\succeq\ell I$, $\ell>0$, the residual $h=v-Cx$ provides the complementary certificate
+\[
+0\le Q-Q'-L(x)=h^TC^{-1}h\le \|h\|_2^2/\ell.
+\]
+The gain of a single direction is $v_i^2/C_{ii}$. Marginal gains when inserting a block in any order sum to $Q-Q'$; intermediate gains may vary. Reference count, largest index, and construction and verification work are different resource contracts. A sparse coefficient proposal certifies recovery, while the minimum reference count requires a lower bound on every representation admitted by that contract.
+
+\textbf{Finite diagnostic.} At the fourth Mersenne stage, $S_3=\{2,3,7\}$, $B_4=\{5\}$. Vasyunin's Gram formula gives $Q\simeq0.048398525138348$, $Q'\simeq0.025337984280630$. The full block recovers approximately $47.6472\%$. The columns below are fractions of $Q$, evaluated separately; they must not be added.
+\begin{center}\small
+\begin{tabular}{r r r}\toprule Index & Alone & After inserting 5\\\midrule
+5&0.470731012&--\\10&0.066972911&0.001044484\\15&0.017703077&0.000637178\\30&0.006280727&0.001721544\\35&0.004217278&0.000383755\\70&0.000668829&0.000172282\\105&0.000234940&0.000074052\\210&0.000034072&0.000013898\\\bottomrule
+\end{tabular}
+\end{center}
+The first-appearance order (5 as a factor of 15) and the recovery order differ. Index 5 is the best single addition in this diagnostic; after 5, index 30 recovers more than 10 or 15. Values were computed at 45 and 80 digits, without interval certification. See \texttt{verify\_first\_return.py} and its output.
+
+\textbf{Quantitative target.} For $Q_k=\operatorname{dist}(\chi,V(S_k))^2$ and $\eta_k=(Q_{k-1}-Q_k)/Q_{k-1}$ when $Q_{k-1}>0$, $Q_k=Q_{k-1}(1-\eta_k)$. Unless exact recovery occurs at a finite stage, $Q_k\to0$ is equivalent to $\sum_k\eta_k=\infty$ by the infinite product criterion. A sufficient condition would be to construct, for every sufficiently large nonempty stage, $x_k$ with
+\[
+ \frac{L_k(x_k)}{Q_{k-1}}\ge c\sum_{p\in B_k}\frac1p,\qquad c>0.
+\]
+Reciprocal primes have divergent sum, each prime enters once, and $\eta_k\ge L_k(x_k)/Q_{k-1}$. RH would follow by Báez-Duarte. This bound remains open: the summable tree weights and functional gains are measured under different contracts. The certificate provides a concrete route without requiring uniform control of every direction.
+
+\section{Spectral inheritance and sufficiency of finite capsules (R--03)}
+\label{sec:espectral}
+The R--03/T.1-HC bridge v1.0 distinguishes spectral preservation from localisation. For finite $S$, put $\delta_S=\prod_{p\in S}(1-1/p)$, $L_S(s)=\prod_{p\in S}(1-p^{-s})$ and $C_S(x)=\#\{1\le j\le x:\gcd(j,P_S)=1\}$. Inclusion-exclusion gives $E_S(x)=C_S(x)-\delta_S x=-\sum_{d\mid P_S}\mu(d)\{x/d\}$. Its transform satisfies
+\[
+ F_S(s)=\int_0^\infty E_S(x)x^{-s-1}dx=\frac{\zeta(s)}s L_S(s),\quad 0<\Re s<1.
+\]
+Convergence follows from linearity near zero and boundedness for fixed $S$; apply the Mellin identity for $e_d$. Since $|p^{-s}|<1$ in the strip, $L_S(s)/s$ is holomorphic and nonzero. The zeros and multiplicities of $F_S$ exactly match those of $\zeta$ there. The quotient $F_S/L_S$ recovers the same function for every reference.
+
+With $m_S(x)=\sum_{d\mid P_S,\,d\le x}\mu(d)/d$ and $m_S(x)=0$ for $x<1$, introducing $p\notin S$ gives two arithmetic reflections:
+\[
+ E_{S\cup\{p\}}(x)=E_S(x)-E_S(x/p),\qquad
+ m_{S\cup\{p\}}(x)=m_S(x)-p^{-1}m_S(x/p).
+\]
+Both follow by separating $d$ and $pd$. For $\Re s>1$, termwise integration gives $G_S(s)=\int_1^\infty m_S(x)x^{-s}dx=L_S(s)/(s-1)$. By explicit continuation of $G_S$, the strip identity is $sF_S(s)=(s-1)\zeta(s)G_S(s)$. The inheritance factor is common, while the original integrals have different domains. This identity preserves zeros and requires no asymptotic estimate.
+
+For the primorial chain and $\eta>0$, define the weighted quadratic sum of a finite capsule:
+\[
+ I_n(\eta)=\int_1^{p_{n+1}}|m_n(x)|^2 x^{-2\eta}dx.
+\]
+Since $m_n(x)=m(x)$ for $x<p_{n+1}$, these integrals increase to $\int_1^\infty|m(x)|^2x^{-2\eta}dx$. By the integral criterion (C9),
+\[
+ \RH\iff \forall\eta>0:\ \sup_n I_n(\eta)<\infty.
+\]
+Indeed a uniform bound for $I_n(\eta)$ gives $\int_X^{2X}|m|^2\le (2X)^{2\eta}\sup I_n(\eta)$; choose $\eta=\varepsilon/2$. Conversely, (C9) and $0<\varepsilon<2\eta$ allow the octave contributions $O_\varepsilon(2^{j(\varepsilon-2\eta)})$ to be summed. The equivalence is expressed by a bound independent of the number of references; establishing this bound is the open obligation. Source: R--03/T.1-HC bridge v1.0, §§3--6, 3 Dec. 2026.

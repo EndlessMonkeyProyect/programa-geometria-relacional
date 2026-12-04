@@ -2,7 +2,11 @@
 
 [Read this repository in English](README.en.md).
 
-## Escalas relacionales y la hipótesis de Riemann · 17 de noviembre de 2026
+## Línea de Riemann · desarrollo actual: T.1-HC v2.3
+
+La [guía de la línea](riemann/README.md) presenta el recorrido del programa. [T.1-HC v2.3](riemann/t1_hc/06_T1_HC_v2_3/README.md) integra la comparación de escalas, el radio relacional, la herencia y la recuperación en formulaciones aritméticas y de espacio de Hilbert. La edición reúne [manuscrito ES](riemann/t1_hc/06_T1_HC_v2_3/manuscritos/T1_HC_v2_3_ES.pdf), [manuscript EN](riemann/t1_hc/06_T1_HC_v2_3/manuscritos/T1_HC_v2_3_EN.pdf), fuentes, verificadores y una solicitud de revisión matemática independiente. [English guide](riemann/README.en.md).
+
+### R–01 a R–03 · recorrido previo
 
 La [entrega](2026-11-17_escalas_relacionales_riemann/README.md) reúne una [formalización de la criba](2026-11-17_escalas_relacionales_riemann/FORMALIZACION_R01_R02_ES.md) ([PDF](2026-11-17_escalas_relacionales_riemann/FORMALIZACION_R01_R02_ES.pdf)) y la reflexión [«Un número por cero»](2026-11-17_escalas_relacionales_riemann/REFLEXION_UN_NUMERO_POR_CERO_ES.md) ([PDF](2026-11-17_escalas_relacionales_riemann/REFLEXION_UN_NUMERO_POR_CERO_ES.pdf)). Presenta la herencia exacta de la discrepancia entre escalas, el conteo de primos y una lectura de la simetría de los ceros de ζ. Dos verificadores reproducen los cálculos; la hipótesis de Riemann permanece abierta. [Guía en inglés](2026-11-17_escalas_relacionales_riemann/README.en.md).
 
