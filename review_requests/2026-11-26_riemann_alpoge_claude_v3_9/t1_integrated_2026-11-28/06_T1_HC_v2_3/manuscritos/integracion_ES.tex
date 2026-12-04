@@ -1,0 +1,133 @@
+\part{Herencia y economía de recuperación}
+\section{Primeros retornos y referencias compuestas}
+\label{sec:retornos}
+La aparición de una diferencia puede expresarse mediante una relación con lo heredado. En la sucesión $2^k-1$, el cinco aparece por primera vez como factor de $15=3\cdot5$. Esta lectura de Mersenne se realiza mediante $o(p)=\operatorname{ord}_p(2)$ para primos impares. Se define
+\[
+ S_k=\{2\}\cup\{p>2:o(p)\le k\},\qquad B_k=S_k\setminus S_{k-1}\quad(k\ge2).
+\]
+Por Fermat, $o(p)\mid p-1$, de modo que $S_k$ contiene todos los primos hasta $k+1$. El conjunto $B_k$ contiene los factores primos que aparecen por primera vez en $2^k-1$. Las inclusiones son no estrictas; en una etapa vacía se conserva el diccionario. El cambio de magnitud y la aparición de una diferencia bajo una consulta son propiedades distintas.
+\begin{center}\small
+\begin{tabular}{r r l l}\toprule
+$k$ & $2^k-1$ & Factores & $B_k$\\\midrule
+2&3&3&$\{3\}$\\3&7&7&$\{7\}$\\4&15&$3\cdot5$&$\{5\}$\\5&31&31&$\{31\}$\\6&63&$3^2\cdot7$&$\varnothing$\\7&127&127&$\{127\}$\\8&255&$3\cdot5\cdot17$&$\{17\}$\\9&511&$7\cdot73$&$\{73\}$\\10&1023&$3\cdot11\cdot31$&$\{11\}$\\11&2047&$23\cdot89$&$\{23,89\}$\\12&4095&$3^2\cdot5\cdot7\cdot13$&$\{13\}$\\\bottomrule
+\end{tabular}
+\end{center}
+Para conjuntos finitos disjuntos de primos $S,B$, sean $P_S=\prod_{p\in S}p$, $D(S)=\{d:d\mid P_S\}$ y $V(S)=\operatorname{span}\{e_d:d\in D(S)\}$. La factorización única da
+\[
+D(S\cup B)=\bigsqcup_{q\mid P_B}qD(S),\qquad V(S\cup B)=\sum_{q\mid P_B}\mathcal D_q V(S),
+\]
+con $\mathcal D_qf(t)=f(t/q)$. Cada índice aparece una vez. Los saltos en el menor índice con coeficiente no nulo prueban independencia lineal. Se añaden $|D(S)|(2^{|B|}-1)$ direcciones independientes, incluidas las que vinculan varios primos nuevos. La recuperación efectiva se mide después en la métrica funcional.
+
+\section{Árbol de herencia y reconstrucción uniforme}
+\label{sec:arbol}
+Se admite cualquier cadena no decreciente de conjuntos finitos de primos que agote los primos, incluyendo la cadena de primeros retornos. Se ordenan los primos por etapa de entrada (y por magnitud dentro de cada etapa). Para cada entero libre de cuadrados $d>1$, su antecedente es $\pi(d)=d/p^*(d)$, con $p^*(d)$ el último primo en ese orden. Los divisores de cada etapa forman un árbol de raíz 1 y $|D(S_k)|-1$ aristas. Se conservan las relaciones de procedencia, no sólo la magnitud del producto.
+
+Sea $\omega(d)=\prod_{p\mid d}(p^2-1)^{-1}$, $\|F\|_\omega^2=\sum_{d>1}\omega(d)|F(d)|^2$, con $F(1)=0$. Defínase $UF(d)=F(\pi(d))$ para $d>1$ y $UF(1)=0$. Al agrupar por antecedentes,
+\[
+ \|UF\|_\omega^2\le \Big(\sum_{m=2}^{\infty}\frac1{m^2-1}\Big)\|F\|_\omega^2=\frac34\|F\|_\omega^2.
+\]
+Por tanto, con $\alpha=\sqrt3/2$, las diferencias entre cada referencia y su antecedente determinan el perfil con constantes uniformes:
+\[
+(1-\alpha)\|F\|_\omega\le\|(I-U)F\|_\omega\le(1+\alpha)\|F\|_\omega,
+\qquad (I-U)^{-1}=\sum_{j\ge0}U^j.
+\]
+Para una etapa $k$, escribimos $P=P_{S_k}$, $u_k=\chi-\Pi_{V(S_k)}\chi$, $c_k(d)=C_d(\Pi_{V(S_k)}\chi)$, y $b_k=\zeta(2)\prod_{p\in S_k}(1-p^{-2})-1$. El perfil $F_k(d)=J_d(u_k)$ para $1<d\mid P$ se extiende por cero fuera de esos divisores y en la raíz. El peso de clase es
+\[
+ W_P(d)=(1+b_k)\omega(d),\qquad \sum_{\operatorname{rad}(m)=d}m^{-2}=\omega(d).
+\]
+La primera identidad resulta del producto de Euler, la segunda de las series geométricas para las potencias de cada primo. Como los saltos de $u_k$ para $m\ge2$ son constantes en la clase $\gcd(m,P)$, al separar la clase 1 se obtiene
+\[
+ \mathcal J(u_k)=b_k c_k(1)^2+(1+b_k)\|F_k\|_\omega^2.
+\]
+Las proyecciones anidadas convergen fuertemente al mismo límite $u_\infty$ que en la cadena primorial, porque ambas uniones generan el diccionario libre de cuadrados. El mapa de saltos ponderados es continuo por el Teorema 8; por tanto sus colas son uniformemente pequeñas. Además $b_k\to0$ por el producto de Euler y $c_k(1)$ permanece acotado por continuidad del funcional de coeficientes. La identidad de clase implica $\|F_k\|_\omega^2\le\mathcal J(u_k)\le8$. En particular, para $N\ge1$,
+\[
+ \sum_{d>N}\omega(d)|F_k(d)|^2\le\sum_{m>N}\frac{|J_m(u_k)|^2}{m^2}.
+\]
+La convergencia coordenada y estas colas dan $F_k\to F_\infty$ fuertemente en la norma ponderada, con $F_\infty(d)=J_d(u_\infty)$ para $d>1$ y $F_\infty(1)=0$.
+
+Sea $E_k=\sum_{1<d\mid P}\omega(d)|F_k(d)-F_k(\pi(d))|^2=E_k^{\rm nuevo}+E_k^{\rm heredado}$, según que el índice entre en la etapa $k$ o estuviera ya presente. En etapas no vacías, $q_k=\min B_k\to\infty$ y cada índice nuevo contiene un primo de $B_k$. Su contribución de vértice está acotada por la cola de saltos desde $q_k$. Su contribución de antecedente está acotada por $\|F_k\|_\omega^2\sum_{p\in B_k}(p^2-1)^{-1}$, agrupando por antecedentes. Este último peso es sumable sobre etapas; para primeros retornos, $p=jk+1$ implica
+\[
+ \sum_{p\in B_k}\frac1{p^2-1}\le \frac{\zeta(2)}{k^2}.
+\]
+Por $|x-y|^2\le2|x|^2+2|y|^2$, $E_k^{\rm nuevo}\to0$; en etapas vacías vale cero. La convergencia fuerte del perfil y la acotación de $U$ dan $E_k\to\|(I-U)F_\infty\|_\omega^2$, puesto que las restricciones a los árboles finitos convergen fuertemente a la identidad. También $\mathcal J(u_\infty)=\|F_\infty\|_\omega^2$ por la identidad de clase. Si esta última es cero, el resto tiene sólo el salto en 1; pertenece a $H$, así que es múltiplo de $\chi$, y su ortogonalidad a $e_1$ fuerza que sea cero. Se concluye
+\[
+ \boxed{\RH\iff E_k^{\rm heredado}\to0.}
+\]
+Equivalentemente, cada diferencia heredada fija tiende a cero: la continuidad de coordenadas y la invertibilidad de $I-U$ acreditan ambas direcciones. Si RH falla, alguna arista fija conserva una diferencia de amplitud separada de cero. El peso decreciente de las aristas incorporadas es un resultado en esta métrica; la obligación permanece en las relaciones heredadas (solicitud de revisión v1.0, §9, [15]).
+
+\section{Normalización: conservación de peso y variación de firmas}
+En la clase $g\mid P$, al incorporar $p\nmid P$ los pesos son $\alpha_p W_P(g)$ y $\beta_p W_P(g)$, donde $\alpha_p=1-p^{-2}$, $\beta_p=p^{-2}$. Si $z$ es la firma previa y $x,y$ las posteriores, con $m=\alpha_p x+\beta_p y$, la identidad de varianza es
+\[
+\alpha_p|x-z|^2+\beta_p|y-z|^2=|m-z|^2+\alpha_p\beta_p|x-y|^2.
+\]
+El término cruzado se cancela al expandir respecto de $m$. El primero mide variación de la media heredada; el segundo, distinción interna ponderada. Para $p\mid k$, $J_{pk}(f)=J_k(f)$ en el diccionario libre de cuadrados; se conserva en la clausura por continuidad. Para $p\nmid k$, la diferencia es $-\sum_{d\mid k} C_{pd}(f)$ por inversión de Möbius. Estas recurrencias de firma son distintas de una sucesión de fronteras consecutivas.
+
+En la cadena primorial, se aplica la identidad de varianza a las firmas de los aproximantes óptimos $a_n$ y $a_{n+1}$ y se suma por clases. Con $\mathcal J_*(v)=\sum_{k\ge1}k^{-2}|J_k(v)|^2$, continuidad de $J_1$ y Teorema 8 dan $\mathcal J_*(v)\le C_0\|v\|^2$. Por Pitágoras,
+\[
+\sum_{n\ge1}\sum_{g\mid P_n} W_{P_n}(g)
+\big(|m_g-z_g|^2+\alpha_p\beta_p|x_g-y_g|^2\big)
+\le C_0 Q_1.
+\]
+La suma controla las variaciones de aproximantes, mientras la suficiencia funcional exige la desaparición del resto. El peso y la amplitud son determinantes distintos.
+
+Para fronteras consecutivas $a,b$, el margen radial es $g_a=1/a-1/b$, la diferencia pendiente es $D_a$, y $\kappa_a$ mide capacidad de compensación. La ley de costo marginal da $r_b=r_a-D_a w_a/\kappa_a$. Definiendo $S_a=1+T(a)^2$ y $\xi_a=|D_a|^2/(\kappa_a S_a)$,
+\[
+ S_b=S_a(1+\xi_a),\qquad \log(S_A/S_2)=\sum_{2\le a<A}\log(1+\xi_a),
+\]
+con suma sobre fronteras libres de cuadrados y $A$ también frontera. La unidad positiva mantiene el cociente definido incluso en recuperación exacta. Por la dicotomía de Mellin, RH equivale a que el límite inferior de la última suma dividida por $\log A$ sea cero. Bajo RH todos los términos son cero; si existe un cero de parte real $\sigma>1/2$, el límite inferior es al menos $2\sigma-1$. Esta normalización matemática permite comparar costos sin identificarlos con el radio ontológico.
+
+Una comparación adicional de la nota v2.1-R usa $z_a=1_{(a,b)}/\sqrt{g_a}$ y el espacio cerrado $L_a=\{v\in\mathcal A:v=0\text{ en }(0,a),\ C_d(v)=0\text{ si }\mu(d)=0\}$. Contiene $K_a$ y $r_a$. Sus elementos son constantes en $(a,b)$ por la inversión y la ausencia de divisores libres de cuadrados exteriores entre las fronteras. Así $\theta_a=\|\Pi_{K_a}z_a\|^2=g_a\kappa_a$, $\lambda_a=\|\Pi_{L_a}z_a\|^2$, y $r_a\perp K_a$ da
+\[
+ g_a|D_a|^2\le T(a)^2(\lambda_a-\theta_a).
+\]
+La condición uniforme $\lambda_a-\theta_a\le Cg_a$ implicaría $\xi_a\le C/\kappa_a$. La suma de $1/\kappa_a$ converge por la cota de interfaz y comparación con $\int_2^\infty(1+\log x)x^{-2}dx$; se seguiría RH por el criterio anterior. La condición uniforme permanece abierta.
+
+\section{Economía mínima: certificado de recuperación por bloques}
+Sean $P$ la proyección sobre $V(S)$, $u=(I-P)\chi$, $Q=\|u\|^2$ y $z_i=(I-P)e_i$ para los índices nuevos del bloque $B$. Con $C_{ij}=\langle z_i,z_j\rangle$, $v_i=\langle u,z_i\rangle$, la independencia del diccionario implica $C\succ0$ para bloques no vacíos. La nueva distancia cuadrática $Q'$ satisface
+\[
+\boxed{Q-Q'=v^TC^{-1}v=\max_x L(x)},\qquad L(x)=2v^Tx-x^TCx.
+\]
+Se deduce al expandir $\|u-\sum_i x_i z_i\|^2$ y completar el cuadrado. Cada vector propuesto acredita una cota inferior de recuperación. Si se dispone de una cota certificada $C\succeq\ell I$, $\ell>0$, el residuo $h=v-Cx$ da el certificado complementario
+\[
+0\le Q-Q'-L(x)=h^TC^{-1}h\le \|h\|_2^2/\ell.
+\]
+La ganancia de una dirección aislada es $v_i^2/C_{ii}$. La suma de ganancias marginales al introducir un bloque en cualquier orden es $Q-Q'$; las ganancias intermedias pueden variar. El número de referencias, su escala máxima y el trabajo de construcción y verificación son contratos de recursos distintos. Una propuesta dispersa de coeficientes acredita una recuperación, y la economía mínima del número de referencias exige una cota inferior sobre todas las representaciones admitidas por ese contrato.
+
+\textbf{Ensayo finito.} En la cuarta etapa de Mersenne, $S_3=\{2,3,7\}$, $B_4=\{5\}$. Con el Gram de Vasyunin, $Q\simeq0.048398525138348$, $Q'\simeq0.025337984280630$. La recuperación del bloque es aproximadamente $47.6472\%$. Las columnas siguientes son fracciones de $Q$, evaluadas por separado; no se suman.
+\begin{center}\small
+\begin{tabular}{r r r}\toprule Índice & Aislado & Después del 5\\\midrule
+5&0.470731012&--\\10&0.066972911&0.001044484\\15&0.017703077&0.000637178\\30&0.006280727&0.001721544\\35&0.004217278&0.000383755\\70&0.000668829&0.000172282\\105&0.000234940&0.000074052\\210&0.000034072&0.000013898\\\bottomrule
+\end{tabular}
+\end{center}
+El orden de primera aparición (el 5 como factor del 15) y el orden de recuperación son distintos. El 5 es la mejor adición aislada en este ensayo; después del 5, el 30 recupera más que 10 o 15. Los valores se calcularon a 45 y 80 dígitos, sin certificación intervalar. Véase \texttt{verify\_first\_return.py} y su salida.
+
+\textbf{Objetivo cuantitativo.} Para $Q_k=\operatorname{dist}(\chi,V(S_k))^2>0$ y $\eta_k=(Q_{k-1}-Q_k)/Q_{k-1}$ cuando $Q_{k-1}>0$, $Q_k=Q_{k-1}(1-\eta_k)$. Salvo recuperación exacta en una etapa finita, $Q_k\to0$ equivale a $\sum_k\eta_k=\infty$, por el criterio del producto infinito. Una condición suficiente sería construir, para toda etapa no vacía suficientemente grande, $x_k$ con
+\[
+ \frac{L_k(x_k)}{Q_{k-1}}\ge c\sum_{p\in B_k}\frac1p,\qquad c>0.
+\]
+La suma de recíprocos de primos diverge, cada primo entra una vez y $\eta_k\ge L_k(x_k)/Q_{k-1}$. De ahí se seguiría RH por Báez-Duarte. Esta cota permanece abierta: los pesos sumables del árbol y las ganancias funcionales se miden en contratos diferentes. El certificado ofrece una ruta concreta sin exigir control uniforme de todas las direcciones.
+
+\section{Herencia espectral y suficiencia por cápsulas finitas (R--03)}
+\label{sec:espectral}
+El puente R--03/T.1-HC v1.0 aporta una distinción entre conservación espectral y localización. Para $S$ finito, sea $\delta_S=\prod_{p\in S}(1-1/p)$, $L_S(s)=\prod_{p\in S}(1-p^{-s})$ y $C_S(x)=\#\{1\le j\le x:\gcd(j,P_S)=1\}$. Por inclusión-exclusión, $E_S(x)=C_S(x)-\delta_S x=-\sum_{d\mid P_S}\mu(d)\{x/d\}$. Su transformada satisface
+\[
+ F_S(s)=\int_0^\infty E_S(x)x^{-s-1}dx=\frac{\zeta(s)}s L_S(s),\quad 0<\Re s<1.
+\]
+La convergencia sigue de la linealidad cerca de cero y la acotación para $S$ fijo; se aplica la identidad de Mellin de $e_d$. Como $|p^{-s}|<1$ en la franja, $L_S(s)/s$ es holomorfo y no nulo. Los ceros y multiplicidades de $F_S$ coinciden allí exactamente con los de $\zeta$. El cociente $F_S/L_S$ recupera la misma función para cada referencia.
+
+Con $m_S(x)=\sum_{d\mid P_S,\,d\le x}\mu(d)/d$ y $m_S(x)=0$ para $x<1$, al introducir $p\notin S$ se obtienen las dos reflexiones aritméticas
+\[
+ E_{S\cup\{p\}}(x)=E_S(x)-E_S(x/p),\qquad
+ m_{S\cup\{p\}}(x)=m_S(x)-p^{-1}m_S(x/p).
+\]
+Ambas siguen de separar $d$ y $pd$. Para $\Re s>1$, integrar cada término da $G_S(s)=\int_1^\infty m_S(x)x^{-s}dx=L_S(s)/(s-1)$. Mediante continuación explícita de $G_S$, en la franja se cumple $sF_S(s)=(s-1)\zeta(s)G_S(s)$. El factor de herencia es común, mientras las integrales originales tienen dominios diferentes. Esta identidad conserva los ceros y no requiere una estimación asintótica.
+
+Para la cadena primorial y $\eta>0$, defínase la suma cuadrática ponderada de una cápsula finita
+\[
+ I_n(\eta)=\int_1^{p_{n+1}}|m_n(x)|^2 x^{-2\eta}dx.
+\]
+Como $m_n(x)=m(x)$ para $x<p_{n+1}$, los integrales aumentan hasta $\int_1^\infty|m(x)|^2x^{-2\eta}dx$. Por el criterio integral (C9),
+\[
+ \RH\iff \forall\eta>0:\ \sup_n I_n(\eta)<\infty.
+\]
+En efecto, una cota uniforme para $I_n(\eta)$ da $\int_X^{2X}|m|^2\le (2X)^{2\eta}\sup I_n(\eta)$; se elige $\eta=\varepsilon/2$. Recíprocamente, (C9) y $0<\varepsilon<2\eta$ permiten sumar las octavas, cuyas contribuciones son $O_\varepsilon(2^{j(\varepsilon-2\eta)})$. Se obtiene la equivalencia mediante una cota independiente de la cantidad de referencias; acreditar dicha cota es la obligación abierta. Fuente: puente R--03/T.1-HC v1.0, §§3--6, 3-XII-2026.
