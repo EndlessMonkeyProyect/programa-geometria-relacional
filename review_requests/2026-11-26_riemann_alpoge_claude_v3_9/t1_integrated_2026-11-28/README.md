@@ -1,10 +1,14 @@
-# T.1 — herencia, recuperación y transferencia métrica (v1.4 + T.1.5)
+# T.1 — manuscrito integrado T.1-HC v2.3 y antecedentes
 
-**Le Matt Ansatz Di Ego** · Endless Monkey Project · Relational Geometry Program · 28 de noviembre de 2026
+**Le Matt Ansatz Di Ego** · Endless Monkey Project · Relational Geometry Program · 28 de noviembre de 2026 · actualizado el 4 de diciembre de 2026
 
-Esta actualización amplía el [expediente de revisión Riemann–Alpöge–Claude v3.9](../README.md) y su [issue #16](https://github.com/EndlessMonkeyProyect/programa-geometria-relacional/issues/16). Reúne el anexo T.1 v1.4, los complementos de cierre global y herencia local, una auditoría Arb y la cota finita de T.1.5.
+Este expediente amplía la [revisión Riemann–Alpöge–Claude v3.9](../README.md) y su [issue #16](https://github.com/EndlessMonkeyProyect/programa-geometria-relacional/issues/16). La edición integrada T.1-HC v2.3 reúne el manuscrito actual y la solicitud bilingüe de revisión. Los materiales T.1 v1.4 y T.1.5 documentan sus antecedentes y controles.
 
-## Documentos
+## Lectura integrada actual
+
+[T.1-HC v2.3: guía bilingüe](06_T1_HC_v2_3/README.md) · [manuscrito ES](06_T1_HC_v2_3/manuscritos/T1_HC_v2_3_ES.pdf) · [manuscript EN](06_T1_HC_v2_3/manuscritos/T1_HC_v2_3_EN.pdf) · [solicitud de revisión ES/EN](06_T1_HC_v2_3/revision/Solicitud_Review_ES_EN.pdf).
+
+## Antecedentes T.1 v1.4 y T.1.5
 
 - [Anexo T.1 v1.4 en español](01_T1_v1_4/Anexo_T1_Herencia_y_transferencia_v1_4.pdf) · [English reading copy](01_T1_v1_4/Annex_T1_Inheritance_and_Metric_Transfer_v1_4_EN.pdf) · [fuente TeX](01_T1_v1_4/Anexo_T1_Herencia_y_transferencia_v1_4.tex) · [guía y verificadores](01_T1_v1_4/README.md).
 - [Cierre global, lemas B1–B4](02_cierre_global/Anexo_T1_complemento_cierre_global.md) · [PDF español](02_cierre_global/Anexo_T1_complemento_cierre_global_ES.pdf).

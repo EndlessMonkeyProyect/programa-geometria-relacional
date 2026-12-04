@@ -6,7 +6,7 @@
 
 La [guía de la entrega](review_requests/2026-11-26_riemann_alpoge_claude_v3_9/README.md) enlaza la [solicitud de revisión](review_requests/2026-11-26_riemann_alpoge_claude_v3_9/english/Independent_Review_Request_EN.md), una nota técnica inglesa y los originales españoles. Presenta identidades y equivalencias para cotejo, y plantea el Problema T de transferencia cuantitativa. [English guide](review_requests/2026-11-26_riemann_alpoge_claude_v3_9/README.en.md).
 
-El [complemento T.1 v1.4 y T.1.5](review_requests/2026-11-26_riemann_alpoge_claude_v3_9/t1_integrated_2026-11-28/README.md) reúne herencia, recuperación, cotas finitas y sus controles Arb. [English guide](review_requests/2026-11-26_riemann_alpoge_claude_v3_9/t1_integrated_2026-11-28/README.en.md).
+El [manuscrito integrado T.1-HC v2.3](review_requests/2026-11-26_riemann_alpoge_claude_v3_9/t1_integrated_2026-11-28/06_T1_HC_v2_3/README.md) reúne las lecturas española e inglesa y la solicitud bilingüe de revisión; el [expediente T.1 v1.4 y T.1.5](review_requests/2026-11-26_riemann_alpoge_claude_v3_9/t1_integrated_2026-11-28/README.md) conserva sus antecedentes y controles. [English guide](review_requests/2026-11-26_riemann_alpoge_claude_v3_9/t1_integrated_2026-11-28/README.en.md).
 
 ## Escalas relacionales y la hipótesis de Riemann · 17 de noviembre de 2026
 

@@ -1,0 +1,63 @@
+{
+  "status": "PASS",
+  "exact_checks": 3467,
+  "table_precision": "binary64 illustrative values from exact formulas",
+  "rows": [
+    {
+      "prime": 2,
+      "primorial": 2,
+      "abs_boundary_jump": 0.6079271018540267,
+      "lower_bound_norm_squared": 0.04619692014607951,
+      "min_radial_error": 0.39207289814597335
+    },
+    {
+      "prime": 3,
+      "primorial": 6,
+      "abs_boundary_jump": 0.91189065278104,
+      "lower_bound_norm_squared": 0.034647690109559634,
+      "min_radial_error": 0.16410023495071335
+    },
+    {
+      "prime": 5,
+      "primorial": 30,
+      "abs_boundary_jump": 2.2797266319525997,
+      "lower_bound_norm_squared": 0.04330961263694954,
+      "min_radial_error": 0.08177677324131408
+    },
+    {
+      "prime": 7,
+      "primorial": 210,
+      "abs_boundary_jump": 7.9790432118340995,
+      "lower_bound_norm_squared": 0.07579182211466169,
+      "min_radial_error": 0.044177115249040014
+    },
+    {
+      "prime": 11,
+      "primorial": 2310,
+      "abs_boundary_jump": 43.88473766508755,
+      "lower_bound_norm_squared": 0.20842751081531966,
+      "min_radial_error": 0.028593046475926674
+    },
+    {
+      "prime": 13,
+      "primorial": 30030,
+      "abs_boundary_jump": 285.25079482306904,
+      "lower_bound_norm_squared": 0.6773894101497889,
+      "min_radial_error": 0.0193717853235819
+    },
+    {
+      "prime": 17,
+      "primorial": 510510,
+      "abs_boundary_jump": 2424.631755996087,
+      "lower_bound_norm_squared": 2.878904993136603,
+      "min_radial_error": 0.014400818011236289
+    },
+    {
+      "prime": 19,
+      "primorial": 9699690,
+      "abs_boundary_jump": 23034.001681962825,
+      "lower_bound_norm_squared": 13.674798717398863,
+      "min_radial_error": 0.01092837197636518
+    }
+  ]
+}
