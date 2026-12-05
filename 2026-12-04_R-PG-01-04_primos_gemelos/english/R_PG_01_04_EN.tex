@@ -1,0 +1,299 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,geometry,fancyhdr,hyperref}
+\geometry{top=24mm,bottom=25mm,left=25mm,right=25mm,headheight=15pt}
+\definecolor{ink}{HTML}{17334A}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=ink,pdftitle={From modular reflection to twin-prime recurrence},pdfauthor={Endless Monkey Project / Relational Geometry Program}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\sffamily RELATIONAL GEOMETRY PROGRAM}\rhead{\small\sffamily R--PG--01--04 / EN}\lfoot{\small Endless Monkey Project}\rfoot{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newtheorem{thm}{Theorem}\newtheorem{prop}[thm]{Proposition}\newtheorem{cor}[thm]{Corollary}
+\newcommand{\one}{\mathbf{1}}\newcommand{\pos}[1]{\left[#1\right]_+}\newcommand{\C}{\mathcal C}
+\begin{document}
+{\small\sffamily\color{ink} ARITHMETIC RESEARCH NOTE \hfill 4 DECEMBER 2026\par}
+\vspace{4mm}
+{\LARGE\bfseries\color{ink} From modular reflection to twin-prime recurrence\par}
+\vspace{2mm}
+{\large Relational inheritance, minimal granularity, Chen--Liouville signatures and exclusion of finite closure\par}
+\vspace{3mm}
+{\sffamily Endless Monkey Project / Relational Geometry Program\par}
+{\small R--PG--01--04. Integrated English edition of R--PG--01/02/03 v2.1, R--PG--04 v1.0 and the quadratic-closure supplement v1.1. For independent mathematical review.\par}
+\vspace{2mm}\hrule\vspace{3mm}
+\textbf{Abstract.} How does the structure of twin-prime candidates reorganize as a new prime reference is incorporated? An exact law of inheritance preserves modular reflection and gives $r-2$ compatible lifts of each class upon inclusion of a prime $r\ge5$. The fundamental period defines a minimal common phase grid. Its circular gaps evolve by concatenation and fusion, determining the distribution of forward return times. A local transfer identity gives a sufficient existence certificate in consecutive prime-square windows, while a Chen-type population and a binary Liouville signature recover the same twin-prime count. A comparison with finite closure yields an exact dichotomy: infinitude is equivalent to a vanishing lower limit of the first positive return divided by the quadratic horizon. Normalized recurrence toward the origin is established unconditionally. Reproducible finite laboratories certify 1,999 windows, 1,997,001 sieve transitions, 1,175,180 twin pairs among 6,049,567 Chen-type centers, and 1,999 first-return stages yielding 302 distinct twin pairs. The resulting framework specifies three complementary quantitative research directions toward twin-prime infinitude.
+
+\textbf{Keywords:} twin primes; modular reflection; inheritance; minimal granularity; recurrence; quadratic boundary; Chen; Liouville; paired Jacobsthal function.
+
+\section{From distinction to an arithmetic grid}
+The program starts from an initially undifferentiated unit, comparison, and incorporation of references. A blank comparison surface motivates the idea of a grid emerging from distinctions; the mirror laboratory motivates reflection and recovery of prior structure. Prime references generate divisibility relations in the arithmetic realization. Congruences and exact counts supply the mathematical proofs. This continues the modular observation of May, the full-cycle inheritance study of November, and the periodic self-reference of T.1-HC [1--3].
+
+Every twin pair greater than $(3,5)$ has a center divisible by six: both endpoints are odd and avoid multiples of three. Write $m=6t$, with endpoints $6t-1,6t+1$. For primes $r_1=5,r_2=7,\ldots$, define
+\[
+ M_j=\prod_{i=1}^j r_i,\qquad F_j(t)=\prod_{i=1}^j(1-\one_{r_i\mid(36t^2-1)}),\qquad F_0=1.
+\]
+For a prime $p\ge3$, write $M(p)=\prod_{5\le r\le p,\ r\text{ prime}}r$ and $F_p^*(t)=\one_{\gcd(36t^2-1,M(p))=1}$. Thus $F_p^*=F_k$ when $k$ primes from 5 through $p$ have been included. The star distinguishes a prime-indexed indicator from a stage-indexed indicator. Empty products equal one. Compatibility is relative to the incorporated references; primality follows at a sufficient determination boundary.
+
+\section{Exact inheritance, reflection and minimal resolution}
+Let $\C_j=\{t\bmod M_j:F_j(t)=1\}$ and $\C(p)=\{t\bmod M(p):F_p^*(t)=1\}$.
+\begin{thm}[Inheritance and reflection]\label{inherit}
+Upon incorporating $r=r_{j+1}$, reduction modulo $M_j$ maps $\C_{j+1}$ onto $\C_j$, with exactly $r-2$ lifts per class. In particular,
+\[
+ |\C_j|=\prod_{i=1}^j(r_i-2),\qquad D_j=\frac{|\C_j|}{M_j}=\prod_{i=1}^j(1-2/r_i).
+\]
+The involution $t\mapsto-t$ preserves every compatible set.
+\end{thm}
+\begin{proof}
+The $r$ lifts $t+hM_j$, $0\le h<r$, run through all residues modulo $r$ because $r\nmid M_j$. Exactly two satisfy $6(t+hM_j)\equiv\pm1\pmod r$; the other $r-2$ survive. Induction from $M_0=1$ yields the products. The polynomial $36t^2-1$ is invariant under reflection.
+\end{proof}
+\begin{thm}[Fundamental period and minimal common grid]\label{grid}
+The least positive integer period of $F_p^*$ is $M(p)$, corresponding to $6M(p)$ in the center coordinate $m$. For $\mathcal H_M=\{j/M\bmod1:0\le j<M\}$, the smallest uniform phase grid containing $\mathcal H_M$ and $\mathcal H_r$ is $\mathcal H_{\operatorname{lcm}(M,r)}$.
+\end{thm}
+\begin{proof}
+By the Chinese remainder theorem, $\C(p)$ is the product of the nonempty proper subsets $\mathbb Z/r\mathbb Z\setminus\{6^{-1},-6^{-1}\}$. A period $d$ acts as a translation preserving each factor. A nonzero translation in a group of prime order generates the whole group, so it cannot preserve such a subset. Thus every included $r$ divides $d$, hence $M(p)\mid d$. Conversely $M(p)$ is a period; the empty case has period 1. The grid inclusion $\mathcal H_s\subseteq\mathcal H_N$ holds exactly when $s\mid N$, as is seen by considering $1/s$ for $s>1$. The least common multiple therefore gives the common resolution.
+\end{proof}
+A new prime $r\nmid M$ refines the phase step $1/M$ to $1/(rM)$. The original geometric phases embed via $j/M=rj/(rM)$, while modular recovery acts by $x\mapsto rx\bmod1$ in the normalized coordinate. These are two distinct information-preserving operations under their respective contracts. The integer center spacing remains six in $m$ and one in $t$.
+\begin{center}\small
+\begin{tabular}{rrrr}\toprule
+Last prime & Period in $m$ & Compatible classes & Density in $t$\\\midrule
+3&6&1&1\\5&30&3&$3/5$\\7&210&15&$15/35$\\11&2,310&135&$135/385$\\13&30,030&1,485&$1485/5005$\\\bottomrule
+\end{tabular}
+\end{center}
+The density decreases while the number of compatible classes grows. By Mertens' formula,
+\[
+ D_j\sim\frac{12e^{-2\gamma}C_2}{(\log r_j)^2},\qquad C_2=\prod_{\substack{r>2\\r\text{ prime}}}\left(1-\frac1{(r-1)^2}\right).
+\]
+Indeed $1-2/r=(1-1/r)^2(1-(r-1)^{-2})$; separating primes 2 and 3 supplies the factor 12. This is the full-period density used as a reference for local recovery.
+
+\section{Recurrence of distances and phase-specific return}
+For $M=M(p)$ order the compatible residues as $0=c_0<c_1<\cdots<c_{N-1}<M$, with $c_N=M$. The origin is always compatible. Define the circular gaps $g_i=c_{i+1}-c_i$ and $G(p)=\max_i g_i$. Their sum is $M$, and their mean is $1/D_k$.
+\begin{thm}[Gap fusion and exact return distribution]\label{gap}
+When the successor prime $q$ is incorporated, the new circular gap word is formed by concatenating $q$ copies of the old word and fusing the adjacent gaps at each excluded position $6t\equiv\pm1\pmod q$. The length sum is $qM$ and the new gap count is $(q-2)N$. If
+\[
+ d_p(a)=\min\{u\ge0:F_p^*(a+u)=1\},
+\]
+then, for every integer $h\ge1$,
+\[
+ \#\{a\bmod M:d_p(a)\ge h\}=\sum_i\pos{g_i-h},\qquad
+ \frac1M\sum_{a=0}^{M-1}d_p(a)=\frac{\sum_i g_i(g_i-1)}{2M}.
+\]
+\end{thm}
+\begin{proof}
+Before the new exclusion, the $q$ translated copies contain all old compatible positions in the enlarged period. Removing one position joins its two adjoining gaps; successive removals sum the corresponding blocks. The origin survives, and Theorem \ref{inherit} gives the final gap count. Each interval $[c_i,c_{i+1})$ has return values $0,g_i-1,g_i-2,\ldots,1$. Counting and summing these values establishes the distribution identities.
+\end{proof}
+Reflection gives $c_i+c_{N-i}=M$ for $1\le i<N$ and $g_i=g_{N-1-i}$. Also $d_p(a)\le G(p)-1$. These results identify the complete distribution of returns over a period, not just the mean density.
+
+\section{The quadratic boundary and the local existence criterion}
+Let $p\ge3$ and $q$ be consecutive primes. The admissible center window is
+\[
+ I(p,q)=\{t\in\mathbb Z:p^2<6t-1<6t+1<q^2\}=[a,b]\cap\mathbb Z,
+\]
+where $a=\lfloor(p^2+1)/6\rfloor+1$, $b=\lfloor(q^2-2)/6\rfloor$ and $H=b-a+1$. Let $k$ be the number of incorporated primes from 5 through $p$.
+\begin{thm}[Determination and return in phase]\label{det}
+The number $T_I$ of twin-prime pairs with both endpoints in $(p^2,q^2)$ is exactly $\sum_{t\in I}F_p^*(t)$. Moreover,
+\[
+ T_I>0\quad\Longleftrightarrow\quad d_p(a)<H.
+\]
+The sufficient condition $H\ge G(p)$ guarantees $T_I\ge1$. Infinitely many positive windows are equivalent to twin-prime infinitude.
+\end{thm}
+\begin{proof}
+A composite endpoint $n<q^2$ has a prime factor below $q$, hence at most $p$. The endpoints avoid 2 and 3 and compatibility excludes all remaining such factors. Conversely, prime endpoints in the window exceed $p$ and survive. The equivalence with the forward return follows from the definition of $d_p(a)$; its upper bound by $G(p)-1$ supplies the sufficient condition. The windows are disjoint and cover all twins after $(5,7)$: an odd prime square cannot be an even center, and a prime endpoint cannot equal a square. Each window is finite.
+\end{proof}
+For $p\ge5$ the squares are 1 modulo 6, so $a=(p^2+5)/6$ and $H=(q^2-p^2)/6-1$. In the phase determined by the boundary itself,
+\[
+ d_p(a)=\min\{u\ge0:p^2+5+6u\not\equiv\pm1\pmod r\text{ for all primes }5\le r\le p\}.
+\]
+At the last reference $r=p$, the forbidden classes of $u$ are $-1$ and $-2\cdot3^{-1}$ modulo $p$. This follows by substitution. The same prime defines both the sieve and the starting phase, so phase-specific estimates can exploit more information than a worst-case gap bound.
+
+\section{Local transfer and a descending-variation certificate}
+For an integer interval $I$ of length $H>0$, let
+\[
+ A_j=\sum_{t\in I}F_j(t),\quad A_0=H,\quad L_j=A_{j-1}-A_j,\quad
+ \varepsilon_j=L_j-\frac{2A_{j-1}}{r_j}.
+\]
+The signed excess $\varepsilon_j$ compares actual local loss with the loss predicted by full-period inheritance. Put $D_0=1$ and $[x]_+=\max(0,x)$.
+\begin{thm}[Transfer identity and existence certificate]\label{transfer}
+For every $k\ge0$,
+\[
+ \boxed{A_k=D_k\left(H-\sum_{j=1}^k\frac{\varepsilon_j}{D_j}\right).}
+\]
+With $E_k^+=\sum_{j=1}^k[\varepsilon_j]_+/D_j$, one has $A_k\ge D_k(H-E_k^+)$; in particular $E_k^+<H$ implies $A_k\ge1$.
+\end{thm}
+\begin{proof}
+Divide $A_j=(1-2/r_j)A_{j-1}-\varepsilon_j$ by $D_j=(1-2/r_j)D_{j-1}$ and telescope. Replacing signed excesses by positive parts gives the inequality; integrality of $A_k$ gives the certificate.
+\end{proof}
+Writing $X_j=A_j/D_j$ and $V_k=\sum_j|X_j-X_{j-1}|$ yields
+\[
+ E_k^+=\sum_j[X_{j-1}-X_j]_+=\tfrac12(V_k+H-X_k).
+\]
+Thus the descending variation records the normalized recovery trajectory. The signed budget $\sum_j\varepsilon_j/D_j<H$ is an exact positivity criterion; the positive-part budget is sufficient even without favorable compensations. In prime-square windows, a bound $E_k^+\le cH$ for some $0\le c<1$ along an unbounded sequence of $p$ implies twin-prime infinitude by Theorem \ref{det}.
+
+\textbf{Exact integer certificate.} Put $B_j=\prod_{i\le j}(r_i-2)$, $z_j=r_jL_j-2A_{j-1}$ and $S_j=B_jE_j^+$. Since $\varepsilon_j/D_j=z_jM_{j-1}/B_j$,
+\[
+ S_0=0,\qquad S_j=(r_j-2)S_{j-1}+[z_j]_+M_{j-1}.
+\]
+The comparison $S_k<HB_k$ uses integers alone. The parallel signed recurrence gives $A_kM_k=HB_k-S_k^{\rm signed}$.
+
+\textbf{Local correlations.} If $G_r(t)=\one_{r\mid(36t^2-1)}$, then
+\[
+ \varepsilon_j=\sum_{t\in I}F_{j-1}(t)(G_{r_j}(t)-2/r_j).
+\]
+This vanishes over a common complete period by the Chinese remainder theorem. The local sum retains information about phase and order of incorporation. Inclusion-exclusion gives the further identity
+\[
+ A_k=HD_k+\sum_{\substack{d\mid M_k\\d>1}}\mu(d)\left(\#\{t\in I:d\mid36t^2-1\}-H\frac{2^{\omega(d)}}d\right).
+\]
+For squarefree $d\mid M_k$ there are exactly $2^{\omega(d)}$ residue classes satisfying the divisibility condition. Each class contributes an error of absolute value less than one, so the total triangle bound is $3^k-1$. The opportunity is to control compensation at quadratic scales. Individual losses need not be favorable: in $(7^2,11^2)$ the step $r=5$ has $A_0=11,L_1=5,z_1=3$, yet the final budget is satisfied.
+
+Global reflection can coexist with an empty local interval of any prescribed length $H$. Choose distinct primes $s_i\ge5$ and solve $6(a+i)\equiv1\pmod{s_i}$ for $0\le i<H$ by the Chinese remainder theorem. All these positions are excluded once the references are incorporated. This establishes why localization and phase control provide essential additional information, in keeping with the parity barrier for sieves [4].
+
+\section{Chen-type population and a binary inheritance signature}
+For each center $t$ in a quadratic window, write $n_-=6t-1$ and $n_+=6t+1$. Let $P(n)$ indicate primality, and let $B_{10}(n)$ indicate $n=uv$ with primes $u\le v$ and $u^{10}\ge n$. Prime squares are allowed; factors are counted with multiplicity. Define the disjoint indicators
+\[
+ T_t=P(n_-)P(n_+),\qquad S_t=P(n_-)B_{10}(n_+)+B_{10}(n_-)P(n_+),\quad C_t=T_t+S_t.
+\]
+Their sums over $I$ are $T_I,S_I,C_I$. The symmetric class $C_{10}$ counts each center once, including both mixed orientations. Let $C(X),T(X)$ denote cumulative counts with upper endpoint at most $X$ in the union of quadratic windows.
+\begin{thm}[Cumulative reference population]\label{chen}
+For sufficiently large $X$, $C(X)\gg X/(\log X)^2$ unconditionally.
+\end{thm}
+\begin{proof}
+The quantitative form of Chen's theorem quoted in Green and Tao [6, Theorem 6.1] gives $\gg N/(\log N)^2$ primes $\ell\in(N/2,N]$ for which $\ell+2$ is prime or a product of two primes larger than $\ell^{3/11}$. For large $\ell$, this is stronger than the threshold $(\ell+2)^{1/10}$. Their centers are multiples of six. Set $N=\lfloor X\rfloor-2$. Omissions at prime-square boundaries occur only within bounded distance of a prime square, so there are $O(\sqrt X)$ omitted pairs. This is $o(X/\log^2 X)$, and the bound survives.
+\end{proof}
+Every center of $C_{10}$ in $I(p,q)$ survives all references $r<p^{1/5}$: each prime endpoint exceeds $p^2$, and the smaller factor of any semiprime endpoint exceeds $p^{1/5}$. At the completed boundary only the prime--prime component survives, by Theorem \ref{det}. This embeds the Chen-type population in the intermediate stages of the sieve.
+\begin{thm}[Chen--Liouville signature]\label{signature}
+For $\lambda(n)=(-1)^{\Omega(n)}$, with $\Omega$ counting prime factors with multiplicity, set $Q_I=\sum_{t\in I}C_t\lambda(36t^2-1)$. Then
+\[
+ Q_I=T_I-S_I=2T_I-C_I,\qquad T_I=\frac{C_I+Q_I}{2}.
+\]
+The same identity holds for cumulative counts. If $Q(X_i)\ge(-1+2\delta)C(X_i)$ for some $\delta>0$ and $X_i\to\infty$, then $T(X_i)\gg\delta X_i/(\log X_i)^2$ and there are infinitely many twin primes.
+\end{thm}
+\begin{proof}
+Complete multiplicativity of Liouville gives signature $+1$ when both endpoints are prime (two factors in total) and $-1$ when one is prime and the other semiprime (three factors). Thus $C_t\lambda(36t^2-1)=T_t-S_t$. Sum and rearrange; apply Theorem \ref{chen} to the cumulative inequality.
+\end{proof}
+The positive-proportion criterion is stronger than mere infinitude. The exact cumulative equivalence is $C(X)+Q(X)\to\infty$. On a finite window with $C_I>0$, the positive fraction is $T_I/C_I=(1+Q_I/C_I)/2$.
+
+\section{Self-reference and comparison with finite closure}
+The self-reference $F_p^*(0)=1$ persists at every stage. Define the first strictly positive return and the quadratic horizon for consecutive primes $p,q$:
+\[
+ R(p)=\min\{t\ge1:F_p^*(t)=1\},\qquad K(p)=\frac{q^2-1}{6}.
+\]
+Here $K(p)$ is an integer and $R(p)\le M(p)$ by periodicity. For any compatible $t\ge1$, both endpoints exceed one and all their prime factors are at least $q$, hence $6t-1\ge q$. If $t<K(p)$, both endpoints are below $q^2$ and therefore prime.
+\begin{thm}[Exact quadratic-closure dichotomy]\label{closure}
+The following are equivalent:
+\begin{enumerate}
+\item There are infinitely many twin-prime pairs.
+\item $R(p)<K(p)$ for infinitely many primes $p$.
+\item $\displaystyle\liminf_{p\to\infty,\ p\text{ prime}}R(p)/K(p)=0$.
+\end{enumerate}
+Finitude is equivalent to $R(p)\ge K(p)$ for every sufficiently large prime $p$; in that case the lower limit of $R(p)/K(p)$ is at least one.
+\end{thm}
+\begin{proof}
+Condition (2) produces twin pairs whose lower endpoints are at least $q\to\infty$, proving (1). Given infinitely many twin pairs $(q,q+2)$ with $q\ge5$, choose the prime $p$ immediately preceding each $q$. The compatible center $t=(q+1)/6$ attains the lower bound $6t-1\ge q$. Hence $R(p)=(q+1)/6$ and
+\[
+ \frac{R(p)}{K(p)}=\frac1{q-1}\longrightarrow0.
+\]
+This proves (1) implies (3); (3) implies (2). Negating (2) proves the finitude statement.
+\end{proof}
+A definitive closure would impose a symmetric exclusion zone consisting of $2(K(p)-1)$ nonzero integer positions around the origin at every sufficiently advanced stage. An estimate $R(p)=o(q^2)$ on an unbounded sequence, or $R(p)/K(p)\le c<1$ on such a sequence, would contradict that closure.
+\begin{prop}[Unconditional normalized recurrence]\label{norm}
+For every prime $p\ge5$, $R(p)/M(p)\le3/p$. In particular, $R(p)/M(p)\to0$.
+\end{prop}
+\begin{proof}
+Let $B=M(p)/p$. All three positions $B,2B,3B$ are compatible with the smaller references. Their values $6B,12B,18B$ are distinct modulo $p$; at most two are $\pm1$. At least one survives, giving $R(p)\le3B$.
+\end{proof}
+\begin{prop}[Mobility on the integer grid]
+The intersection of all compatible integer sets is $\{0\}$. The first positive return is nondecreasing and tends to infinity.
+\end{prop}
+\begin{proof}
+For any $t\ne0$, $|6t-1|\ge5$ is coprime to 6 and has a prime factor $r\ge5$. Incorporating $r$ excludes this fixed position permanently. The compatible integer sets are nested, so every finite positive interval is eventually excluded. The origin persists and each stage is periodic, which proves the assertions.
+\end{proof}
+The normalized return becomes arbitrarily close to the origin, even as its integer position recedes. The precise transfer required for twin primes compares $R(p)/M(p)$ with $K(p)/M(p)$. Convergence of the former to zero is a proved recurrence law; the comparison of their rates is the remaining quantitative objective.
+
+\section{A common arithmetic interface}
+Combining Theorems \ref{det}, \ref{transfer} and \ref{signature} gives, on every consecutive prime-square window,
+\[
+ \boxed{T_I=A_k=D_k\left(H-\sum_{j=1}^k\frac{\varepsilon_j}{D_j}\right)=\frac{C_I+Q_I}{2}.}
+\]
+In addition, $T_I>0$ is equivalent to $d_p(a)<H$. The first return $R(p)$ from the origin uses a different domain from $d_p(a)$ in the prime-square window. Theorem \ref{closure} supplies a global comparison with a hypothetical finite closure. These are complementary descriptions of the same research problem, not independent proofs of infinitude.
+
+\section{Exact finite laboratories}
+The original Spanish packages contain executable sources, CSV tables and exact certificates. The reported computations are internally corroborated by distinct algorithms, with external review invited. R--PG--02 compares direct exclusion of two progressions per prime with an ordinary segmented sieve; R--PG--03 uses segmented factorization and exact integer tests $u^{10}\ge n$; R--PG--04 constructs circular cycles, computes local forward returns and checks first positive returns using least factors and direct divisibility. The following tables reproduce the archived results, not an asymptotic estimate.
+\begin{center}\small
+\begin{tabular}{lr}\toprule
+Local transfer and Chen-type laboratory & Recorded result\\\midrule
+Consecutive windows, $3^2$ through $17393^2$ & 1,999\\
+Sieve transitions & 1,997,001\\
+Centers examined & 50,417,408\\
+Windows with $E_k^+<H$ & 1,999 / 1,999\\
+Maximum observed $E_k^+/H$ & 0.947878493109\\
+Window of that maximum & $(269^2,271^2)$\\
+Twin pairs $T$ & 1,175,180\\
+Mixed pairs $S$ & 4,874,387\\
+Chen-type population $C$ & 6,049,567\\
+Signature $Q=T-S$ & $-3,699,207$\\
+Pooled twin proportion $T/C$ & 19.425853\%\\
+Minimum window proportion & $21/158\approx13.291139\%$\\
+Window of minimum & $(1151^2,1153^2)$\\\bottomrule
+\end{tabular}
+\end{center}
+The transfer maximum is selected by exact cross-multiplication; the displayed decimal is approximate. All three local implementations agree on twin counts in every window. The following table gives pooled proportions by band; the unweighted means of per-window proportions are recorded separately in the archived JSON.
+\begin{center}\small
+\begin{tabular}{rrrrr}\toprule
+Band of $p$ & Windows & $T$ & $C$ & $T/C$ (\%)\\\midrule
+$[3,100)$&24&208&760&27.37\\
+$[100,1000)$&143&8,103&39,686&20.42\\
+$[1000,3000)$&262&45,573&239,585&19.02\\
+$[3000,6000)$&353&125,746&624,245&20.14\\
+$[6000,10000)$&446&261,239&1,330,979&19.63\\
+$[10000,14000)$&423&358,815&1,865,922&19.23\\
+$[14000,17400)$&348&375,496&1,948,390&19.27\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Heuristic comparison.} Approximating marginal semiprime-to-prime densities gives
+\[\int_{1/10}^{1/2}\frac{du}{u(1-u)}=\log 9.\] Assuming approximate independence of the two sides after local corrections, the two mixed orientations lead to $1/(1+2\log9)\approx18.537574\%$. The observed pooled fraction is about 0.888 percentage points higher. This is a heuristic benchmark, not a proved lower bound.
+
+\begin{center}\small
+\begin{tabular}{rrrrrr}\toprule
+$p$&$q$&$M(p)$&$|\C(p)|$&$G(p)$&$H(p)$\\\midrule
+3&5&1&1&1&2\\5&7&5&3&2&3\\7&11&35&15&5&11\\11&13&385&135&7&7\\13&17&5,005&1,485&11&19\\17&19&85,085&22,275&18&11\\19&23&1,616,615&378,675&25&27\\23&29&37,182,145&7,952,175&34&51\\\bottomrule
+\end{tabular}
+\end{center}
+The eight full cycles yield the maximum circular gaps shown above. At $p=17$ the actual window return is 3 even though the maximum gap is 18. Twenty-six return-distribution identities are checked by enumerating phases in the first five cycles. All 1,999 windows contain a compatible return; the maximum absolute return is 401 at $p=8699$ with $H=23207$, and the largest observed $d_p(a)/H$ is $1/3$ at $p=19$ with $H=27$.
+\begin{center}\small
+\begin{tabular}{lr}\toprule
+First positive return from the origin (closure supplement)&Recorded result\\\midrule
+Stages $p=3$ through $17389$ &1,999\\
+Stages with $R(p)<K(p)$ &1,999\\
+Distinct twin pairs recovered &302\\
+Stages with $6R(p)=q+1$ &301\\
+Maximum observed $R(p)/K(p)$ &$1/4$\\
+Minimum observed $R(p)/K(p)$ &$1/17386$\\\bottomrule
+\end{tabular}
+\end{center}
+One twin pair can certify several stages; the 1,999 origin-return certificates therefore yield 302 distinct pairs. This laboratory differs from the 1,999 consecutive prime-square window counts. All maxima and minima above concern the specified finite samples.
+
+\section{Research directions and reproducibility}
+The four branches establish exact inheritance and reflection, minimal granularity, circular gap fusion, local transfer, a Chen--Liouville signature and the closure dichotomy. Three quantitative objectives follow: control the descending budget $E_k^+<H$ in infinitely many square windows; maintain a positive twin fraction in the cumulative Chen-type population; or establish $R(p)<K(p)$ at arbitrarily advanced stages (equivalently, a vanishing lower limit of their ratio). A bound for $d_p(a)/H$ below one at infinitely many boundary phases is another phase-specific form of the recurrence route. Each objective would suffice for twin-prime infinitude; the required asymptotic estimates remain open.
+
+The full-period congruence constructions belong to the tradition of wheel sieves. Ziller and Morack [7,8] study paired Jacobsthal functions and related sufficient gap conditions. The present $G(p)$ concerns the fixed pair $6t\pm1$ in the compressed center coordinate, so comparisons should account for both the coordinate and the domain of maximization. The relational organization links these constructions to prior work on reference incorporation, common resolution and recovery. The wider bibliographic originality review, complete Endomía Max archive review and comparison with the external wave manuscript remain separate research tasks.
+
+\textbf{Reproduction.} The accompanying repository has three preserved Spanish releases, with their original sources and data. See the top-level English README for commands and file descriptions. The English edition integrates their mathematical content and recorded numerical results into a single manuscript, rather than translating their pagination or all historical notes verbatim. The archived Spanish documents remain the authoritative record of their respective release versions.
+
+\section*{References and source manuscripts}
+\small
+[1] Endless Monkey Project. \emph{Paper v5.3}, 6 May 2026, modular 2--3 tuning lemma. Internal manuscript.
+
+[2] Endless Monkey Project. \emph{Appearance, inheritance and carries: unit transition and periodic organization}, 21 November 2026. Internal technical note.
+
+[3] Endless Monkey Project. \emph{From indeterminacy to singularity: from inherited radius to functional recovery}, T.1-HC v2.3, 4 December 2026, sec. 15. Internal manuscript.
+
+[4] T. Tao. \emph{254A, Notes 4: Some sieve theory}, 21 January 2015. \href{https://terrytao.wordpress.com/2015/01/21/254a-notes-4-some-sieve-theory/}{Online notes}.
+
+[5] J. R. Chen. On the representation of a larger even integer as the sum of a prime and the product of at most two primes. Sci. Sinica 16 (1973), 157--176.
+
+[6] B. Green and T. Tao. Restriction theory of the Selberg sieve, with applications. J. Th\'eorie des Nombres de Bordeaux 18 (2006), 147--182, sec. 6, Theorem 6.1. \href{https://jtnb.centre-mersenne.org/item/JTNB_2006__18_1_147_0/}{Article}.
+
+[7] M. Ziller and J. F. Morack. Divisibility in paired progressions, Goldbach's conjecture, and the infinitude of prime pairs (2017). \url{https://arxiv.org/abs/1706.00317}.
+
+[8] M. Ziller and J. F. Morack. A short note on the computation of the generalised Jacobsthal function for paired progressions (2017). \url{https://arxiv.org/abs/1706.03668}.
+
+[9] Endless Monkey Project. R--PG--01/02/03 v2.1, \emph{De la reflexión modular a la identidad prima gemela}; R--PG--04 v1.0, \emph{Granularidad y autorreferencia en el espacio de recurrencia}; R--PG--04 v1.1, \emph{Autorreferencia y exclusión del cierre cuadrático}. 4 December 2026. Spanish manuscripts and sources included in the repository. Earlier notes and the original Chen laboratory script and CSV are retained as historical materials.
+\end{document}

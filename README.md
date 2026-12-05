@@ -2,6 +2,14 @@
 
 [Read this repository in English](README.en.md).
 
+## R–PG–01 a R–PG–05 · herencia y recuperación de pares primos · 4–5 de diciembre de 2026
+
+La [entrega bilingüe R–PG–01–04](2026-12-04_R-PG-01-04_primos_gemelos/README.md) reúne la ley de elevación de clases compatibles, la reflexión modular, la recurrencia de distancias y el conteo exacto en ventanas entre cuadrados de primos consecutivos. Incluye [manuscrito integrado en inglés](2026-12-04_R-PG-01-04_primos_gemelos/english/R_PG_01_04_EN.pdf), [manuscritos en español](2026-12-04_R-PG-01-04_primos_gemelos/README.md#español), datos, fuentes LaTeX y verificadores.
+
+La [nota provisional R–PG–05](2026-12-05_R-PG-05_recuperacion_acumulada/README.md) define el coeficiente de recuperación por ventana y su promedio acumulado. Demuestra el orden asintótico del denominador mediante la fórmula de Mertens y formula la convergencia del promedio bajo la conjetura global de Hardy–Littlewood. [English edition](2026-12-05_R-PG-05_recuperacion_acumulada/README.en.md).
+
+La continuidad aritmética se documenta con la [normalización por m.c.m. de O40](2026-10-24/05_ARCHIVO/navier_stokes_O39_O53/documentos/O40_NORMALIZADOR_HEREDADO_RESTO_Y_REORGANIZACION.es.md), la [herencia de criba de R–01/R–02](2026-11-17_escalas_relacionales_riemann/FORMALIZACION_R01_R02_ES.md) y la [investigación espectral R–03](2026-11-17_escalas_relacionales_riemann/2026-11-18_r03_herencia_espectral/README.md). La [autorreferencia periódica T.1-HC](https://github.com/EndlessMonkeyProyect/programa-geometria-relacional/pull/18) está en revisión como desarrollo relacionado. Las correspondencias con O58 y Endomía Max quedan planteadas para cotejo documental.
+
 ## Escalas relacionales y la hipótesis de Riemann · 17 de noviembre de 2026
 
 La [entrega](2026-11-17_escalas_relacionales_riemann/README.md) reúne una [formalización de la criba](2026-11-17_escalas_relacionales_riemann/FORMALIZACION_R01_R02_ES.md) ([PDF](2026-11-17_escalas_relacionales_riemann/FORMALIZACION_R01_R02_ES.pdf)) y la reflexión [«Un número por cero»](2026-11-17_escalas_relacionales_riemann/REFLEXION_UN_NUMERO_POR_CERO_ES.md) ([PDF](2026-11-17_escalas_relacionales_riemann/REFLEXION_UN_NUMERO_POR_CERO_ES.pdf)). Presenta la herencia exacta de la discrepancia entre escalas, el conteo de primos y una lectura de la simetría de los ceros de ζ. Dos verificadores reproducen los cálculos; la hipótesis de Riemann permanece abierta. [Guía en inglés](2026-11-17_escalas_relacionales_riemann/README.en.md).

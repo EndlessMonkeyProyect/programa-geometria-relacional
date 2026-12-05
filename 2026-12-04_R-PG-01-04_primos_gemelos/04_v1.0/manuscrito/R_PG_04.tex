@@ -1,0 +1,231 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,geometry,fancyhdr,hyperref}
+\geometry{top=24mm,bottom=25mm,left=25mm,right=25mm,headheight=15pt}
+\definecolor{ink}{HTML}{17334A}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=ink,pdftitle={Granularidad y autorreferencia en el espacio de recurrencia},pdfauthor={Endless Monkey Project / Relational Geometry Program}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\sffamily PROGRAMA DE GEOMETRÍA RELACIONAL}\rhead{\small\sffamily R--PG--04 / v1.0}\lfoot{\small Endless Monkey Project}\rfoot{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newtheorem{thm}{Teorema}\newtheorem{prop}[thm]{Proposición}\newtheorem{cor}[thm]{Corolario}
+\newcommand{\one}{\mathbf{1}}\newcommand{\pos}[1]{\left[#1\right]_+}\newcommand{\C}{\mathcal C}
+\begin{document}
+{\small\sffamily\color{ink} NOTA DE INVESTIGACIÓN ARITMÉTICA \hfill 4 DE DICIEMBRE DE 2026\par}
+\vspace{3mm}
+{\LARGE\bfseries\color{ink} Granularidad y autorreferencia\\en el espacio de recurrencia\par}
+\vspace{2mm}
+{\large Formación de la grilla mínima, herencia de distancias y determinación de identidades primas gemelas\par}
+\vspace{2mm}
+{\sffamily Endless Monkey Project / Relational Geometry Program\par}
+{\small R--PG--04, versión 1.0 · Continuidad de R--PG--01/02/03 v2.1 · Para revisión independiente\par}
+\vspace{2mm}\hrule\vspace{3mm}
+\textbf{Resumen.} Se desarrolla una representación de las identidades primas gemelas en la que la resolución de la grilla se obtiene del período fundamental de las referencias incorporadas. Se demuestra la minimalidad del ciclo, la conservación de clases mediante proyecciones, una ley exacta de refinamiento y la recurrencia de distancias mediante fusión de intervalos. La distribución de los tiempos de retorno se recupera íntegramente de las distancias circulares. Al observar la fase específica de las ventanas entre cuadrados de primos consecutivos, la recurrencia determina exactamente la existencia local de gemelos. Se establece una interfaz con las identidades de transferencia y de Chen--Liouville de R--PG--01/02/03. Un nuevo verificador reproduce ocho ciclos completos hasta la referencia 23 y los conteos de 1.999 ventanas, con 50.417.408 centros examinados y 1.175.180 pares gemelos. El máximo observado de la razón entre el primer retorno y la amplitud de la ventana es $1/3$. La formulación ofrece un objetivo explícito de control de la fase cuadrática en escalas ilimitadas y una correspondencia con la literatura de funciones de Jacobsthal para pares.
+
+\textbf{Palabras clave:} granularidad, autorreferencia, recurrencia, criba modular, primos gemelos, Jacobsthal, fase cuadrática.
+
+\textbf{Abstract.} The fundamental period of incorporated prime references defines a normalized phase grid. Exact refinement, surjective inheritance, circular gap fusion and the distribution of forward return times are established. The phase of consecutive prime-square windows gives an exact local twin-prime existence criterion, linked to the earlier transfer and Chen--Liouville identities. Eight complete cycles and 1,999 local windows are certified, with 1,175,180 twin pairs. The maximum observed return-to-window ratio is one third. The asymptotic phase-control estimate is the open research target.
+
+\section{Fundamento: de la distinción a la recurrencia}
+La unidad inicialmente indiferenciada puede representarse conceptualmente como una superficie de comparación aún sin grilla. La reflexión introduce posiciones distinguibles; la incorporación de relaciones establece una resolución común que permite conservarlas. La nueva referencia se reconoce por la distinción adicional que introduce y por la posibilidad de recuperar la organización precedente. En esta nota esa idea se realiza mediante congruencias, períodos mínimos y proyecciones. La analogía del laboratorio de espejos motiva el contrato; las demostraciones se apoyan en aritmética elemental.
+
+\newpage
+\section{La grilla mínima de las referencias incorporadas}
+Todo par gemelo mayor que $(3,5)$ tiene centro múltiplo de seis. En efecto, los extremos son impares y evitan los múltiplos de tres. Escribimos $m=6t$, con extremos $6t-1,6t+1$. Sea $p\ge3$ primo y definamos
+\[
+ M(p)=\prod_{5\le r\le p\atop r\;\mathrm{primo}}r,\quad
+ F_p(t)=\one_{\gcd(36t^2-1,M(p))=1},\quad
+ \C(p)=\{t\bmod M(p):F_p(t)=1\}.
+\]
+El producto vacío vale uno; la coordenada $t$ cuenta centros de la grilla básica de paso seis en $m$. Para un período $M$ definimos la grilla normalizada
+\[
+ \mathcal H_M=\{j/M\bmod 1:0\le j<M\},\qquad \Delta_M=1/M.
+\]
+La granularidad $\Delta_M$ se refiere a esta representación de fases, mientras que el paso entre centros enteros sigue siendo uno en $t$ y seis en $m$.
+\begin{thm}[Período fundamental]\label{period}
+El período entero positivo mínimo del indicador $F_p$ es $M(p)$. Sobre la grilla de centros $m=6t$, el retorno fundamental por traslación es $6M(p)$.
+\end{thm}
+\begin{proof}
+El producto $M=M(p)$ es un período. Por el teorema chino del resto, $\C(p)$ se identifica con el producto de conjuntos $\mathbb Z/r\mathbb Z\setminus\{6^{-1},-6^{-1}\}$ para los primos $r$ incluidos. Si $d$ es un período, cada factor es invariante por traslación de $d$ módulo $r$: esto se sigue proyectando el producto no vacío. Una traslación no nula en el grupo de orden primo $r$ genera todo el grupo, incompatible con un subconjunto propio y no vacío. Así $r\mid d$ para cada $r$, luego $M\mid d$. El caso $M=1$ es inmediato.
+\end{proof}
+\begin{prop}[Resolución común mínima]
+La menor grilla uniforme de la forma $\mathcal H_N$ que contiene $\mathcal H_M$ y $\mathcal H_r$ es $\mathcal H_{\operatorname{mcm}(M,r)}$. Para una nueva referencia prima $r\nmid M$, la resolución común es $1/(rM)$.
+\end{prop}
+\begin{proof}
+La inclusión $\mathcal H_d\subseteq\mathcal H_N$ equivale a $d\mid N$: para $d>1$, basta considerar la fase $1/d$; para $d=1$ es inmediato. El menor múltiplo común satisface ambas inclusiones y divide a cualquier otro denominador admisible.
+\end{proof}
+\textbf{Lectura relacional.} El período deja de ser una escala elegida arbitrariamente. La grilla uniforme que representa todas las fases de las referencias incorporadas tiene una resolución mínima determinada por ellas. La conexión con el antecedente O40 de transporte por mínimo común múltiplo se recoge de la nota R--PG--04 v0.1 [1]; la proposición anterior proporciona aquí una demostración autónoma.
+
+\newpage
+\section{Herencia, refinamiento y autorreferencia}
+Sean $p,q$ primos consecutivos, $p\ge3$, y $M=M(p)$. La actualización del estado es
+\[
+ M(q)=qM,\qquad F_q(t)=F_p(t)\left(1-\one_{6t\equiv\pm1\pmod q}\right).
+\]
+\begin{thm}[Ley de refinamiento y recuperación]\label{lift}
+Cada clase $c\in\C(p)$ tiene exactamente $q-2$ elevaciones compatibles en $\C(q)$. La reducción módulo $M$ induce una proyección sobreyectiva $\C(q)\to\C(p)$ y
+\[
+ |\C(p)|=\prod_{5\le r\le p\atop r\;\mathrm{primo}}(r-2),\qquad
+ D(p)=\frac{|\C(p)|}{M(p)}=\prod_{5\le r\le p\atop r\;\mathrm{primo}}\left(1-\frac2r\right).
+\]
+La grilla de fases se refina de $\Delta_M$ a $\Delta_M/q$. La reflexión $t\mapsto-t$ conserva todos los conjuntos compatibles.
+\end{thm}
+\begin{proof}
+Las elevaciones $c+hM$, $0\le h<q$, recorren todos los residuos módulo $q$. Precisamente dos resuelven $6(c+hM)\equiv\pm1\pmod q$; las restantes son compatibles. La inducción desde $p=3$ da el producto. La inclusión de grillas se obtiene de $j/M=qj/(qM)$; la reflexión sigue de la invariancia de $36t^2-1$.
+\end{proof}
+La autorreferencia aritmética tiene dos operaciones precisas. La primera conserva las fases geométricas de una grilla como subconjunto de la siguiente. La segunda recupera las clases anteriores mediante una proyección modular. En coordenadas normalizadas, esta proyección envía $x=t/(qM)$ a $qx\bmod1=t/M\bmod1$. La inclusión y la proyección cumplen funciones distintas; ambas conservan información bajo sus respectivos contratos.
+
+\begin{center}
+\setlength{\unitlength}{1mm}
+\begin{picture}(150,45)
+\put(0,39){\small Ciclo anterior: $M=1$}
+\put(5,33){\line(1,0){140}}\put(5,33){\circle*{2}}\put(145,33){\circle{2}}
+\put(5,26){\small 0}\put(143,26){\small 1}
+\put(0,19){\small Nuevo ciclo: $q=5$, $M'=5$; fases compatibles $0,2/5,3/5$}
+\put(5,12){\line(1,0){140}}
+\multiput(5,10)(28,0){6}{\line(0,1){4}}
+\put(5,12){\circle*{2}}\put(61,12){\circle*{2}}\put(89,12){\circle*{2}}
+\put(31,10){\line(1,1){4}}\put(31,14){\line(1,-1){4}}
+\put(115,10){\line(1,1){4}}\put(115,14){\line(1,-1){4}}
+\put(4,3){\small 0}\put(58,3){\small $2/5$}\put(86,3){\small $3/5$}\put(143,3){\small 1}
+\end{picture}
+\end{center}
+{\small Figura 1. Reproducción de un ciclo y selección de dos fases excluidas. Los círculos llenos indican compatibilidad; las cruces, exclusiones. El extremo derecho identifica el inicio del siguiente ciclo.}
+
+\newpage
+\section{La recurrencia de las distancias}
+Ordenemos las clases como $0=c_0<c_1<\cdots<c_{N-1}<M$, con $N=|\C(p)|$ y $c_N=M$. La clase cero es siempre compatible. Definimos los saltos circulares $g_i=c_{i+1}-c_i$ y el mayor retorno $G(p)=\max_i g_i$. Se cumple $\sum_i g_i=M$ y la distancia media es $1/D(p)$.
+\begin{thm}[Fusión de intervalos]\label{gaps}
+El nuevo ciclo de distancias se obtiene concatenando $q$ copias del anterior y fusionando las distancias adyacentes a cada posición que satisface $6t\equiv\pm1\pmod q$. La suma final es $qM$, y la cantidad final de saltos es $(q-2)N$.
+\end{thm}
+\begin{proof}
+Antes de incorporar $q$, las posiciones compatibles del período $qM$ son exactamente las $q$ traslaciones del ciclo anterior. Eliminar una posición intermedia sustituye los dos saltos contiguos por su suma; una secuencia de eliminaciones suma el bloque correspondiente. El punto cero permanece. La cantidad final sigue del Teorema \ref{lift}; la longitud total no cambia al fusionar.
+\end{proof}
+La reflexión conserva la palabra circular de saltos al invertir el orden. En particular, con origen cero, $c_i+c_{N-i}=M$ para $1\le i<N$ y $g_i=g_{N-1-i}$.
+
+\begin{thm}[Distribución exacta de retorno]\label{distribution}
+Sea $d_p(a)=\min\{u\ge0:F_p(a+u)=1\}$ la distancia hacia la siguiente posición compatible. Para cualquier entero $h\ge1$,
+\[
+ \#\{a\bmod M:d_p(a)\ge h\}=\sum_{i=0}^{N-1}\pos{g_i-h},\qquad
+ \frac1M\sum_{a=0}^{M-1}d_p(a)=\frac{\sum_i g_i(g_i-1)}{2M}.
+\]
+\end{thm}
+\begin{proof}
+En las $g_i$ posiciones del intervalo $[c_i,c_{i+1})$ los retornos son $0,g_i-1,g_i-2,\ldots,1$. Se cuentan los valores mayores o iguales que $h$ y se suman las progresiones aritméticas; los intervalos particionan el ciclo.
+\end{proof}
+\textbf{Consecuencia.} La lista de distancias recupera exactamente la proporción de fases iniciales cuya ventana de longitud $H$ contiene una posición compatible:
+\[
+ 1-\frac1M\sum_i\pos{g_i-H}.
+\]
+La media de los saltos, el mayor salto y la fase de observación son datos diferentes. Este resultado proporciona una medida exacta de cobertura para ventanas de cualquier longitud en todo ciclo completo. El control de la fase efectiva de una frontera aritmética requiere una estimación específica.
+
+\newpage
+\section{Autorreferencia en la frontera cuadrática}
+Sean $p,q$ primos consecutivos, $p\ge3$. La ventana local es el intervalo de enteros $I(p,q)=[a,b]\cap\mathbb Z$ donde
+\[
+ a=\left\lfloor\frac{p^2+1}{6}\right\rfloor+1,\quad
+ b=\left\lfloor\frac{q^2-2}{6}\right\rfloor,\quad H=b-a+1.
+\]
+Así, ambos extremos $6t\pm1$ pertenecen estrictamente a $(p^2,q^2)$. Si $t\in I(p,q)$, $F_p(t)=1$ equivale a que ambos extremos sean primos: cualquier compuesto inferior a $q^2$ tiene un factor primo menor que $q$, por tanto menor o igual que $p$. Los factores 2 y 3 ya se excluyen por construcción. Recíprocamente, un primo de la ventana es mayor que $p$.
+\begin{thm}[Criterio de retorno en fase]\label{closure}
+Sea $T_I$ el número de pares gemelos de la ventana. Entonces
+\[
+ T_I>0\quad\Longleftrightarrow\quad d_p(a)<H.
+\]
+En particular, $H\ge G(p)$ implica $T_I\ge1$. La conjetura de los primos gemelos equivale a que $d_p(a)<H$ en infinitas ventanas.
+\end{thm}
+\begin{proof}
+La primera equivalencia es la definición del retorno y la determinación por frontera. Entre posiciones compatibles separadas por $g$ hay $g-1$ enteros incompatibles, luego $d_p(a)\le G(p)-1$. Las ventanas son disjuntas; salvo los pares iniciales $(3,5)$ y $(5,7)$, todo par gemelo queda contenido en alguna de ellas: un cuadrado de primo impar no puede ser extremo primo ni centro par de un par gemelo. Así, la infinitud de los pares equivale a la positividad en infinitas ventanas finitas.
+\end{proof}
+\begin{prop}[Firma de la fase cuadrática]\label{phase}
+Para $p\ge5$, $a=(p^2+5)/6$ y $H=(q^2-p^2)/6-1$. El retorno se determina exactamente por
+\[
+ d_p(a)=\min\{u\ge0:\ p^2+5+6u\not\equiv\pm1\pmod r\ \text{para todo primo }5\le r\le p\}.
+\]
+En la coordenada de la última referencia $r=p$, las dos clases excluidas de $u$ son $-1$ y $-2\cdot3^{-1}$ módulo $p$.
+\end{prop}
+\begin{proof}
+Los cuadrados de primos mayores que tres son congruentes con uno módulo seis. Sustituir $t=a+u$ en la definición de $F_p$ da la expresión. Reducir $p^2+5+6u\equiv\pm1\pmod p$ produce las dos clases indicadas.
+\end{proof}
+Esta representación sitúa la autorreferencia en la fase de observación: la referencia $p$ interviene simultáneamente en la grilla y en el punto inicial $p^2$. El problema cuantitativo se concentra en la trayectoria de retornos de estas fases particulares, y no exige controlar por igual todas las fases posibles.
+
+\newpage
+\section{Interfaz con las ramas R--PG--01/02/03}
+La rama R--PG--01 establece la herencia periódica. R--PG--02 cuantifica el paso a ventanas locales; R--PG--03 recupera la identidad gemela dentro de una población de tipo Chen [2]. Se recogen sus identidades para unificar el contrato.
+
+Sea $r_1,\dots,r_k$ la sucesión de primos entre 5 y $p$. Sea $A_j=\sum_{t\in I}F_{r_j}(t)$, $A_0=H$, $D_j=\prod_{i\le j}(1-2/r_i)$ y $D_0=1$. Defínase
+\[
+ \varepsilon_j=A_{j-1}-A_j-2A_{j-1}/r_j,
+ \qquad E_k^+=\sum_{j=1}^k\frac{\pos{\varepsilon_j}}{D_j}.
+\]
+Por telescopaje de $A_j/D_j=A_{j-1}/D_{j-1}-\varepsilon_j/D_j$ se tiene $A_k=D_k(H-\sum_j\varepsilon_j/D_j)$ y $E_k^+<H\Rightarrow A_k>0$.
+
+En la población simétrica de tipo Chen, $C_I$ cuenta centros con dos primos o un primo y un semiprimo $n=uv$ con factores primos $u\le v$ y $u^{10}\ge n$. Sea $Q_I$ la suma de $\lambda(36t^2-1)$ sobre esos centros, donde $\lambda(n)=(-1)^{\Omega(n)}$. Los pares primo--primo tienen firma $+1$ y los mixtos firma $-1$, por lo que $2T_I=C_I+Q_I$. La rama R--PG--03 apoya la abundancia acumulada $C(X)\gg X/(\log X)^2$ en la versión cuantitativa del teorema de Chen recogida en Green y Tao [3]; una cota $T(X)\ge\delta C(X)$ para $\delta>0$ en una sucesión ilimitada sería suficiente para la infinitud.
+\begin{cor}[Síntesis de cuatro representaciones]\label{syn}
+En cada ventana $I=I(p,q)$ se cumplen
+\[
+ T_I=\sum_{t\in I}F_p(t)=D_k\left(H-\sum_{j=1}^k\frac{\varepsilon_j}{D_j}\right)=\frac{C_I+Q_I}{2},
+\]
+\[
+ T_I>0\quad\Longleftrightarrow\quad d_p(a)<H.
+\]
+\end{cor}
+\begin{proof}
+La determinación por frontera identifica $T_I$ con $A_k$. Las otras igualdades se deducen del telescopaje y de la firma. El Teorema \ref{closure} da la equivalencia de existencia.
+\end{proof}
+La cuarta representación añade la distancia de retorno como variable de control. Los tres criterios suficientes ---presupuesto descendente, separación de la firma y retorno en fase--- se refieren a un mismo contador, con distintos objetos de estimación. La equivalencia de retorno por sí misma reformula la conjetura; su utilidad reside en desarrollar una cota nueva mediante la estructura de fases y fusiones.
+
+\newpage
+\section{Laboratorio reproducible: ciclos y retornos}
+El verificador C++17 construye las clases por elevación modular hasta $p=23$ y comprueba el número de clases, la longitud de la palabra de distancias y la reflexión. En una segunda fase aplica la criba directamente a cada ventana, marcando las dos clases de exclusión por primo. Esta representación local evita materializar el primorial para referencias grandes.
+\begin{center}\small
+\begin{tabular}{rrrrrr}\toprule
+$p$ & $q$ & $M(p)$ & $|\C(p)|$ & $G(p)$ & $H(p)$\\\midrule
+3&5&1&1&1&2\\
+5&7&5&3&2&3\\
+7&11&35&15&5&11\\
+11&13&385&135&7&7\\
+13&17&5.005&1.485&11&19\\
+17&19&85.085&22.275&18&11\\
+19&23&1.616.615&378.675&25&27\\
+23&29&37.182.145&7.952.175&34&51\\\bottomrule
+\end{tabular}
+\end{center}
+{\small Tabla 1. Ciclos completos de R--PG--04, con la amplitud de la ventana asociada. En siete de estos ocho casos $H\ge G$; para $p=17$ el primer retorno es 3 y la ventana de longitud 11 contiene dos pares.}
+
+El laboratorio local comprende 1.999 ventanas consecutivas desde $3^2$ hasta $17393^2=302.516.449$. Se cotejan los resultados fila por fila con las dos series históricas de R--PG--02 y R--PG--03. El programa de comparación verifica también las identidades de distribución de retorno mediante enumeración de fases en los cinco primeros ciclos.
+\begin{center}\small
+\begin{tabular}{lr}\toprule
+Indicador & Resultado\\\midrule
+Centros examinados & 50.417.408\\
+Pares gemelos recuperados & 1.175.180\\
+Coincidencias de conteo con ambas series & 1.999 de 1.999\\
+Ventanas con retorno dentro de la frontera & 1.999 de 1.999\\
+Mayor retorno absoluto & 401 ($p=8699$, $H=23207$)\\
+Mayor fracción de retorno $d_p(a)/H$ & $1/3$ ($p=19$, $H=27$)\\\bottomrule
+\end{tabular}
+\end{center}
+{\small Tabla 2. Controles finitos exactos. La máxima fracción se determina con cocientes racionales, sin redondeo. Los conteos se corroboran con implementaciones del mismo programa de investigación, y se ofrecen para revisión externa.}
+
+La razón $d_p(a)/H$ mide la fracción de la ventana necesaria para llegar al primer candidato determinado. La observación finita de un máximo $1/3$ motiva el estudio de su comportamiento bajo ampliaciones de escala; su extrapolación constituye una hipótesis de trabajo, no una cota universal establecida. La diferencia entre $G(p)$ y el retorno efectivo muestra el interés de utilizar la fase concreta.
+
+\newpage
+\section{Correspondencia bibliográfica y programa de cierre}
+La construcción por ciclos de congruencias pertenece a la tradición de cribas periódicas y de rueda. Ziller y Morack [4,5] estudian la función de Jacobsthal generalizada para progresiones de pares y cotas suficientes relacionadas con la infinitud de pares primos. Nuestro $G(p)$ es un máximo de huecos para la configuración fija $6t\pm1$, con las referencias 2 y 3 resueltas. Es natural comparar esta magnitud con las funciones de Jacobsthal de pares, distinguiendo la coordenada comprimida $t$, la coordenada $m$ y el alcance de los máximos sobre diferentes progresiones. La correspondencia bibliográfica sitúa el problema de huecos en un contexto previo; la formulación de la granularidad, el retorno en fase cuadrática y la síntesis con R--PG--02/03 organizan la dirección de investigación aquí desarrollada. La novedad bibliográfica de cada identidad requiere un cotejo más amplio.
+
+\textbf{Objetivo de investigación.} Establecer para una sucesión ilimitada de primos $p$ una cota demostrable del retorno asociado a su propia frontera, por ejemplo
+\[
+ \frac{d_p(a(p))}{H(p)}\le c<1.
+\]
+La condición es suficiente por el Teorema \ref{closure}; una cota global $G(p)\le H(p)$ en infinitas etapas también lo sería. La primera permite aprovechar la fase particular $p^2$ y la ley de refinamiento. El control de esa fase es el paso asintótico abierto. Los resultados finitos no constituyen una demostración de la conjetura.
+
+\textbf{Reproducción.} Desde la raíz de la carpeta, ejecutar los comandos de compilación y comprobación que aparecen en el README del paquete. Los archivos \path{datos/ciclos.csv}, \path{datos/retornos.csv} y \path{datos/resumen.json} contienen los certificados. El paquete incluye el manuscrito previo, las dos series de comparación, la nota v0.1 y sus fuentes. El cotejo documental de Endomía Max, O58 y el pasaje histórico de la superficie blanca permanece pendiente; el desarrollo matemático de esta edición es autónomo. Se invita a corroborar la recurrencia de distancias, la distribución de retornos, la fase de frontera y las relaciones con la literatura.
+
+\begin{thebibliography}{9}\small
+\bibitem{note} Endless Monkey Project. R--PG--04: Recurrencia, granularidad y autorreferencia aritmética, nota v0.1, 4-XII-2026. Incluida en antecedentes.
+\bibitem{pg} Endless Monkey Project. \emph{De la reflexión modular a la identidad prima gemela: herencia relacional, recuperación local y firmas de Chen--Liouville}, R--PG--01/02/03 v2.1, 4-XII-2026. Incluido en antecedentes.
+\bibitem{gt} B. Green y T. Tao. Restriction theory of the Selberg sieve, with applications. J. Théorie des Nombres de Bordeaux 18 (2006), 147--182, teorema 6.1.
+\bibitem{zm1} M. Ziller y J. F. Morack. Divisibility in paired progressions, Goldbach's conjecture, and the infinitude of prime pairs (2017). \url{https://arxiv.org/abs/1706.00317}.
+\bibitem{zm2} M. Ziller y J. F. Morack. A short note on the computation of the generalised Jacobsthal function for paired progressions (2017). \url{https://arxiv.org/abs/1706.03668}.
+\end{thebibliography}
+\end{document}

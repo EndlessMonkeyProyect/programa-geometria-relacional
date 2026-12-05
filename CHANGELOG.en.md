@@ -1,5 +1,11 @@
 # History of this edition
 
+## R–PG–01–05 · 2026-12-05
+
+- Added the December 4 bilingual R–PG–01–04 delivery with papers, sources, data, verifiers, and preserved antecedents in its own folder.
+- R–PG–05 defines local and cumulative recovery, proves the denominator asymptotic, and records the conditional Hardy–Littlewood result alongside finite checks.
+- The indexes link documented arithmetic antecedents and identify correspondences awaiting documentary comparison.
+
 ## Seven program works · 2026-11-14
 
 - Added seven November 12–13 manuscripts and a bilingual guide describing each work and its editorial status.

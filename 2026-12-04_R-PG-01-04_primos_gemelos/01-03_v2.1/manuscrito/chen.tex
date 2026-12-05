@@ -1,0 +1,106 @@
+\newpage
+\section{R--PG--03: población intermedia de Chen}
+En una ventana $I(p,q)$, para cada $t$ escribimos $a=6t-1$, $b=6t+1$. Sea $P(n)$ el indicador de primalidad y $B_{10}(n)$ el indicador de que $n=uv$, con $u,v$ primos, $u\le v$ y $u^{10}\ge n$. Se admiten cuadrados de primos; se cuentan factores con multiplicidad. El umbral es relativo al extremo compuesto y se decide con enteros exactos.
+\[
+ T_t=P(a)P(b),\quad S_t=P(a)B_{10}(b)+B_{10}(a)P(b),\quad C_t=T_t+S_t.
+\]
+Los tres indicadores tienen valores cero o uno. Las dos orientaciones de un par mixto se cuentan sin duplicación. Definimos $T_I=\sum_{t\in I}T_t$, $S_I=\sum_{t\in I}S_t$, $C_I=T_I+S_I$. La clase experimental se denomina $C_{10}$; esta notación distingue su definición simétrica de la formulación orientada habitual de Chen.
+
+\begin{thm}[Población ilimitada de referencia]\label{chenpop}
+Sean $C(X)$ y $T(X)$ las cuentas acumuladas de la clase $C_{10}$ y de pares gemelos, respectivamente, sobre todos los centros con $b\le X$ que pertenecen a las ventanas cuadráticas de la sección 4. Entonces, incondicionalmente, $C(X)\gg X/(\log X)^2$ para $X$ suficientemente grande.
+\end{thm}
+\begin{proof}
+Green y Tao [6, teorema 6.1, p. 165] recogen la versión cuantitativa del teorema de Chen con umbral más fuerte: hay $\gg N/(\log N)^2$ primos $\ell\in(N/2,N]$ tales que $\ell+2$ es primo o producto de dos primos mayores que $\ell^{3/11}$. Para $\ell$ suficientemente grande, $\ell^{3/11}>(\ell+2)^{1/10}$. Estos pares pertenecen a la clase simétrica y tienen centro múltiplo de seis. Elegir $N=\lfloor X\rfloor-2$ asegura $b\le X$. Los pares omitidos por las fronteras cuadráticas tienen un extremo a distancia a lo sumo dos de un cuadrado de primo impar; hay $O(\sqrt X)$ de ellos. Esa pérdida es $o(X/\log^2 X)$. Por tanto la cota inferior se conserva en la unión de ventanas.
+\end{proof}
+El teorema cuantitativo externo proporciona una base incondicional de abundancia acumulada, independiente de la ley de herencia y de la conjetura de los primos gemelos. Su alcance es acumulado; la distribución en ventanas cortas constituye una cuestión adicional.
+
+\textbf{Puente con R--PG--02.} Para todo $r<p^{1/5}$, cada centro de $C_{10}$ en $I(p,q)$ sobrevive a la exclusión por $r$. En efecto, sus extremos primos son mayores que $p^2$, y el menor factor de cualquier extremo semiprimo es al menos $n^{1/10}>p^{1/5}$. En cambio, al completar la criba hasta $p$, los mixtos quedan eliminados y sobreviven los gemelos. Esta inclusión identifica una población intermedia dentro de la criba y permite estudiar la conservación de su componente primo--primo a medida que se incorporan las referencias restantes.
+
+\newpage
+\section{Firma de herencia y condición cuantitativa}
+Sea $\lambda(n)=(-1)^{\Omega(n)}$ la función de Liouville, donde $\Omega$ cuenta factores primos con multiplicidad. Para $m=6t$, el producto $m^2-1=ab$ reúne las dos referencias. La multiplicatividad completa da $\lambda(ab)=\lambda(a)\lambda(b)$.
+\begin{center}
+\begin{tabular}{lccc}\toprule
+Configuración & $\Omega(a)+\Omega(b)$ & Firma & Peso\\\midrule
+Primo--primo & 2 & $+1$ & $T_t$\\
+Primo--semiprimo (ambas orientaciones) & 3 & $-1$ & $S_t$\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{thm}[Identidad de firma]\label{sign}
+Para cualquier conjunto finito $J$ de centros bajo el contrato $C_{10}$, sea $Q_J=\sum_{t\in J} C_t\lambda(36t^2-1)$. Entonces
+\[
+ Q_J=T_J-S_J=2T_J-C_J,\qquad
+ T_J=\frac{C_J+Q_J}{2}.
+\]
+Si $C_J>0$, se tiene $T_J/C_J=(1+Q_J/C_J)/2$.
+\end{thm}
+\begin{proof}
+Los dos tipos admisibles son disjuntos. La multiplicatividad de Liouville asigna $+1$ al primero y $-1$ al segundo, de modo que $C_t\lambda(36t^2-1)=T_t-S_t$. Sumar y despejar demuestra las identidades.
+\end{proof}
+\begin{cor}[Cierre por persistencia de firma]\label{clos}
+Si existe $\delta>0$ tal que, para una sucesión $X_i\to\infty$,
+\[
+ \boxed{Q(X_i)\ge(-1+2\delta)C(X_i)},
+\]
+entonces existen infinitos primos gemelos. Más precisamente $T(X_i)\ge\delta C(X_i)\gg\delta X_i/(\log X_i)^2$.
+\end{cor}
+\begin{proof}
+Aplicar los teoremas \ref{chenpop} y \ref{sign} al conjunto acumulado hasta $X_i$.
+\end{proof}
+La condición es suficiente y cuantitativamente más fuerte que la mera infinitud. Una formulación equivalente a la conjetura, pero sin ganancia cuantitativa, es $C(X)+Q(X)\to\infty$. También bastaría $Q_I>-C_I$ en infinitas ventanas con $C_I>0$. El primer objetivo cuantitativo es una separación positiva uniforme respecto de $-1$ sobre una sucesión acumulada. La firma ofrece una lectura exacta de la paridad y define el observable de correlación condicionado que requiere la estimación global. Su estudio debe aprovechar la estructura específica de la población de tipo Chen.
+
+\newpage
+\section{Laboratorio Chen: resultados y contraste heurístico}
+El archivo original [8] usa una tabla de menor factor y un umbral decimal. Se construyó una segunda implementación en C++17: factoriza por segmentos entre cuadrados, cuenta factores con multiplicidad y evalúa $u^{10}\ge n$ mediante multiplicaciones enteras acotadas para evitar desbordamiento. Se compararon los conteos de las 1.999 ventanas con el CSV aportado y con el laboratorio R--PG--02. Las tres series coinciden exactamente en los pares gemelos; la población $C_{10}$ coincide con el CSV aportado fila por fila.
+\begin{center}
+\begin{tabular}{lr}\toprule
+Magnitud & Resultado\\\midrule
+Ventanas comparadas & 1.999 / 1.999\\
+$T$: pares primo--primo & 1.175.180\\
+$S$: pares primo--semiprimo & 4.874.387\\
+$C$: población $C_{10}$ & 6.049.567\\
+$Q=T-S$ & $-3.699.207$\\
+$T/C$ (ponderado por población) & 19,425853\%\\
+$Q/C$ & $-0,611483$\\
+Mínimo por ventana & $21/158\approx13,291139\%$\\
+Ventana del mínimo & $(1151^2,1153^2)$\\
+Ventanas con $T>0$ y $C>0$ & 1.999 / 1.999\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}\small
+\begin{tabular}{rrrrr}\toprule
+Banda de $p$ & Ventanas & $T$ & $C$ & $T/C$ (\%)\\\midrule
+$[3,100)$ & 24 & 208 & 760 & 27,37\\
+$[100,1000)$ & 143 & 8.103 & 39.686 & 20,42\\
+$[1000,3000)$ & 262 & 45.573 & 239.585 & 19,02\\
+$[3000,6000)$ & 353 & 125.746 & 624.245 & 20,14\\
+$[6000,10000)$ & 446 & 261.239 & 1.330.979 & 19,63\\
+$[10000,14000)$ & 423 & 358.815 & 1.865.922 & 19,23\\
+$[14000,17400)$ & 348 & 375.496 & 1.948.390 & 19,27\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Modelo heurístico.} La aproximación por densidades marginales da una razón semiprimo/primo de $\int_{1/10}^{1/2}du/[u(1-u)]=\log9$. Si se aproxima la correlación entre extremos mediante independencia después de las correcciones locales, las dos orientaciones mixtas conducen a $1/(1+2\log9)\approx18,537574\%$. El valor observado supera esa cifra en aproximadamente 0,888 puntos porcentuales. La integral proporciona una referencia heurística para el contraste computacional. La hipótesis de correlación y una cota inferior uniforme constituyen objetivos de investigación distintos; los mínimos observados pertenecen a la muestra finita. Los promedios por ventana sin ponderación se registran por separado en el JSON.
+
+\newpage
+\section{Una interfaz común y dos rutas de investigación}
+El laboratorio de espejos motiva dos operaciones complementarias: reproducir clases compatibles bajo reflexión y distinguir identidades simples de compuestas. La primera ruta entrega una referencia periódica y mide la recuperación local; la segunda identifica una población abundante y recupera su componente gemela mediante una firma binaria.
+
+\begin{prop}[Identidad de síntesis]
+En cada ventana cuadrática $I=I(p,q)$, con las convenciones de las secciones anteriores, se cumple
+\[
+\boxed{\displaystyle T_I=A_k= D_k\left(H-\sum_{j=1}^k\frac{\varepsilon_j}{D_j}\right)=\frac{C_I+Q_I}{2}.}
+\]
+\end{prop}
+\begin{proof}
+El Teorema \ref{det} identifica los gemelos con $A_k$. El Teorema \ref{transfer} expresa ese conteo mediante la transferencia local y el Teorema \ref{sign} lo recupera a partir de la población y la firma.
+\end{proof}
+La identidad establece una correspondencia exacta entre tres representaciones del mismo resultado: conteo aritmético, recuperación normalizada y composición de la clase de Chen. Así se obtienen dos variables de control para un mismo problema, con sus respectivos dominios de estimación.
+\begin{center}\small
+\begin{tabular}{p{.18\linewidth}p{.35\linewidth}p{.36\linewidth}}\toprule
+Rama & Resultado establecido & Dirección de investigación\\\midrule
+R--PG--01 & Herencia $(r-2)$, reflexión y determinación cuadrática. & Aprovechar la geometría de ventanas locales.\\
+R--PG--02 & Transferencia exacta y certificado $E_k^+<H$. & Controlar la variación descendente en infinitas ventanas.\\
+R--PG--03 & Abundancia de $C_{10}$ por Chen y firma $2T=C+Q$. & Establecer separación uniforme de $Q/C$ respecto de $-1$.\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Corroboración y continuidad.} El paquete reúne código, datos originales, certificados enteros y factorización segmentada. La revisión matemática independiente puede concentrarse en las identidades, la aplicación de Chen, las correlaciones y la relación con la literatura de cribas. La revisión de Endomía Max, la comparación con el manuscrito externo sobre ondas y el cotejo de originalidad siguen pendientes. Las dos estimaciones globales son objetivos abiertos; la conjetura permanece abierta en este desarrollo.

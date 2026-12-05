@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite this version if you use the manuscript or computational certificates."
+title: "Granularidad y autorreferencia en el espacio de recurrencia: formación de la grilla mínima, herencia de distancias y determinación de identidades primas gemelas"
+authors:
+  - name: "Endless Monkey Project / Relational Geometry Program"
+version: "1.0"
+date-released: 2026-12-04
+type: software
+abstract: "R-PG-04 research manuscript and reproducibility package: fundamental period, phase-grid refinement, circular gap fusion, exact return distribution and quadratic-phase criteria for twin primes."
+keywords:
+  - twin primes
+  - modular recurrence
+  - paired sieves
+  - Jacobsthal function
+  - relational geometry

@@ -1,0 +1,5 @@
+Packaging validation / Control de empaquetado
+Original release manifests: all entries verified.
+Archived CSV cross-check: all 1,999 window counts agree across R-PG-02, R-PG-03 and R-PG-04. First-return stage boundaries, arithmetic identities, totals and maximum ratios checked.
+English PDF compiled twice and visually inspected.
+Underlying long-running sieves were not rerun for this packaging operation; original execution outputs are preserved.
