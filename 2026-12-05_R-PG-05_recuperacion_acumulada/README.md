@@ -11,16 +11,16 @@
 Se emplean las ventanas y los indicadores de [R–PG–01–04](../2026-12-04_R-PG-01-04_primos_gemelos/README.md). Sean $p\geq3$ y $q$ primos consecutivos. La ventana de centros es
 
 $$
-I(p,q)=\{t\in\mathbb Z:p^2<6t-1<6t+1<q^2\},\qquad H(p)=|I(p,q)|.
+I(p,q)=\left\lbrace t\in\mathbb Z:p^2<6t-1<6t+1<q^2\right\rbrace,\qquad H(p)=|I(p,q)|.
 $$
 
 La densidad de las clases compatibles y el número de centros recuperados son
 
 $$
-D(p)=\prod_{\substack{5\le r\le p\\r\text{ primo}}}\left(1-\frac2r\right),
+D(p)=\prod_{5\le r\le p,\ r\text{ primo}}\left(1-\frac2r\right),
 \qquad
 A(p)=\sum_{t\in I(p,q)}\mathbf1_{\gcd(36t^2-1,M(p))=1},
-\qquad M(p)=\prod_{\substack{5\le r\le p\\r\text{ primo}}}r.
+\qquad M(p)=\prod_{5\le r\le p,\ r\text{ primo}}r.
 $$
 
 Los productos vacíos valen uno. El teorema de determinación de R–PG–01–04 identifica exactamente $A(p)$ con los pares de primos gemelos cuyos extremos pertenecen a $(p^2,q^2)$. El coeficiente de recuperación **de esa ventana** es
@@ -43,7 +43,7 @@ La prima sobre la suma indica que $p$ recorre los números primos. $B(X)>0$. El 
 
 $$
 \mathcal K(X)=
-\frac{\sum_{3\le p\le P}^{\prime}D(p)H(p)\,\kappa_{p,q}}
+\frac{\sum_{3\le p\le P}^{\prime}D(p)H(p)\kappa_{p,q}}
 {\sum_{3\le p\le P}^{\prime}D(p)H(p)}.
 \tag{1}
 $$
@@ -55,7 +55,7 @@ Así, la medición acumulada es un promedio ponderado exacto de los coeficientes
 Sea
 
 $$
-C_2=\prod_{\substack{r>2\\r\text{ primo}}}
+C_2=\prod_{r>2,\ r\text{ primo}}
 \left(1-\frac1{(r-1)^2}\right)
 $$
 
@@ -64,7 +64,7 @@ la constante de los primos gemelos, con la convención habitual en la que la con
 **Teorema 1 (incondicional).** A lo largo de los cortes $X=Q^2$ de ventanas cuadráticas completas,
 
 $$
-B(X)\sim 8e^{-2\gamma}C_2\,\frac{X}{(\log X)^2}.
+B(X)\sim 8e^{-2\gamma}C_2\frac{X}{(\log X)^2}.
 \tag{2}
 $$
 
@@ -117,7 +117,7 @@ que es (2). $\square$
 **Proposición 2 (incondicional).** Si
 
 $$
-\limsup_{\substack{X\to\infty\\X=Q^2}}\mathcal K(X)>0,
+\limsup_{X=Q^2\to\infty}\mathcal K(X)>0,
 \tag{5}
 $$
 
@@ -135,13 +135,13 @@ La condición (5) solicita abundancia de orden $X/(\log X)^2$ en una subsecuenci
 
 ## 4. Límite acumulado bajo Hardy–Littlewood
 
-Defínase $\pi_2(x)=\#\{r:r,r+2\text{ son primos},\ r+2\leq x\}$. Las ventanas completas contienen todos esos pares salvo $(3,5)$ y $(5,7)$, de modo que $T(X)=\pi_2(X)-2$ para los cortes considerados.
+Defínase $\pi_2(x)=\left|\left\lbrace r:r,r+2\text{ son primos},\quad r+2\leq x\right\rbrace\right|$. Las ventanas completas contienen todos esos pares salvo $(3,5)$ y $(5,7)$, de modo que $T(X)=\pi_2(X)-2$ para los cortes considerados.
 
 **Corolario 3 (condicional).** Supóngase la forma cuantitativa global de la conjetura de Hardy–Littlewood para pares gemelos,
 
 $$
 \pi_2(X)=2C_2\frac{X}{(\log X)^2}
-+o\!\left(\frac{X}{(\log X)^2}\right).
++o\left(\frac{X}{(\log X)^2}\right).
 \tag{6}
 $$
 

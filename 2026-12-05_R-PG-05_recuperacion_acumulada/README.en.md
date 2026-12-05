@@ -11,16 +11,16 @@
 The windows and indicators follow [R–PG–01–04](../2026-12-04_R-PG-01-04_primos_gemelos/README.md). Let $p\geq3$ and $q$ be consecutive primes. The window of centers is
 
 $$
-I(p,q)=\{t\in\mathbb Z:p^2<6t-1<6t+1<q^2\},\qquad H(p)=|I(p,q)|.
+I(p,q)=\left\lbrace t\in\mathbb Z:p^2<6t-1<6t+1<q^2\right\rbrace,\qquad H(p)=|I(p,q)|.
 $$
 
 The density of compatible classes and the number of recovered centers are
 
 $$
-D(p)=\prod_{\substack{5\le r\le p\\r\text{ prime}}}\left(1-\frac2r\right),
+D(p)=\prod_{5\le r\le p,\ r\text{ prime}}\left(1-\frac2r\right),
 \qquad
 A(p)=\sum_{t\in I(p,q)}\mathbf1_{\gcd(36t^2-1,M(p))=1},
-\qquad M(p)=\prod_{\substack{5\le r\le p\\r\text{ prime}}}r.
+\qquad M(p)=\prod_{5\le r\le p,\ r\text{ prime}}r.
 $$
 
 Empty products equal one. The determination theorem of R–PG–01–04 identifies $A(p)$ exactly with the twin-prime pairs whose endpoints lie in $(p^2,q^2)$. The recovery coefficient **for that window** is
@@ -43,7 +43,7 @@ The prime on the sum indicates that $p$ runs over primes. $B(X)>0$. The symbol $
 
 $$
 \mathcal K(X)=
-\frac{\sum_{3\le p\le P}^{\prime}D(p)H(p)\,\kappa_{p,q}}
+\frac{\sum_{3\le p\le P}^{\prime}D(p)H(p)\kappa_{p,q}}
 {\sum_{3\le p\le P}^{\prime}D(p)H(p)}.
 \tag{1}
 $$
@@ -55,7 +55,7 @@ Thus cumulative recovery is the exact weighted mean of the window coefficients.
 Let
 
 $$
-C_2=\prod_{\substack{r>2\\r\text{ prime}}}
+C_2=\prod_{r>2,\ r\text{ prime}}
 \left(1-\frac1{(r-1)^2}\right)
 $$
 
@@ -64,7 +64,7 @@ be the twin-prime constant, under the usual convention in which the Hardy–Litt
 **Theorem 1 (unconditional).** Along the cuts $X=Q^2$ of complete quadratic windows,
 
 $$
-B(X)\sim 8e^{-2\gamma}C_2\,\frac{X}{(\log X)^2}.
+B(X)\sim 8e^{-2\gamma}C_2\frac{X}{(\log X)^2}.
 \tag{2}
 $$
 
@@ -117,7 +117,7 @@ which is (2). $\square$
 **Proposition 2 (unconditional).** If
 
 $$
-\limsup_{\substack{X\to\infty\\X=Q^2}}\mathcal K(X)>0,
+\limsup_{X=Q^2\to\infty}\mathcal K(X)>0,
 \tag{5}
 $$
 
@@ -135,13 +135,13 @@ Condition (5) asks for abundance of order $X/(\log X)^2$ along a subsequence of 
 
 ## 4. Cumulative limit under Hardy–Littlewood
 
-Set $\pi_2(x)=\#\{r:r,r+2\text{ are prime},\ r+2\leq x\}$. The complete windows contain all such pairs except $(3,5)$ and $(5,7)$, so $T(X)=\pi_2(X)-2$ at these cuts.
+Set $\pi_2(x)=\left|\left\lbrace r:r,r+2\text{ are prime},\quad r+2\leq x\right\rbrace\right|$. The complete windows contain all such pairs except $(3,5)$ and $(5,7)$, so $T(X)=\pi_2(X)-2$ at these cuts.
 
 **Corollary 3 (conditional).** Assume the global quantitative form of the Hardy–Littlewood twin-prime conjecture,
 
 $$
 \pi_2(X)=2C_2\frac{X}{(\log X)^2}
-+o\!\left(\frac{X}{(\log X)^2}\right).
++o\left(\frac{X}{(\log X)^2}\right).
 \tag{6}
 $$
 
