@@ -11,7 +11,7 @@
 Se emplean las ventanas y los indicadores de [R–PG–01–04](../2026-12-04_R-PG-01-04_primos_gemelos/README.md). Sean $p\geq3$ y $q$ primos consecutivos. La ventana de centros $I(p,q)$ contiene los enteros $t$ que cumplen
 
 $$
-p^2<6t-1<6t+1<q^2.
+p^2<6t-1<6t+1\mathrel{<}q^2.
 $$
 
 Su cardinal es $H(p)=|I(p,q)|$. La densidad de las clases compatibles y el número de centros recuperados son

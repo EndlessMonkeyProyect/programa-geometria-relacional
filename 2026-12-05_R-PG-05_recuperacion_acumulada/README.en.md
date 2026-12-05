@@ -11,7 +11,7 @@
 The windows and indicators follow [R–PG–01–04](../2026-12-04_R-PG-01-04_primos_gemelos/README.md). Let $p\geq3$ and $q$ be consecutive primes. The window of centers $I(p,q)$ contains the integers $t$ satisfying
 
 $$
-p^2<6t-1<6t+1<q^2.
+p^2<6t-1<6t+1\mathrel{<}q^2.
 $$
 
 Its cardinality is $H(p)=|I(p,q)|$. The density of compatible classes and the number of recovered centers are
