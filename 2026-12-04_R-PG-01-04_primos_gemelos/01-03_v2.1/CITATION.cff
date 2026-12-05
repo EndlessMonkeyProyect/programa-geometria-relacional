@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this manuscript or its computational certificates, please cite this version."
+title: "De la reflexión modular a la identidad prima gemela: herencia relacional, recuperación local y firmas de Chen-Liouville"
+authors:
+  - name: "Endless Monkey Project / Relational Geometry Program"
+version: "2.1"
+date-released: 2026-12-04
+type: software
+abstract: "Integrated research manuscript and reproducibility package R-PG-01/02/03. Exact periodic inheritance, local recovery, a Chen-Liouville signature, and reproducible finite certificates. Two quantitative research targets for twin-prime infinitude."
+keywords:
+  - twin primes
+  - sieve theory
+  - Chen primes
+  - Liouville function
+  - relational geometry

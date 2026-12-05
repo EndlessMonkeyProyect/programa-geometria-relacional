@@ -1,5 +1,11 @@
 # Historial de esta edición
 
+## R–PG–01–05 · 2026-12-05
+
+- Se incorpora la entrega bilingüe R–PG–01–04 del 4 de diciembre con manuscritos, fuentes, datos, verificadores y antecedentes conservados en su carpeta propia.
+- R–PG–05 define la recuperación local y acumulada, demuestra el asintótico del denominador y registra el resultado condicional de Hardy–Littlewood junto con los controles finitos.
+- Los índices enlazan antecedentes aritméticos documentados y distinguen las correspondencias pendientes de cotejo.
+
 ## Siete trabajos del programa · 2026-11-14
 
 - Se incorporan siete manuscritos del 12 y 13 de noviembre, con un índice bilingüe que describe la contribución y el estado de cada uno.

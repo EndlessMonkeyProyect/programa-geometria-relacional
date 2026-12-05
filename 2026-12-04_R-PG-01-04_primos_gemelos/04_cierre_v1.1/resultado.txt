@@ -1,0 +1,6 @@
+etapas 1999 p inicial/final 3 17389 q final 17393
+retornos bajo umbral 1999 pares certificados 1999 retornos minimos 301
+pares distintos 302
+rho maximo (3, 5, 1, 5, 7, 4) 1/4
+rho minimo (17383, 17387, 2898, 17387, 17389, 50384628) 1/17386
+CSV retornos_cierre.csv

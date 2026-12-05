@@ -1,0 +1,77 @@
+{
+  "status": "finite archived-data audit passed",
+  "source_csv": "2026-12-04_R-PG-01-04_primos_gemelos/01-03_v2.1/datos/R_PG_02_ventanas.csv",
+  "source_sha256": "63299b00e77f528cc6c69c55391510d7c71606808a0a1e6b8ff48bf0f3fffeff",
+  "windows": 1999,
+  "last_p": 17389,
+  "last_q": 17393,
+  "complete_cut_X": 302516449,
+  "total_window_centers": 50417408,
+  "total_recovered_twin_pairs": 1175180,
+  "cumulative_periodic_population_approx": "1479317.839602677587",
+  "cumulative_recovery_coefficient_approx": "0.794406697830",
+  "local_coefficient_min_approx": "0.492066826244",
+  "local_coefficient_max_approx": "1.271458468723",
+  "windows_with_local_coefficient_above_one": 12,
+  "directly_checked_windows": [
+    {
+      "p": 3,
+      "q": 5,
+      "twin_pairs": 2
+    },
+    {
+      "p": 7927,
+      "q": 7933,
+      "twin_pairs": 372
+    },
+    {
+      "p": 17389,
+      "q": 17393,
+      "twin_pairs": 453
+    }
+  ],
+  "bands": [
+    {
+      "p_band": "[3,100)",
+      "windows": 24,
+      "recovered": 208,
+      "pooled_coefficient": "0.847476286930"
+    },
+    {
+      "p_band": "[100,1000)",
+      "windows": 143,
+      "recovered": 8103,
+      "pooled_coefficient": "0.798602756735"
+    },
+    {
+      "p_band": "[1000,3000)",
+      "windows": 262,
+      "recovered": 45573,
+      "pooled_coefficient": "0.802672516655"
+    },
+    {
+      "p_band": "[3000,6000)",
+      "windows": 353,
+      "recovered": 125746,
+      "pooled_coefficient": "0.794571667742"
+    },
+    {
+      "p_band": "[6000,10000)",
+      "windows": 446,
+      "recovered": 261239,
+      "pooled_coefficient": "0.794700100712"
+    },
+    {
+      "p_band": "[10000,14000)",
+      "windows": 423,
+      "recovered": 358815,
+      "pooled_coefficient": "0.793421517720"
+    },
+    {
+      "p_band": "[14000,17400)",
+      "windows": 348,
+      "recovered": 375496,
+      "pooled_coefficient": "0.793979727497"
+    }
+  ]
+}

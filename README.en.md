@@ -2,6 +2,14 @@
 
 [Leer este repositorio en español](README.md).
 
+## R–PG–01 to R–PG–05 · inheritance and recovery of prime pairs · December 4–5, 2026
+
+The [bilingual R–PG–01–04 delivery](2026-12-04_R-PG-01-04_primos_gemelos/README.md) develops the lifting law for compatible classes, modular reflection, circular-gap recurrence, and exact counts in windows between consecutive prime squares. It includes the [integrated English paper](2026-12-04_R-PG-01-04_primos_gemelos/english/R_PG_01_04_EN.pdf), [Spanish manuscripts](2026-12-04_R-PG-01-04_primos_gemelos/README.md#español), data, LaTeX sources, and verifiers.
+
+The [provisional R–PG–05 note](2026-12-05_R-PG-05_recuperacion_acumulada/README.en.md) defines the window-dependent recovery coefficient and its cumulative average. It proves the denominator's asymptotic order using Mertens' formula and states convergence of the average under the global Hardy–Littlewood conjecture. [Edición en español](2026-12-05_R-PG-05_recuperacion_acumulada/README.md).
+
+The arithmetic links include [O40's least-common-multiple normalization](2026-10-24/05_ARCHIVO/navier_stokes_O39_O53/documentos/O40_NORMALIZADOR_HEREDADO_RESTO_Y_REORGANIZACION.es.md), [R–01/R–02 sieve inheritance](2026-11-17_escalas_relacionales_riemann/FORMALIZACION_R01_R02_ES.md), and the [related R–03 spectral investigation](2026-11-17_escalas_relacionales_riemann/2026-11-18_r03_herencia_espectral/README.md). [T.1-HC's periodic self-reference](https://github.com/EndlessMonkeyProyect/programa-geometria-relacional/pull/18) is under review as related work. Correspondences with O58 and Endomía Max are listed for documentary comparison.
+
 ## Relational scales and the Riemann hypothesis · November 17, 2026
 
 The [delivery guide](2026-11-17_escalas_relacionales_riemann/README.en.md) introduces a [Spanish sieve formalization](2026-11-17_escalas_relacionales_riemann/FORMALIZACION_R01_R02_ES.md) ([PDF](2026-11-17_escalas_relacionales_riemann/FORMALIZACION_R01_R02_ES.pdf)) and the accompanying reflection [“One Number per Zero”](2026-11-17_escalas_relacionales_riemann/REFLEXION_UN_NUMERO_POR_CERO_ES.md) ([PDF](2026-11-17_escalas_relacionales_riemann/REFLEXION_UN_NUMERO_POR_CERO_ES.pdf)). The papers develop exact discrepancy inheritance across sieve scales, prime counting, and a reading of zeta-zero symmetry. Two verifiers reproduce the finite calculations; the Riemann hypothesis remains open.

@@ -1,0 +1,213 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,geometry,fancyhdr,hyperref}
+\geometry{top=23mm,bottom=24mm,left=25mm,right=25mm,headheight=15pt}
+\definecolor{ink}{HTML}{17334A}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=ink,pdftitle={De la reflexión modular a la identidad prima gemela},pdfauthor={Endless Monkey Project / Relational Geometry Program}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\sffamily PROGRAMA DE GEOMETRÍA RELACIONAL}\rhead{\small\sffamily R--PG--01/02/03 / v2.1}\lfoot{\small Endless Monkey Project}\rfoot{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newtheorem{thm}{Teorema}\newtheorem{prop}[thm]{Proposición}\newtheorem{cor}[thm]{Corolario}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\begin{document}
+{\small\sffamily\color{ink} NOTA DE INVESTIGACIÓN ARITMÉTICA \hfill 4 DE DICIEMBRE DE 2026\par}
+\vspace{3mm}
+{\LARGE\bfseries\color{ink} De la reflexión modular a la identidad prima gemela\par}
+\vspace{2mm}
+{\large Herencia relacional, recuperación local y firmas de Chen--Liouville\par}
+\vspace{2mm}
+{\sffamily Endless Monkey Project / Relational Geometry Program\par}
+{\small Manuscrito R--PG--01/02/03, versión 2.1 · Para revisión matemática independiente\par}
+\vspace{2mm}\hrule\vspace{3mm}
+\textbf{Resumen.} ¿Cómo se reorganizan las posiciones de los primos gemelos cuando se incorpora una nueva referencia prima? Se establece una ley exacta de reproducción: cada clase compatible genera $r-2$ nuevas clases al incorporar un primo $r\ge5$, conservando la reflexión modular. La recuperación de esa estructura en ventanas entre cuadrados de primos consecutivos se expresa mediante una identidad de transferencia y un presupuesto de variación descendente que certifica la existencia local de gemelos. Una segunda construcción conecta esta criba con una población simétrica de tipo Chen, cuya abundancia acumulada se deduce de un teorema cuantitativo, y recupera el número de gemelos mediante una firma binaria de Liouville. Ambos caminos identifican el mismo contador aritmético. En 1.999 ventanas y 1.997.001 transiciones, el certificado entero de transferencia se satisface en cada ventana; la factorización segmentada corrobora 1.175.180 pares gemelos entre 6.049.567 centros de tipo Chen, con una proporción global del 19,43\%. Los resultados establecen una interfaz entre herencia, localización y paridad, junto con dos objetivos cuantitativos explícitos para investigar la infinitud de los primos gemelos.
+
+\textbf{Palabras clave:} primos gemelos, reflexión modular, criba, herencia, discrepancia local, frontera cuadrática, Chen, Liouville.
+
+\section{Fundamento y contrato aritmético}
+El programa parte de la indefinición, la comparación y la incorporación de referencias. El laboratorio de espejos motiva una representación de la información por posiciones reflejadas. En aritmética, las referencias primas generan relaciones de divisibilidad; incorporar una referencia resuelve nuevas clases de candidatos. Esta lectura continúa el lema modular de mayo [1], el estudio de ciclos completos de noviembre [2] y la autorreferencia periódica de T.1-HC [3]. El modelo de espejos orienta la construcción; las congruencias y los conteos proporcionan su realización matemática exacta.
+
+Todo par gemelo de primos mayores que 3 tiene centro múltiplo de 6, pues los extremos son impares y evitan los múltiplos de 3. Sea $r_1=5,r_2=7,\ldots$ la sucesión de primos mayores que 3. Definimos
+\[
+ M_j=\prod_{i=1}^j r_i,\qquad F_j(t)=\prod_{i=1}^j
+ (1-\one_{r_i\mid(6t-1)(6t+1)}),\qquad F_0=1.
+\]
+El producto vacío vale 1. El indicador $F_j(t)$ expresa compatibilidad con las referencias incorporadas. La condición prima se obtiene al alcanzar una frontera de determinación suficiente.
+
+\newpage
+\section{Herencia y reflexión en ciclos completos}
+Sea $\mathcal C_j=\{t\bmod M_j:F_j(t)=1\}$. Al incorporar $r=r_{j+1}$, una clase $t\bmod M_j$ se eleva a las $r$ clases $t+hM_j$, $0\le h<r$.
+\begin{thm}[Ley de herencia]\label{her}
+Se cumple $|\mathcal C_{j+1}|=(r-2)|\mathcal C_j|$. En particular,
+\[
+ |\mathcal C_j|=\prod_{i=1}^{j}(r_i-2),\qquad
+ D_j:=\frac{|\mathcal C_j|}{M_j}=\prod_{i=1}^{j}\left(1-\frac{2}{r_i}\right).
+\]
+\end{thm}
+\begin{proof}
+Como $\gcd(M_j,r)=1$, las elevaciones recorren todas las clases módulo $r$. Exactamente dos, distintas porque $r\ge5$, resuelven $6(t+hM_j)\equiv\pm1\pmod r$. Las restantes conservan la compatibilidad. La inducción desde $M_0=1$ completa la prueba.
+\end{proof}
+\begin{prop}[Reflexión]\label{ref}
+La involución $t\mapsto -t\pmod {M_j}$ preserva $\mathcal C_j$ y el indicador $F_j$.
+\end{prop}
+\begin{proof}
+El producto $(6t-1)(6t+1)=36t^2-1$ es invariante bajo el cambio $t\mapsto-t$. La involución intercambia las dos clases excluidas de cada referencia.
+\end{proof}
+En la variable centro $m=6t$, el período correspondiente es $6M_j$. Las referencias 2 y 3 están resueltas por construcción. La tabla muestra el crecimiento del espacio de clases.
+\begin{center}
+\begin{tabular}{rrrr}\toprule
+Último primo & Período en $m$ & Clases & Densidad en $t$ \\\midrule
+3 & 6 & 1 & $1$ \\
+5 & 30 & 3 & $3/5$ \\
+7 & 210 & 15 & $15/35$ \\
+11 & 2.310 & 135 & $135/385$ \\
+13 & 30.030 & 1.485 & $1485/5005$ \\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Lectura de escala.} La densidad periódica disminuye a la vez que aumenta el número de clases. De hecho, por la fórmula de Mertens,
+\[
+ D_j\sim\frac{12 e^{-2\gamma} C_2}{(\log r_j)^2},\qquad
+ C_2=\prod_{p>2}\left(1-\frac{1}{(p-1)^2}\right).
+\]
+Esto se obtiene factorizando $1-2/p=(1-1/p)^2(1-(p-1)^{-2})$ y separando 2 y 3. La densidad entrega una referencia exacta de comparación a partir de la cual se cuantifica la recuperación en ventanas locales.
+
+\newpage
+\section{Transferencia local y presupuesto de pérdida}
+Para un intervalo de enteros $I$ de longitud $H>0$ fijamos
+\[
+ A_j=\sum_{t\in I}F_j(t),\quad A_0=H,\quad L_j=A_{j-1}-A_j,\quad
+ \varepsilon_j=L_j-\frac{2A_{j-1}}{r_j}.
+\]
+$L_j$ mide la pérdida efectiva y $\varepsilon_j$ su exceso firmado respecto de la proporción periódica aplicada al conjunto local superviviente. Definimos $[x]_+=\max(0,x)$.
+\begin{thm}[Identidad de transferencia]\label{transfer}
+Para cualquier $k\ge0$ se tiene
+\begin{equation}\label{eq:transfer}
+ \boxed{\displaystyle A_k=D_k\left(H-\sum_{j=1}^k\frac{\varepsilon_j}{D_j}\right).}
+\end{equation}
+\end{thm}
+\begin{proof}
+Por definición, $A_j=(1-2/r_j)A_{j-1}-\varepsilon_j$. Dividir por $D_j=(1-2/r_j)D_{j-1}$ da $A_j/D_j=A_{j-1}/D_{j-1}-\varepsilon_j/D_j$. La suma telescópica, con $D_0=1$, demuestra (\ref{eq:transfer}).
+\end{proof}
+\begin{cor}[Certificado suficiente]\label{cert}
+Sea $E_k^+=\sum_{j=1}^k[\varepsilon_j]_+/D_j$. Entonces
+\begin{equation}\label{eq:cert}
+ A_k\ge D_k(H-E_k^+),\qquad E_k^+<H\;\Longrightarrow\; A_k\ge1.
+\end{equation}
+\end{cor}
+\begin{proof}
+Cada $\varepsilon_j$ es menor o igual que su parte positiva. Se aplica (\ref{eq:transfer}) y la integralidad de $A_k$.
+\end{proof}
+\textbf{Variación de la recuperación normalizada.} Escribiendo $X_j=A_j/D_j$, resulta $E_k^+=\sum_j[X_{j-1}-X_j]_+$. Si $V_k=\sum_j|X_j-X_{j-1}|$, entonces
+\[
+ E_k^+=\tfrac12(V_k+H-X_k).
+\]
+La variación descendente conserva información sobre toda la trayectoria normalizada. El criterio exacto para $A_k>0$ es $\sum_j\varepsilon_j/D_j<H$. El presupuesto de partes positivas proporciona una condición suficiente que permite certificar la recuperación incluso al prescindir de las compensaciones favorables. Se adopta el orden primo creciente.
+
+\textbf{Localización como información adicional.} Para cualquier $H$ pueden elegirse $H$ primos distintos $s_0,\ldots,s_{H-1}\ge5$ y, por el teorema chino del resto, un entero $a$ con $6(a+i)\equiv1\pmod{s_i}$ para todo $0\le i<H$. Al incorporar todos esos primos, el intervalo $[a,a+H-1]$ queda completamente cubierto, aunque la reflexión global subsiste. Esta construcción delimita el dominio de la transferencia: la geometría específica de las ventanas cuadráticas aporta la información local que debe aprovechar una garantía de persistencia.
+
+\newpage
+\section{Frontera cuadrática y criterio de cierre}
+Sean $p\ge3$ y $q$ primos consecutivos. La ventana de centros admisibles es
+\[
+ I(p,q)=\{t\in\mathbb Z:p^2<6t-1<6t+1<q^2\}.
+\]
+Sus extremos enteros y longitud son
+\[
+ a=\left\lfloor\frac{p^2+1}{6}\right\rfloor+1,\quad
+ b=\left\lfloor\frac{q^2-2}{6}\right\rfloor,\quad H=b-a+1>0.
+\]
+Sea $k=\#\{r:5\le r\le p,\ r\text{ primo}\}$. El conteo final $A_k$ se realiza sobre $I(p,q)$.
+\begin{thm}[Determinación local]\label{det}
+$A_k$ coincide exactamente con el número de pares de primos gemelos cuyos extremos pertenecen a $(p^2,q^2)$.
+\end{thm}
+\begin{proof}
+Un extremo compuesto $n<q^2$ posee un divisor primo $\ell\le\sqrt n<q$. Como $p,q$ son consecutivos, $\ell\le p$. Los extremos $6t\pm1$ evitan 2 y 3, y $F_k(t)=1$ elimina todos los restantes primos hasta $p$. Así ambos extremos son primos. Recíprocamente, un par primo dentro de la ventana es mayor que $p$ y satisface todas las condiciones de compatibilidad.
+\end{proof}
+Las ventanas forman una partición exacta de todos los pares gemelos posteriores a $(5,7)$. En efecto, un cruce estricto de un cuadrado de primo impar exigiría que este coincidiera con el centro par de un par gemelo, y la coincidencia de un extremo con el cuadrado es incompatible con su primalidad.
+\begin{thm}[Reducción del problema de infinitud]\label{inf}
+La conjetura de los primos gemelos equivale a $A_k(I(p,q))>0$ en infinitas ventanas consecutivas. En particular, basta demostrar
+\begin{equation}\label{eq:target}
+ \boxed{E_k^+(I(p,q))<H(I(p,q))\quad\text{para infinitos }p.}
+\end{equation}
+Una forma cuantitativa suficiente es la existencia de $0\le c<1$ tal que $E_k^+\le cH$ en infinitas ventanas; en ellas $A_k\ge(1-c)HD_k>0$.
+\end{thm}
+\begin{proof}
+Cada ventana es finita y las ventanas son disjuntas en sus pares. El Teorema \ref{det} identifica los conteos. El Corolario \ref{cert} garantiza su positividad bajo la condición indicada.
+\end{proof}
+\textbf{Objetivo de investigación.} Una sucesión ilimitada de ventanas certificadas basta para establecer la infinitud; la positividad eventual en todas las ventanas constituiría un resultado todavía más fuerte. La ecuación (\ref{eq:target}) fija la estimación global por demostrar.
+
+\newpage
+\section{Certificado computacional exacto}
+El cálculo utiliza enteros arbitrariamente grandes. Además de $M_j$, se introduce $B_j=\prod_{i\le j}(r_i-2)$, de modo que $D_j=B_j/M_j$. Con $z_j=r_j L_j-2A_{j-1}$ y $S_j=B_j E_j^+$ se obtiene la recurrencia entera
+\[
+ S_0=0,\qquad S_j=(r_j-2)S_{j-1}+[z_j]_+M_{j-1}.
+\]
+En efecto, $\varepsilon_j/D_j=z_j M_{j-1}/B_j$. La comparación $S_k<HB_k$ certifica (\ref{eq:target}) para una ventana sin usar números de punto flotante. Una recurrencia paralela con $z_j$ firmado verifica $A_kM_k=HB_k-S_k^{\rm firmado}$.
+
+El verificador enumera los centros, elimina dos progresiones por cada primo y compara la lista final con una segunda criba segmentada ordinaria aplicada a todos los enteros de la ventana. La segunda criba proporciona corroboración algorítmica interna por un método distinto, disponible para auditoría externa.
+\begin{center}
+\begin{tabular}{lr}\toprule
+Magnitud & Resultado recalculado\\\midrule
+Ventanas consecutivas ($3^2$ a $17393^2$) & 1.999\\
+Transiciones de incorporación & 1.997.001\\
+Pares gemelos (extremos dentro de las ventanas) & 1.175.180\\
+Ventanas con gemelos & 1.999 / 1.999\\
+Ventanas con $S_k<HB_k$ & 1.999 / 1.999\\
+Máximo observado de $E_k^+/H$ (aprox.) & 0,947878493109\\
+Ventana del máximo & $(269^2,271^2)$\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\small
+\begin{tabular}{rrrrr}\toprule
+$p$ & $q$ & $H$ & $A_k$ & $E_k^+/H$ (aprox.)\\\midrule
+3&5&2&2&0,000000\\
+5&7&3&2&0,000000\\
+7&11&11&4&0,151515\\
+11&13&7&2&0,333333\\
+17&19&11&2&0,481481\\
+71&73&47&3&0,793417\\
+269&271&179&7&0,947878\\
+2213&2221&5911&214&0,430160\\
+17389&17393&23187&453&0,688620\\\bottomrule
+\end{tabular}
+\end{center}
+El máximo se seleccionó mediante comparación cruzada de enteros; los decimales son solo una representación. El límite superior de exploración es $17393^2=302.516.449$. Los archivos complementarios contienen el código Python, las 1.999 filas y el resumen JSON. Ejecución: \texttt{python R\_PG\_02\_verificar.py}. La muestra proporciona un banco de pruebas exacto para investigar una constante uniforme a escalas crecientes.
+
+\newpage
+\section{Correlación local: una dirección de investigación}
+El término que debe controlarse es una correlación local. Sea $G_r(t)=\one_{r\mid(36t^2-1)}$. Entonces
+\[
+ \varepsilon_j=\sum_{t\in I}F_{j-1}(t)\left(G_{r_j}(t)-\frac2{r_j}\right).
+\]
+En un período común $M_j$ esta suma es cero por independencia de las clases residuales (Teorema \ref{her}). Para una ventana cuadrática el término conserva información de la posición y del orden de incorporación. El objeto de estudio es su parte positiva ponderada, no la mera densidad del período.
+
+Una expansión por inclusión-exclusión proporciona otra forma exacta:
+\[
+ A_k=HD_k+\sum_{\substack{d\mid M_k\\d>1}}\mu(d)\left(\#\{t\in I:d\mid36t^2-1\}-H\frac{2^{\omega(d)}}d\right).
+\]
+Cada discrepancia es menor en valor absoluto que $2^{\omega(d)}$, porque hay exactamente ese número de clases por el teorema chino del resto. La cota triangular $3^k-1$ resultante identifica la oportunidad de aprovechar las compensaciones entre términos en escalas cuadráticas. El estudio de esas correlaciones complementa la información de simetría e independencia periódica y sitúa el objetivo en el contexto de la barrera de paridad de las cribas [4].
+
+\textbf{Obligación concreta.} Obtener, para infinitas ventanas $I(p,q)$, una estimación demostrable de las correlaciones que implique $E_k^+<H$. Puede investigarse el control por bloques de primos o la descomposición de la pérdida normalizada en escalas, sin presuponer la distribución de los pares gemelos. El ejemplo $(7^2,11^2)$ ilustra el valor de un control acumulativo: para $r=5$, $A_0=11$, $L_1=5$ y $z_1=3>0$, aunque la ventana satisface el certificado final. La compensación entre etapas y la variación total ofrecen dos objetos concretos de análisis.
+
+\textbf{Base matemática.} Las congruencias, la factorización y el telescopaje sustentan las identidades de esta rama. La organización de la variación descendente ofrece un observable para comparar escalas, con interés para su cotejo bibliográfico y su estudio independiente.
+
+\input{chen.tex}
+\section*{Referencias}
+\small
+[1] Endless Monkey Project. \emph{Paper v5.3}, 6 de mayo de 2026, lema de sintonía 2--3 vía primos gemelos. Documento interno.
+
+[2] Endless Monkey Project. \emph{Aparición, herencia y acarreos: transición unitaria y organización por períodos}, 21 de noviembre de 2026. Nota técnica interna.
+
+[3] Endless Monkey Project. \emph{De la indefinición a la singularidad. Del radio heredado a la recuperación funcional}, T.1-HC v2.3, 4 de diciembre de 2026, sec. 15. Manuscrito interno.
+
+[4] T. Tao. \emph{254A, Notes 4: Some sieve theory}, 21 de enero de 2015, sección sobre la barrera de paridad. \href{https://terrytao.wordpress.com/2015/01/21/254a-notes-4-some-sieve-theory/}{Texto en línea}.
+[5] J. R. Chen. \emph{On the representation of a larger even integer as the sum of a prime and the product of at most two primes}. Sci. Sinica 16 (1973), 157--176.
+
+[6] B. Green y T. Tao. \emph{Restriction theory of the Selberg sieve, with applications}. J. Théorie des Nombres de Bordeaux 18 (2006), 147--182, sec. 6, pp. 164--165, teorema 6.1. \href{https://jtnb.centre-mersenne.org/item/JTNB_2006__18_1_147_0/}{Artículo}.
+
+[7] Endless Monkey Project. \emph{R--PG--02: Persistencia de identidades primas gemelas bajo herencia relacional}, v1.0, 4-XII-2026. Manuscrito y verificador; archivos originales conservados en el paquete.
+
+[8] Archivo aportado \texttt{R\_PG\_02\_clase\_chen.py} y CSV asociado, 4-XII-2026. Laboratorio de clase C10; código y datos originales conservados.
+\end{document}

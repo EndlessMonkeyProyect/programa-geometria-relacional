@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use the manuscripts or reproducibility certificates, please cite this integrated bundle and the corresponding original release."
+title: "From modular reflection to twin-prime recurrence: relational inheritance, minimal granularity, Chen-Liouville signatures and exclusion of finite closure"
+authors:
+  - name: "Endless Monkey Project / Relational Geometry Program"
+version: "R-PG-01-04-bilingual-v1"
+date-released: 2026-12-04
+type: software
+abstract: "Bilingual integrated research bundle with proved inheritance, modular reflection, local transfer, recurrence and quadratic-closure identities, exact finite certificates and open quantitative objectives for twin-prime infinitude."
+keywords:
+  - twin primes
+  - sieve theory
+  - recurrence
+  - modular reflection
+  - Chen primes
+  - Liouville function
+  - relational geometry

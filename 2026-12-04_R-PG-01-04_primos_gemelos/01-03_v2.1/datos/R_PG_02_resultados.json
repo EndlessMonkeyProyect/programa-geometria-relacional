@@ -1,0 +1,18 @@
+{
+  "windows": 1999,
+  "first_p": 3,
+  "last_q": 17393,
+  "transitions": 1997001,
+  "twin_pairs": 1175180,
+  "zero_windows": 0,
+  "criterion_failures": 0,
+  "worst_window": [
+    269,
+    271
+  ],
+  "worst_ratio": 0.9478784931093153,
+  "first_adverse": [
+    7,
+    11
+  ]
+}

@@ -1,0 +1,85 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,geometry,fancyhdr,hyperref}
+\geometry{margin=25mm,headheight=15pt}\definecolor{ink}{HTML}{183D4A}\definecolor{muted}{HTML}{51646D}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=ink}\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\color{muted} PROGRAMA DE GEOMETRÍA RELACIONAL}\fancyhead[R]{\small\sffamily R--PG--04 / v1.1}\fancyfoot[L]{\small Endless Monkey Project}\fancyfoot[R]{\thepage}
+\newtheorem{theorem}{Teorema}\newtheorem{prop}[theorem]{Proposición}\newcommand{\R}{\mathcal R}\newcommand{\Z}{\mathbb Z}\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\begin{document}
+{\small\sffamily\color{ink} NOTA DE INVESTIGACIÓN ARITMÉTICA \hfill 4 DE DICIEMBRE DE 2026}
+
+{\LARGE\bfseries\color{ink} Autorreferencia y exclusión del cierre cuadrático\par}
+{\large Primer retorno de la grilla heredada y persistencia gemela\par}
+\textit{Endless Monkey Project / Relational Geometry Program}
+
+\textbf{Resumen.} La comparación con un cierre definitivo de los primos gemelos conduce a una dicotomía exacta para el primer retorno positivo de la grilla de compatibilidad. La finitud exige una zona de exclusión cuadrática; la infinitud equivale a la existencia de retornos arbitrariamente avanzados por debajo de esa frontera. El retorno en la unidad normalizada se aproxima a su origen incondicionalmente, y se identifica la escala adicional que debe controlarse para transferirlo a la frontera aritmética. Se certifican 1.999 etapas finitas con un verificador de enteros. La estimación asintótica de transferencia constituye el objetivo de cierre.
+
+\section*{1. Unidad, recurrencia y referencia móvil}
+Para un primo $p\ge3$, sea $q$ su sucesor primo. Definimos
+\[
+ M_p=\prod_{5\le r\le p,\ r\text{ primo}}r,\qquad
+ F_p(t)=\mathbf1_{\gcd(36t^2-1,M_p)=1},\qquad t\in\Z.
+\]
+El producto vacío vale 1. La grilla de fases normalizada tiene paso $1/M_p$. R--PG--04 v0.1 establece que $M_p$ es el período mínimo y que la incorporación de $q$ reproduce cada clase compatible en exactamente $q-2$ elevaciones. La reflexión conserva $F_p(-t)=F_p(t)$ y la autorreferencia $F_p(0)=1$.
+
+Se introduce el primer retorno positivo y la frontera de cierre:
+\[
+ R(p)=\min\{t\ge1:F_p(t)=1\},\qquad K(p)=\frac{q^2-1}{6}.
+\]
+Como $q\ge5$, $K(p)$ es entero positivo. La periodicidad garantiza $R(p)\le M_p$. Para todo $t\ge1$ compatible, ambos extremos son mayores que 1 y sus factores primos son al menos $q$, pues son coprimos con 6 y con $M_p$. En particular $6R(p)-1\ge q$. Si $t<K(p)$, ambos extremos son estrictamente menores que $q^2$, por lo que son necesariamente primos. Recíprocamente, un par gemelo con extremo menor $\ge q$ y extremo mayor $<q^2$ tiene centro $6t$ compatible y $t<K(p)$.
+
+\newpage
+\section*{2. Comparación exacta con el cierre definitivo}
+\begin{theorem}[Dicotomía del primer retorno]
+Son equivalentes las siguientes proposiciones:
+\begin{enumerate}
+\item Existen infinitos pares de primos gemelos.
+\item $R(p)<K(p)$ para infinitos primos $p$.
+\item $\displaystyle\liminf_{p\to\infty}\frac{R(p)}{K(p)}=0$, tomando $p$ primo.
+\end{enumerate}
+La finitud equivale a $R(p)\ge K(p)$ para todo primo $p$ suficientemente grande; en ese caso el límite inferior de $R(p)/K(p)$ es al menos 1.
+\end{theorem}
+\begin{proof}
+Si $R(p)<K(p)$, el primer retorno genera un par primo--primo por la observación anterior. Su extremo menor es al menos $q$, que tiende a infinito con $p$. Por ello (2) implica (1). Si hay infinitos gemelos $(q,q+2)$, tomamos $p$ como el primo inmediatamente anterior al menor extremo $q\ge5$. En cada etapa así elegida, $t=(q+1)/6$ es compatible y alcanza la cota inferior $6t-1\ge q$; por tanto $R(p)=(q+1)/6$ y
+\[
+ \frac{R(p)}{K(p)}=\frac{1}{q-1}\longrightarrow0.
+\]
+Esto prueba (1) implica (3), y (3) implica (2). Negar (2) da la afirmación sobre finitud.\end{proof}
+
+Por consiguiente, una estimación $R(p)=o(q^2)$ a lo largo de una sucesión no acotada de primos sería suficiente para el cierre. También bastaría demostrar $R(p)/K(p)\le c<1$ en tal sucesión. La comparación con finitud identifica una zona vacía simétrica de $2(K(p)-1)$ posiciones no nulas alrededor del origen: en un cierre definitivo esa zona no contiene retorno compatible para todo $p$ suficientemente grande.
+
+\section*{3. Autorreferencia normalizada: retorno incondicional}
+\begin{prop}
+Para todo primo $p\ge5$, se verifica $R(p)/M_p\le3/p$. En particular, $R(p)/M_p\to0$.
+\end{prop}
+\begin{proof}
+Sea $B=M_p/p$. Las tres posiciones $B,2B,3B$ son compatibles con las referencias menores que $p$. Sus residuos $6B,12B,18B$ son distintos módulo $p$ porque $p\ge5$ y $p\nmid6B$. A lo sumo dos de ellos son $\pm1$. Al menos una posición sobrevive la incorporación de $p$; entonces $R(p)\le3B$.\end{proof}
+
+La grilla normalizada conserva un retorno arbitrariamente próximo al origen. Su transferencia a la escala física requiere comparar $R(p)/M_p$ con $K(p)/M_p$, no solo demostrar convergencia a cero. La proposición aporta una cota explícita de recurrencia normalizada; el Teorema 1 especifica la precisión necesaria para cerrar la conjetura.
+
+\newpage
+\section*{4. Persistencia de la totalidad y movilidad de sus posiciones}
+\begin{prop}
+En la coordenada entera fija, $\bigcap_{p\ge3}\{t\in\Z:F_p(t)=1\}=\{0\}$. El primer retorno $R(p)$ es no decreciente y tiende a infinito.
+\end{prop}
+\begin{proof}
+El origen es compatible en cada etapa. Para $t\ne0$, $|6t-1|\ge5$ y es coprimo con 6; tiene algún divisor primo $r\ge5$. Cuando se incorpora $r$, la posición queda excluida y no reaparece como entero fijo. Los conjuntos son decrecientes por la regla de incorporación. Cualquier intervalo finito de enteros positivos queda excluido después de una etapa finita, lo que prueba la afirmación sobre $R$.\end{proof}
+
+Así, la autorreferencia del origen y la reproducción periódica coexisten con una frontera móvil. La permanencia de clases sobre ciclos completos se distingue de la permanencia de posiciones enteras. El problema gemelo se expresa ahora como una comparación entre dos magnitudes crecientes: el primer retorno y el horizonte cuadrático.
+
+\section*{5. Certificación finita}
+El verificador adjunto calcula los primeros retornos mediante una tabla de factores mínimos y comprueba por divisibilidad directa la compatibilidad del retorno y la exclusión de cada posición anterior desde la cota inferior. Comprueba además la primalidad de los extremos por división de prueba y la construcción de tres elevaciones de la Proposición 2.
+
+\begin{center}\begin{tabular}{lr}\toprule
+Etapas consecutivas ($p=3$ a $17389$) & 1.999\\
+Retornos con $R(p)<K(p)$ & 1.999\\
+Pares gemelos distintos recuperados & 302\\
+Etapas con $6R(p)=q+1$ & 301\\
+Mayor razón $R(p)/K(p)$ & $1/4$\\
+Menor razón $R(p)/K(p)$ & $1/17386$\\\bottomrule\end{tabular}\end{center}
+El mismo par puede certificar varias etapas: 1.999 certificados no son 1.999 pares distintos. Estas etapas estudian el primer retorno desde el origen, no el conteo en las ventanas entre cuadrados consecutivos de R--PG--02. Los valores de la muestra son exactos y no constituyen cotas asintóticas.
+
+\section*{6. Continuidad y objetivo de investigación}
+La comparación con cierre integra la autorreferencia de R--PG--04 con la determinación cuadrática de R--PG--01 y abre el objetivo de transferencia $R(p)<K(p)$ en una sucesión ilimitada de etapas. La dicotomía, las cotas elementales y el certificado finito están demostrados; la estimación global requerida por el Teorema 1 continúa abierta. La originalidad frente a la literatura de cribas y la recuperación integral de Endomía Max quedan para revisión.
+
+\textbf{Reproducción:} ejecutar \texttt{python3 verificar\_cierre.py}. El CSV registra los retornos y razones como fracciones exactas. Antecedentes directos: R--PG--01/02/03 v2.1 (4-XII-2026) y R--PG--04, \emph{Recurrencia, granularidad y autorreferencia aritmética}, v0.1 (4-XII-2026). Las demostraciones de esta nota son deducciones elementales a partir de sus definiciones.
+\end{document}

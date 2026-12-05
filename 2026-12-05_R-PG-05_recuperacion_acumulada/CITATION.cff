@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Please cite the R-PG-05 note in preferred-citation and its archived R-PG-01-04 data."
+type: software
+title: "R-PG-05 cumulative recovery verifier"
+version: "0.1"
+authors:
+  - name: "Endless Monkey Project / Relational Geometry Program"
+repository-code: "https://github.com/EndlessMonkeyProyect/programa-geometria-relacional"
+preferred-citation:
+  type: report
+  title: "R-PG-05: Relational recovery coefficient and exclusion of definitive closure"
+  authors:
+    - name: "Endless Monkey Project / Relational Geometry Program"
+  year: 2026
+abstract: >-
+  Exact window and cumulative recovery coefficients for twin-prime candidates;
+  an unconditional Mertens denominator asymptotic, a sufficient cumulative
+  criterion for excluding definitive closure, and a conditional limit under
+  the global Hardy-Littlewood prime-pair conjecture.
+keywords:
+  - twin primes
+  - Mertens theorem
+  - Hardy-Littlewood conjecture
+  - relational recovery
+  - quadratic windows

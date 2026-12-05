@@ -1,0 +1,31 @@
+{
+  "ventanas": 1999,
+  "coincidencias_RPG02_RPG03": 1999,
+  "centros_examinados": 50417408,
+  "gemelos": 1175180,
+  "ventanas_sin_retorno": 0,
+  "maximo_retorno": {
+    "p": "8699",
+    "q": "8707",
+    "a": "12612101",
+    "b": "12635307",
+    "H": "23207",
+    "retorno": "401",
+    "ultimo_retorno": "4",
+    "gemelos": "567",
+    "max_salto_interior": "260"
+  },
+  "maxima_fraccion": {
+    "p": "19",
+    "q": "23",
+    "a": "61",
+    "b": "87",
+    "H": "27",
+    "retorno": "9",
+    "ultimo_retorno": "0",
+    "gemelos": "4",
+    "max_salto_interior": "10"
+  },
+  "ciclos_completos": 8,
+  "identidades_distribucion_verificadas": 26
+}
