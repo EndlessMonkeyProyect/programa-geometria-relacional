@@ -8,13 +8,13 @@
 
 ## 1. Definiciones y continuidad
 
-Se emplean las ventanas y los indicadores de [R–PG–01–04](../2026-12-04_R-PG-01-04_primos_gemelos/README.md). Sean $p\geq3$ y $q$ primos consecutivos. La ventana de centros es
+Se emplean las ventanas y los indicadores de [R–PG–01–04](../2026-12-04_R-PG-01-04_primos_gemelos/README.md). Sean $p\geq3$ y $q$ primos consecutivos. La ventana de centros $I(p,q)$ contiene los enteros $t$ que cumplen
 
 $$
-I(p,q)=\left\lbrace t\in\mathbb Z:p^2<6t-1<6t+1<q^2\right\rbrace,\qquad H(p)=|I(p,q)|.
+p^2<6t-1<6t+1<q^2.
 $$
 
-La densidad de las clases compatibles y el número de centros recuperados son
+Su cardinal es $H(p)=|I(p,q)|$. La densidad de las clases compatibles y el número de centros recuperados son
 
 $$
 D(p)=\prod_{5\le r\le p,\ r\text{ primo}}\left(1-\frac2r\right),

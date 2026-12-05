@@ -8,13 +8,13 @@
 
 ## 1. Definitions and continuity
 
-The windows and indicators follow [R–PG–01–04](../2026-12-04_R-PG-01-04_primos_gemelos/README.md). Let $p\geq3$ and $q$ be consecutive primes. The window of centers is
+The windows and indicators follow [R–PG–01–04](../2026-12-04_R-PG-01-04_primos_gemelos/README.md). Let $p\geq3$ and $q$ be consecutive primes. The window of centers $I(p,q)$ contains the integers $t$ satisfying
 
 $$
-I(p,q)=\left\lbrace t\in\mathbb Z:p^2<6t-1<6t+1<q^2\right\rbrace,\qquad H(p)=|I(p,q)|.
+p^2<6t-1<6t+1<q^2.
 $$
 
-The density of compatible classes and the number of recovered centers are
+Its cardinality is $H(p)=|I(p,q)|$. The density of compatible classes and the number of recovered centers are
 
 $$
 D(p)=\prod_{5\le r\le p,\ r\text{ prime}}\left(1-\frac2r\right),
